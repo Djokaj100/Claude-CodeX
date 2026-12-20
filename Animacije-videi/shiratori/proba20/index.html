@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "./assets/lib/three.module.js", "three/addons/": "./assets/lib/jsm/" } }</script>
+    <script>
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["svet"] = new Promise(function (res, rej) { window.__svetResolve = res; window.__svetReject = rej; });
+    </script>
+    <style>
+      :root { --ink: #ffffff; --pill-bg: #f4f4f4; --pill-ink: #5b2019; --key: #3a70d2; --font: "Nunito"; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0d14; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--font); }
+      #svet { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #vinjeta { position: absolute; inset: 0; pointer-events: none; background: none; }
+      #sepia-sat { position: absolute; inset: 0; background: #808080; mix-blend-mode: saturation; opacity: 0; }
+      #sepia-ton { position: absolute; inset: 0; background: #8a6a45; mix-blend-mode: color; opacity: 0; }
+      #blic { position: absolute; inset: 0; background: #e8f0ff; opacity: 0; }
+      #crno { position: absolute; inset: 0; background: #000; opacity: 0; }
+      #titlovi { position: absolute; left: 0; top: 0; width: 1920px; height: 260px; overflow: visible; }
+      .grp { position: absolute; left: 0; top: 108px; width: 1920px; padding: 0 260px; text-align: center;
+        font-weight: 800; font-size: 64px; line-height: 80px; color: var(--ink); opacity: 0;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.55), 0 4px 26px rgba(0,0,0,0.55); }
+      .w { display: inline-block; position: relative; opacity: 0; margin: 0 4px; }
+      .w.key::after { content: ""; position: absolute; left: -10px; right: -10px; top: 2px; bottom: 2px;
+        border: 3px solid var(--key); border-radius: 6px; opacity: var(--ko, 0); }
+      .pillwrap { position: absolute; left: 0; width: 1920px; text-align: center; }
+      .pill { display: inline-block; background: var(--pill-bg); color: var(--pill-ink); font-weight: 900;
+        font-size: 40px; letter-spacing: 0.02em; padding: 10px 28px 8px; border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+      .cardwrap { position: absolute; left: 120px; top: 846px; }
+      .card { display: inline-block; background: rgba(18,16,20,0.88); border: 2px solid rgba(255,255,255,0.85);
+        border-radius: 8px; padding: 12px 22px 10px; color: #fff; }
+      .ct { font-weight: 900; font-size: 34px; letter-spacing: 0.06em; line-height: 38px; }
+      .cs { font-weight: 800; font-size: 28px; letter-spacing: 0.18em; opacity: 0.8; margin-top: 2px; }
+      .tag { position: absolute; left: 0; top: 1000px; width: 1920px; text-align: center; }
+      .tag span { display: inline-block; font-weight: 900; font-size: 28px; letter-spacing: 0.2em; color: #fff;
+        background: rgba(20,14,10,0.7); padding: 6px 14px 5px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.6" data-width="1920" data-height="1080">
+      <canvas id="svet" class="clip" data-start="0" data-duration="21.6" data-track-index="0"></canvas>
+      <div id="looks" class="clip" data-start="0" data-duration="21.6" data-track-index="1" data-layout-allow-overlap>
+        <div id="sepia-sat"></div><div id="sepia-ton"></div><div id="vinjeta"></div><div id="blic"></div><div id="crno"></div>
+      </div>
+      <div id="p0" class="clip pillwrap" data-start="7.9" data-duration="2.0" data-track-index="4" style="top:790px"><span class="pill">0 ESCAPES</span></div>
+      <div id="p1" class="clip pillwrap" data-start="15.22" data-duration="1.25" data-track-index="4" style="top:800px"><span class="pill">1936</span></div>
+      <div id="c0" class="clip cardwrap" data-start="4.95" data-duration="2.6" data-track-index="5"><div class="card"><div class="ct">ABASHIRI</div><div class="cs">HOKKAIDO · THE FAR NORTH</div></div></div>
+      <div id="c1" class="clip cardwrap" data-start="14.7" data-duration="1.7" data-track-index="5"><div class="card"><div class="ct">AOMORI</div><div class="cs">NORTHERN JAPAN</div></div></div>
+      <div id="titlovi" class="clip" data-start="0" data-duration="21.6" data-track-index="3" data-track-kind="captions" data-layout-allow-overlap>
+        <div id="g0" class="grp"><span id="w0" class="w key">Four</span> <span id="w1" class="w">prisons</span> <span id="w2" class="w">tried</span> <span id="w3" class="w">to</span> <span id="w4" class="w">hold</span> <span id="w5" class="w">Yoshie</span></div>
+        <div id="g1" class="grp"><span id="w6" class="w">Shiratori.</span></div>
+        <div id="g2" class="grp"><span id="w7" class="w key">Four</span> <span id="w8" class="w">prisons</span> <span id="w9" class="w">failed.</span></div>
+        <div id="g3" class="grp"><span id="w10" class="w">Even</span> <span id="w11" class="w key">Abashiri,</span> <span id="w12" class="w">the</span> <span id="w13" class="w">prison</span> <span id="w14" class="w">at</span> <span id="w15" class="w">the</span></div>
+        <div id="g4" class="grp"><span id="w16" class="w">top</span> <span id="w17" class="w">of</span> <span id="w18" class="w">Japan,</span></div>
+        <div id="g5" class="grp"><span id="w19" class="w">the</span> <span id="w20" class="w">one</span> <span id="w21" class="w">nobody</span> <span id="w22" class="w">had</span> <span id="w23" class="w">ever</span> <span id="w24" class="w">walked</span></div>
+        <div id="g6" class="grp"><span id="w25" class="w">out</span> <span id="w26" class="w">of.</span></div>
+        <div id="g7" class="grp"><span id="w27" class="w">And</span> <span id="w28" class="w">the</span> <span id="w29" class="w">thing</span> <span id="w30" class="w">that</span> <span id="w31" class="w">finally</span> <span id="w32" class="w">stopped</span></div>
+        <div id="g8" class="grp"><span id="w33" class="w">him?</span></div>
+        <div id="g9" class="grp"><span id="w34" class="w">It</span> <span id="w35" class="w">fit</span> <span id="w36" class="w">between</span> <span id="w37" class="w">two</span> <span id="w38" class="w key">fingers.</span></div>
+        <div id="g10" class="grp"><span id="w39" class="w key">Aomori,</span> <span id="w40" class="w key">1936.</span></div>
+        <div id="g11" class="grp"><span id="w41" class="w">Shiratori</span> <span id="w42" class="w">swore</span> <span id="w43" class="w">he</span> <span id="w44" class="w">never</span> <span id="w45" class="w">killed</span> <span id="w46" class="w">anyone.</span></div>
+        <div id="g12" class="grp"><span id="w47" class="w">Nobody</span> <span id="w48" class="w">listened.</span></div>
+        <div id="g13" class="grp"><span id="w49" class="w">So</span> <span id="w50" class="w">he</span> <span id="w51" class="w">started</span> <span id="w52" class="w">listening</span> <span id="w53" class="w">instead.</span></div>
+      </div>
+      <audio id="naracija" src="assets/zvuk/naracija.wav" data-start="0" data-duration="21.6" data-volume="1" data-track-index="10"></audio>
+      <audio id="muzika" src="assets/zvuk/muzika.mp3" data-start="0" data-duration="21.6" data-volume="0.55" data-fade-out="1.5" data-track-index="11"></audio>
+      <audio id="s_burst1" src="assets/zvuk/whoosh-short.mp3" data-start="3.42" data-duration="0.57" data-volume="0.7" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_loc1" src="assets/zvuk/whoosh-cinematic.mp3" data-start="4.7" data-duration="2.4" data-volume="0.35" data-media-start="0.0" data-track-index="12"></audio>
+      <audio id="s_loc2" src="assets/zvuk/whoosh.mp3" data-start="14.6" data-duration="0.57" data-volume="0.55" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop0" src="assets/zvuk/pop.mp3" data-start="7.933000000000001" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop1" src="assets/zvuk/pop.mp3" data-start="15.253" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+    </div>
+    <script type="module">
+      import "./assets/scena.js";
+      window.__svetBuild.then(function () { window.__svetResolve(); }, function (e) { window.__svetReject(e); });
+    </script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // 3D svet prati vreme timeline-a
+      tl.to({ v: 0 }, { v: 1, duration: 21.6, ease: "none", onUpdate: function () { window.__svetReady && window.__svetRender(tl.time()); } }, 0);
+
+      function cg(sel, s, e) {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.06, immediateRender: false }, s);
+        tl.to(sel, { opacity: 0, duration: 0.08 }, e - 0.08);
+        tl.set(sel, { opacity: 0, visibility: "hidden" }, e);
+      }
+      function cw(sel, s, e, key) {
+        tl.fromTo(sel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, s);
+        tl.to(sel, { opacity: 0.5, duration: 0.12 }, e + 0.05);
+        if (key) { tl.fromTo(sel, { "--ko": 0 }, { "--ko": 1, duration: 0.08, immediateRender: false }, s); tl.to(sel, { "--ko": 0, duration: 0.1 }, e + 0.25); }
+      }
+      function pop(sel, s, d) {
+        tl.fromTo(sel, { scale: 0.4, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.32, ease: "back.out(2.4)" }, s);
+        tl.to(sel, { scale: 0.9, opacity: 0, duration: 0.14, ease: "power2.in" }, s + d - 0.16);
+      }
+      function card(sel, s, d) {
+        tl.fromTo(sel, { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, s);
+        tl.to(sel, { opacity: 0, duration: 0.18 }, s + d - 0.2);
+      }
+      cw("#w0",0.000,0.540,1);
+      cw("#w1",0.540,0.920,0);
+      cw("#w2",0.920,1.240,0);
+      cw("#w3",1.240,1.460,0);
+      cw("#w4",1.460,1.660,0);
+      cw("#w5",1.660,2.100,0);
+      cg("#g0",0.050,2.060);
+      cw("#w6",2.100,2.600,0);
+      cg("#g1",2.060,3.200);
+      cw("#w7",3.340,3.480,1);
+      cw("#w8",3.480,3.880,0);
+      cw("#w9",3.880,4.240,0);
+      cg("#g2",3.300,4.840);
+      cw("#w10",4.880,5.100,0);
+      cw("#w11",5.100,5.740,1);
+      cw("#w12",5.960,6.040,0);
+      cw("#w13",6.040,6.340,0);
+      cw("#w14",6.340,6.500,0);
+      cw("#w15",6.500,6.580,0);
+      cg("#g3",4.840,6.540);
+      cw("#w16",6.580,6.820,0);
+      cw("#w17",6.820,6.940,0);
+      cw("#w18",6.940,7.300,0);
+      cg("#g4",6.540,7.620);
+      cw("#w19",7.660,7.760,0);
+      cw("#w20",7.760,7.960,0);
+      cw("#w21",7.960,8.380,0);
+      cw("#w22",8.380,8.620,0);
+      cw("#w23",8.620,8.840,0);
+      cw("#w24",8.840,9.080,0);
+      cg("#g5",7.620,9.040);
+      cw("#w25",9.080,9.320,0);
+      cw("#w26",9.320,9.540,0);
+      cg("#g6",9.040,9.860);
+      cw("#w27",9.900,10.120,0);
+      cw("#w28",10.120,10.220,0);
+      cw("#w29",10.220,10.420,0);
+      cw("#w30",10.420,10.600,0);
+      cw("#w31",10.600,11.060,0);
+      cw("#w32",11.060,11.500,0);
+      cg("#g7",9.860,11.460);
+      cw("#w33",11.500,11.700,0);
+      cg("#g8",11.460,11.980);
+      cw("#w34",12.020,12.180,0);
+      cw("#w35",12.180,12.380,0);
+      cw("#w36",12.380,12.740,0);
+      cw("#w37",12.740,13.020,0);
+      cw("#w38",13.020,13.440,1);
+      cg("#g9",11.980,14.040);
+      cw("#w39",14.640,15.220,1);
+      cw("#w40",15.220,15.800,1);
+      cg("#g10",14.600,16.400);
+      cw("#w41",16.480,16.980,0);
+      cw("#w42",16.980,17.500,0);
+      cw("#w43",17.500,17.640,0);
+      cw("#w44",17.640,17.840,0);
+      cw("#w45",17.840,18.200,0);
+      cw("#w46",18.200,18.600,0);
+      cg("#g11",16.440,18.980);
+      cw("#w47",19.020,19.340,0);
+      cw("#w48",19.340,19.820,0);
+      cg("#g12",18.980,20.000);
+      cw("#w49",20.040,20.160,0);
+      cw("#w50",20.160,20.280,0);
+      cw("#w51",20.280,20.580,0);
+      cw("#w52",20.580,20.940,0);
+      cw("#w53",20.940,21.420,0);
+      cg("#g13",20.000,21.600);
+      pop("#p0 .pill",7.9,2.0);
+      pop("#p1 .pill",15.22,1.25);
+      card("#c0 .card",4.95,2.6);
+      card("#c1 .card",14.7,1.7);
+      // kraj
+      tl.fromTo("#crno", { opacity: 0 }, { opacity: 1, duration: 0.9, immediateRender: false }, 21.6 - 0.95);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
