@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/three.min.js"></script>
+    <style>
+      :root { --ink: #ffffff; --pill-bg: #f4f4f4; --pill-ink: #5b2019; --key: #3a70d2; --font: "Nunito"; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b0d14; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; font-family: var(--font); }
+      #svet { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+      #vinjeta { position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.42) 100%); }
+      #sepia-sat { position: absolute; inset: 0; background: #808080; mix-blend-mode: saturation; opacity: 0; }
+      #sepia-ton { position: absolute; inset: 0; background: #8a6a45; mix-blend-mode: color; opacity: 0; }
+      #blic { position: absolute; inset: 0; background: #e8f0ff; opacity: 0; }
+      #crno { position: absolute; inset: 0; background: #000; opacity: 0; }
+      #titlovi { position: absolute; left: 0; top: 0; width: 1920px; height: 260px; overflow: visible; }
+      .grp { position: absolute; left: 0; top: 108px; width: 1920px; padding: 0 260px; text-align: center;
+        font-weight: 800; font-size: 64px; line-height: 80px; color: var(--ink); opacity: 0;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.55), 0 4px 26px rgba(0,0,0,0.55); }
+      .w { display: inline-block; position: relative; opacity: 0; margin: 0 4px; }
+      .w.key::after { content: ""; position: absolute; left: -10px; right: -10px; top: 2px; bottom: 2px;
+        border: 3px solid var(--key); border-radius: 6px; opacity: var(--ko, 0); }
+      .pillwrap { position: absolute; left: 0; width: 1920px; text-align: center; }
+      .pill { display: inline-block; background: var(--pill-bg); color: var(--pill-ink); font-weight: 900;
+        font-size: 40px; letter-spacing: 0.02em; padding: 10px 28px 8px; border-radius: 14px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+      .cardwrap { position: absolute; left: 120px; top: 846px; }
+      .card { display: inline-block; background: rgba(18,16,20,0.88); border: 2px solid rgba(255,255,255,0.85);
+        border-radius: 8px; padding: 12px 22px 10px; color: #fff; }
+      .ct { font-weight: 900; font-size: 34px; letter-spacing: 0.06em; line-height: 38px; }
+      .cs { font-weight: 800; font-size: 28px; letter-spacing: 0.18em; opacity: 0.8; margin-top: 2px; }
+      .tag { position: absolute; left: 0; top: 1000px; width: 1920px; text-align: center; }
+      .tag span { display: inline-block; font-weight: 900; font-size: 28px; letter-spacing: 0.2em; color: #fff;
+        background: rgba(20,14,10,0.7); padding: 6px 14px 5px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="125.5" data-width="1920" data-height="1080">
+      <canvas id="svet" class="clip" data-start="0" data-duration="125.5" data-track-index="0"></canvas>
+      <div id="looks" class="clip" data-start="0" data-duration="125.5" data-track-index="1" data-layout-allow-overlap>
+        <div id="sepia-sat"></div><div id="sepia-ton"></div><div id="vinjeta"></div><div id="blic"></div><div id="crno"></div>
+      </div>
+      <div id="legenda" class="clip tag" data-start="67.54" data-duration="16.82" data-track-index="6"><span>THE LEGEND</span></div>
+      <div id="cinjenice" class="clip tag" data-start="84.36" data-duration="2.56" data-track-index="6"><span>THE FACTS</span></div>
+      <div id="p0" class="clip pillwrap" data-start="7.9" data-duration="2.0" data-track-index="4" style="top:790px"><span class="pill">0 ESCAPES</span></div>
+      <div id="p1" class="clip pillwrap" data-start="15.22" data-duration="1.25" data-track-index="4" style="top:800px"><span class="pill">1936</span></div>
+      <div id="p2" class="clip pillwrap" data-start="24.8" data-duration="2.9" data-track-index="4" style="top:800px"><span class="pill">THE GAP · BEFORE SUNRISE</span></div>
+      <div id="p3" class="clip pillwrap" data-start="30.62" data-duration="1.15" data-track-index="4" style="top:760px"><span class="pill">UNLOCKED</span></div>
+      <div id="p4" class="clip pillwrap" data-start="32.06" data-duration="1.35" data-track-index="4" style="top:780px"><span class="pill">3 DAYS FREE</span></div>
+      <div id="p5" class="clip pillwrap" data-start="35.96" data-duration="1.3" data-track-index="4" style="top:800px"><span class="pill">1942</span></div>
+      <div id="p6" class="clip pillwrap" data-start="39.2" data-duration="1.45" data-track-index="4" style="top:800px"><span class="pill">SMOOTH METAL WALLS</span></div>
+      <div id="p7" class="clip pillwrap" data-start="42.14" data-duration="1.85" data-track-index="4" style="top:820px"><span class="pill">1 TINY WINDOW</span></div>
+      <div id="p8" class="clip pillwrap" data-start="47.76" data-duration="1.98" data-track-index="4" style="top:800px"><span class="pill">INCH BY INCH</span></div>
+      <div id="p9" class="clip pillwrap" data-start="50.06" data-duration="2.6" data-track-index="4" style="top:820px"><span class="pill">A STRIP OF TIN</span></div>
+      <div id="p10" class="clip pillwrap" data-start="62.46" data-duration="3.0" data-track-index="4" style="top:800px"><span class="pill">5 WINGS · 1 TOWER</span></div>
+      <div id="p11" class="clip pillwrap" data-start="66.3" data-duration="1.2" data-track-index="4" style="top:780px"><span class="pill">BOLTED SHUT</span></div>
+      <div id="p12" class="clip pillwrap" data-start="67.78" data-duration="3.4" data-track-index="4" style="top:800px"><span class="pill">EVERY DAY</span></div>
+      <div id="p13" class="clip pillwrap" data-start="71.34" data-duration="2.0" data-track-index="4" style="top:800px"><span class="pill">SALT VS IRON</span></div>
+      <div id="p14" class="clip pillwrap" data-start="74.26" data-duration="1.0" data-track-index="4" style="top:800px"><span class="pill">FOR MONTHS</span></div>
+      <div id="p15" class="clip pillwrap" data-start="75.74" data-duration="2.95" data-track-index="4" style="top:800px"><span class="pill">AUGUST 1944</span></div>
+      <div id="p16" class="clip pillwrap" data-start="81.94" data-duration="2.35" data-track-index="4" style="top:800px"><span class="pill">SMALLER THAN HIS HEAD</span></div>
+      <div id="p17" class="clip pillwrap" data-start="85.4" data-duration="1.5" data-track-index="4" style="top:800px"><span class="pill">ONLY THE CUFFS</span></div>
+      <div id="p18" class="clip pillwrap" data-start="86.92" data-duration="1.85" data-track-index="4" style="top:800px"><span class="pill">2 YEARS ALONE</span></div>
+      <div id="p19" class="clip pillwrap" data-start="90.84" data-duration="1.3" data-track-index="4" style="top:800px"><span class="pill">DEATH SENTENCE</span></div>
+      <div id="p20" class="clip pillwrap" data-start="93.76" data-duration="1.05" data-track-index="4" style="top:820px"><span class="pill">ARMORED CEILING</span></div>
+      <div id="p21" class="clip pillwrap" data-start="97.2" data-duration="1.5" data-track-index="4" style="top:820px"><span class="pill">A FOOD BOWL</span></div>
+      <div id="p22" class="clip pillwrap" data-start="98.8" data-duration="1.75" data-track-index="4" style="top:840px"><span class="pill">ESCAPE #4</span></div>
+      <div id="p23" class="clip pillwrap" data-start="101.98" data-duration="2.1" data-track-index="4" style="top:800px"><span class="pill">1948</span></div>
+      <div id="p24" class="clip pillwrap" data-start="114.3" data-duration="2.1" data-track-index="4" style="top:800px"><span class="pill">15 YEARS</span></div>
+      <div id="c0" class="clip cardwrap" data-start="4.95" data-duration="2.6" data-track-index="5"><div class="card"><div class="ct">ABASHIRI</div><div class="cs">HOKKAIDO · THE FAR NORTH</div></div></div>
+      <div id="c1" class="clip cardwrap" data-start="14.7" data-duration="1.7" data-track-index="5"><div class="card"><div class="ct">AOMORI</div><div class="cs">NORTHERN JAPAN</div></div></div>
+      <div id="c2" class="clip cardwrap" data-start="35.5" data-duration="1.7" data-track-index="5"><div class="card"><div class="ct">AKITA</div><div class="cs">PRISON · 1942</div></div></div>
+      <div id="c3" class="clip cardwrap" data-start="59.55" data-duration="2.3" data-track-index="5"><div class="card"><div class="ct">ABASHIRI</div><div class="cs">HOKKAIDO · 1943</div></div></div>
+      <div id="c4" class="clip cardwrap" data-start="92.2" data-duration="2.5" data-track-index="5"><div class="card"><div class="ct">SAPPORO</div><div class="cs">PRISON · 1947</div></div></div>
+      <div id="c5" class="clip cardwrap" data-start="100.6" data-duration="2.0" data-track-index="5"><div class="card"><div class="ct">SAPPORO</div><div class="cs">A PARK · WINTER</div></div></div>
+      <div id="titlovi" class="clip" data-start="0" data-duration="125.5" data-track-index="3" data-track-kind="captions" data-layout-allow-overlap>
+        <div id="g0" class="grp"><span id="w0" class="w key">Four</span> <span id="w1" class="w">prisons</span> <span id="w2" class="w">tried</span> <span id="w3" class="w">to</span> <span id="w4" class="w">hold</span> <span id="w5" class="w">Yoshie</span></div>
+        <div id="g1" class="grp"><span id="w6" class="w">Shiratori.</span></div>
+        <div id="g2" class="grp"><span id="w7" class="w key">Four</span> <span id="w8" class="w">prisons</span> <span id="w9" class="w">failed.</span></div>
+        <div id="g3" class="grp"><span id="w10" class="w">Even</span> <span id="w11" class="w key">Abashiri,</span> <span id="w12" class="w">the</span> <span id="w13" class="w">prison</span> <span id="w14" class="w">at</span> <span id="w15" class="w">the</span></div>
+        <div id="g4" class="grp"><span id="w16" class="w">top</span> <span id="w17" class="w">of</span> <span id="w18" class="w">Japan,</span></div>
+        <div id="g5" class="grp"><span id="w19" class="w">the</span> <span id="w20" class="w">one</span> <span id="w21" class="w">nobody</span> <span id="w22" class="w">had</span> <span id="w23" class="w">ever</span> <span id="w24" class="w">walked</span></div>
+        <div id="g6" class="grp"><span id="w25" class="w">out</span> <span id="w26" class="w">of.</span></div>
+        <div id="g7" class="grp"><span id="w27" class="w">And</span> <span id="w28" class="w">the</span> <span id="w29" class="w">thing</span> <span id="w30" class="w">that</span> <span id="w31" class="w">finally</span> <span id="w32" class="w">stopped</span></div>
+        <div id="g8" class="grp"><span id="w33" class="w">him?</span></div>
+        <div id="g9" class="grp"><span id="w34" class="w">It</span> <span id="w35" class="w">fit</span> <span id="w36" class="w">between</span> <span id="w37" class="w">two</span> <span id="w38" class="w key">fingers.</span></div>
+        <div id="g10" class="grp"><span id="w39" class="w key">Aomori,</span> <span id="w40" class="w key">1936.</span></div>
+        <div id="g11" class="grp"><span id="w41" class="w">Shiratori</span> <span id="w42" class="w">swore</span> <span id="w43" class="w">he</span> <span id="w44" class="w">never</span> <span id="w45" class="w">killed</span> <span id="w46" class="w">anyone.</span></div>
+        <div id="g12" class="grp"><span id="w47" class="w">Nobody</span> <span id="w48" class="w">listened.</span></div>
+        <div id="g13" class="grp"><span id="w49" class="w">So</span> <span id="w50" class="w">he</span> <span id="w51" class="w">started</span> <span id="w52" class="w">listening</span> <span id="w53" class="w">instead.</span></div>
+        <div id="g14" class="grp"><span id="w54" class="w">To</span> <span id="w55" class="w">the</span> <span id="w56" class="w">guards.</span></div>
+        <div id="g15" class="grp"><span id="w57" class="w">To</span> <span id="w58" class="w">their</span> <span id="w59" class="w">boots</span> <span id="w60" class="w">on</span> <span id="w61" class="w">the</span> <span id="w62" class="w">boards.</span></div>
+        <div id="g16" class="grp"><span id="w63" class="w">To</span> <span id="w64" class="w">the</span> <span id="w65" class="w">quiet</span> <span id="w66" class="w">gap</span> <span id="w67" class="w">between</span> <span id="w68" class="w">two</span></div>
+        <div id="g17" class="grp"><span id="w69" class="w">rounds,</span> <span id="w70" class="w">right</span> <span id="w71" class="w">before</span> <span id="w72" class="w">sunrise.</span></div>
+        <div id="g18" class="grp"><span id="w73" class="w">He</span> <span id="w74" class="w">bent</span> <span id="w75" class="w">a</span> <span id="w76" class="w">thin</span> <span id="w77" class="w">piece</span> <span id="w78" class="w">of</span></div>
+        <div id="g19" class="grp"><span id="w79" class="w key">wire,</span> <span id="w80" class="w">again</span> <span id="w81" class="w">and</span> <span id="w82" class="w">again,</span></div>
+        <div id="g20" class="grp"><span id="w83" class="w">until</span> <span id="w84" class="w">the</span> <span id="w85" class="w key">lock</span> <span id="w86" class="w">gave</span> <span id="w87" class="w">up.</span></div>
+        <div id="g21" class="grp"><span id="w88" class="w">He</span> <span id="w89" class="w">got</span> <span id="w90" class="w">three</span> <span id="w91" class="w">days</span> <span id="w92" class="w">of</span> <span id="w93" class="w">freedom.</span></div>
+        <div id="g22" class="grp"><span id="w94" class="w">Then</span> <span id="w95" class="w">he</span> <span id="w96" class="w">was</span> <span id="w97" class="w">back</span> <span id="w98" class="w">in</span> <span id="w99" class="w key">chains.</span></div>
+        <div id="g23" class="grp"><span id="w100" class="w key">Akita,</span> <span id="w101" class="w key">1942.</span></div>
+        <div id="g24" class="grp"><span id="w102" class="w">This</span> <span id="w103" class="w">time</span> <span id="w104" class="w">they</span> <span id="w105" class="w">were</span> <span id="w106" class="w">ready.</span></div>
+        <div id="g25" class="grp"><span id="w107" class="w">A</span> <span id="w108" class="w">cell</span> <span id="w109" class="w">with</span> <span id="w110" class="w">smooth</span> <span id="w111" class="w">metal</span> <span id="w112" class="w">walls.</span></div>
+        <div id="g26" class="grp"><span id="w113" class="w">Nothing</span> <span id="w114" class="w">to</span> <span id="w115" class="w">grab.</span></div>
+        <div id="g27" class="grp"><span id="w116" class="w">And</span> <span id="w117" class="w">one</span> <span id="w118" class="w">tiny</span> <span id="w119" class="w key">window,</span></div>
+        <div id="g28" class="grp"><span id="w120" class="w">high</span> <span id="w121" class="w">above</span> <span id="w122" class="w">his</span> <span id="w123" class="w">head.</span></div>
+        <div id="g29" class="grp"><span id="w124" class="w">Shiratori</span> <span id="w125" class="w">climbed</span> <span id="w126" class="w">anyway.</span></div>
+        <div id="g30" class="grp"><span id="w127" class="w">Back</span> <span id="w128" class="w">against</span> <span id="w129" class="w">one</span> <span id="w130" class="w">wall,</span></div>
+        <div id="g31" class="grp"><span id="w131" class="w">feet</span> <span id="w132" class="w">against</span> <span id="w133" class="w">the</span> <span id="w134" class="w">other,</span></div>
+        <div id="g32" class="grp"><span id="w135" class="w">inch</span> <span id="w136" class="w">by</span> <span id="w137" class="w">inch,</span></div>
+        <div id="g33" class="grp"><span id="w138" class="w">night</span> <span id="w139" class="w">after</span> <span id="w140" class="w">night.</span></div>
+        <div id="g34" class="grp"><span id="w141" class="w">With</span> <span id="w142" class="w">a</span> <span id="w143" class="w">strip</span> <span id="w144" class="w">of</span> <span id="w145" class="w key">tin,</span></div>
+        <div id="g35" class="grp"><span id="w146" class="w">he</span> <span id="w147" class="w">sawed</span> <span id="w148" class="w">the</span> <span id="w149" class="w">bars,</span></div>
+        <div id="g36" class="grp"><span id="w150" class="w">a</span> <span id="w151" class="w">few</span> <span id="w152" class="w">minutes</span> <span id="w153" class="w">at</span> <span id="w154" class="w">a</span> <span id="w155" class="w">time.</span></div>
+        <div id="g37" class="grp"><span id="w156" class="w">Then</span> <span id="w157" class="w">a</span> <span id="w158" class="w key">storm</span> <span id="w159" class="w">came.</span></div>
+        <div id="g38" class="grp"><span id="w160" class="w">He</span> <span id="w161" class="w">waited</span> <span id="w162" class="w">for</span> <span id="w163" class="w">the</span> <span id="w164" class="w key">thunder,</span></div>
+        <div id="g39" class="grp"><span id="w165" class="w">pushed</span> <span id="w166" class="w">the</span> <span id="w167" class="w">bars</span> <span id="w168" class="w">out,</span></div>
+        <div id="g40" class="grp"><span id="w169" class="w">and</span> <span id="w170" class="w">walked</span> <span id="w171" class="w">into</span> <span id="w172" class="w">the</span> <span id="w173" class="w">rain.</span></div>
+        <div id="g41" class="grp"><span id="w174" class="w">So</span> <span id="w175" class="w">they</span> <span id="w176" class="w">sent</span> <span id="w177" class="w">him</span> <span id="w178" class="w">north.</span></div>
+        <div id="g42" class="grp"><span id="w179" class="w key">Abashiri.</span></div>
+        <div id="g43" class="grp"><span id="w180" class="w">Snow</span> <span id="w181" class="w">most</span> <span id="w182" class="w">of</span> <span id="w183" class="w">the</span> <span id="w184" class="w">year.</span></div>
+        <div id="g44" class="grp"><span id="w185" class="w">Cell</span> <span id="w186" class="w">blocks</span> <span id="w187" class="w">shaped</span> <span id="w188" class="w">like</span> <span id="w189" class="w">a</span> <span id="w190" class="w key">star,</span></div>
+        <div id="g45" class="grp"><span id="w191" class="w">so</span> <span id="w192" class="w">one</span> <span id="w193" class="w">guard</span> <span id="w194" class="w">could</span> <span id="w195" class="w">see</span> <span id="w196" class="w">everything.</span></div>
+        <div id="g46" class="grp"><span id="w197" class="w">Iron</span> <span id="w198" class="w key">cuffs,</span> <span id="w199" class="w">bolted</span> <span id="w200" class="w">shut.</span></div>
+        <div id="g47" class="grp"><span id="w201" class="w">Every</span> <span id="w202" class="w">day,</span> <span id="w203" class="w">Shiratori</span> <span id="w204" class="w">dripped</span> <span id="w205" class="w">a</span> <span id="w206" class="w">little</span></div>
+        <div id="g48" class="grp"><span id="w207" class="w key">miso</span> <span id="w208" class="w">soup</span> <span id="w209" class="w">onto</span> <span id="w210" class="w">the</span> <span id="w211" class="w">bolts.</span></div>
+        <div id="g49" class="grp"><span id="w212" class="w">The</span> <span id="w213" class="w key">salt</span> <span id="w214" class="w">ate</span> <span id="w215" class="w">the</span> <span id="w216" class="w">iron.</span></div>
+        <div id="g50" class="grp"><span id="w217" class="w">Slowly.</span></div>
+        <div id="g51" class="grp"><span id="w218" class="w">Quietly.</span></div>
+        <div id="g52" class="grp"><span id="w219" class="w">For</span> <span id="w220" class="w">months.</span></div>
+        <div id="g53" class="grp"><span id="w221" class="w">Then,</span> <span id="w222" class="w">in</span> <span id="w223" class="w">August</span> <span id="w224" class="w key">1944,</span></div>
+        <div id="g54" class="grp"><span id="w225" class="w">during</span> <span id="w226" class="w">a</span> <span id="w227" class="w">wartime</span> <span id="w228" class="w key">blackout,</span></div>
+        <div id="g55" class="grp"><span id="w229" class="w">he</span> <span id="w230" class="w">forced</span> <span id="w231" class="w">his</span> <span id="w232" class="w key">shoulders</span> <span id="w233" class="w">out</span> <span id="w234" class="w">of</span></div>
+        <div id="g56" class="grp"><span id="w235" class="w">their</span> <span id="w236" class="w">joints,</span></div>
+        <div id="g57" class="grp"><span id="w237" class="w">slid</span> <span id="w238" class="w">through</span> <span id="w239" class="w">a</span> <span id="w240" class="w key">hatch</span> <span id="w241" class="w">smaller</span> <span id="w242" class="w">than</span></div>
+        <div id="g58" class="grp"><span id="w243" class="w">his</span> <span id="w244" class="w">head,</span> <span id="w245" class="w">and</span> <span id="w246" class="w">was</span> <span id="w247" class="w">gone.</span></div>
+        <div id="g59" class="grp"><span id="w248" class="w">All</span> <span id="w249" class="w">they</span> <span id="w250" class="w">found</span> <span id="w251" class="w">in</span> <span id="w252" class="w">the</span> <span id="w253" class="w">morning</span></div>
+        <div id="g60" class="grp"><span id="w254" class="w">was</span> <span id="w255" class="w">the</span> <span id="w256" class="w key">cuffs.</span></div>
+        <div id="g61" class="grp"><span id="w257" class="w">Two</span> <span id="w258" class="w">years</span> <span id="w259" class="w">alone</span> <span id="w260" class="w">in</span> <span id="w261" class="w">the</span> <span id="w262" class="w">mountains.</span></div>
+        <div id="g62" class="grp"><span id="w263" class="w">Then</span> <span id="w264" class="w">a</span> <span id="w265" class="w">fight</span> <span id="w266" class="w">with</span> <span id="w267" class="w">a</span> <span id="w268" class="w">farmer,</span></div>
+        <div id="g63" class="grp"><span id="w269" class="w">a</span> <span id="w270" class="w">death,</span> <span id="w271" class="w">and</span> <span id="w272" class="w">a</span> <span id="w273" class="w">death</span> <span id="w274" class="w">sentence.</span></div>
+        <div id="g64" class="grp"><span id="w275" class="w key">Sapporo</span> <span id="w276" class="w">built</span> <span id="w277" class="w">him</span> <span id="w278" class="w">a</span> <span id="w279" class="w">cell</span> <span id="w280" class="w">with</span></div>
+        <div id="g65" class="grp"><span id="w281" class="w">an</span> <span id="w282" class="w">armored</span> <span id="w283" class="w">ceiling.</span></div>
+        <div id="g66" class="grp"><span id="w284" class="w">So</span> <span id="w285" class="w">he</span> <span id="w286" class="w">went</span> <span id="w287" class="w">down</span> <span id="w288" class="w">instead.</span></div>
+        <div id="g67" class="grp"><span id="w289" class="w">He</span> <span id="w290" class="w">dug</span> <span id="w291" class="w">under</span> <span id="w292" class="w">the</span> <span id="w293" class="w">floor</span> <span id="w294" class="w">with</span></div>
+        <div id="g68" class="grp"><span id="w295" class="w">his</span> <span id="w296" class="w">food</span> <span id="w297" class="w key">bowl.</span></div>
+        <div id="g69" class="grp"><span id="w298" class="w">Escape</span> <span id="w299" class="w">number</span> <span id="w300" class="w key">four.</span></div>
+        <div id="g70" class="grp"><span id="w301" class="w">Then,</span> <span id="w302" class="w">one</span> <span id="w303" class="w">cold</span> <span id="w304" class="w">day</span> <span id="w305" class="w">in</span> <span id="w306" class="w key">1948,</span></div>
+        <div id="g71" class="grp"><span id="w307" class="w">he</span> <span id="w308" class="w">sat</span> <span id="w309" class="w">down</span> <span id="w310" class="w">on</span> <span id="w311" class="w">a</span> <span id="w312" class="w">bench.</span></div>
+        <div id="g72" class="grp"><span id="w313" class="w">A</span> <span id="w314" class="w key">policeman</span> <span id="w315" class="w">sat</span> <span id="w316" class="w">down</span> <span id="w317" class="w">next</span> <span id="w318" class="w">to</span></div>
+        <div id="g73" class="grp"><span id="w319" class="w">him.</span></div>
+        <div id="g74" class="grp"><span id="w320" class="w">He</span> <span id="w321" class="w">didn&#x27;t</span> <span id="w322" class="w">reach</span> <span id="w323" class="w">for</span> <span id="w324" class="w">his</span> <span id="w325" class="w">handcuffs.</span></div>
+        <div id="g75" class="grp"><span id="w326" class="w">He</span> <span id="w327" class="w">reached</span> <span id="w328" class="w">into</span> <span id="w329" class="w">his</span> <span id="w330" class="w">pocket,</span></div>
+        <div id="g76" class="grp"><span id="w331" class="w">and</span> <span id="w332" class="w">offered</span> <span id="w333" class="w">Shiratori</span> <span id="w334" class="w">a</span> <span id="w335" class="w key">cigarette.</span></div>
+        <div id="g77" class="grp"><span id="w336" class="w">Nobody</span> <span id="w337" class="w">had</span> <span id="w338" class="w">been</span> <span id="w339" class="w key">kind</span> <span id="w340" class="w">to</span> <span id="w341" class="w">him</span></div>
+        <div id="g78" class="grp"><span id="w342" class="w">in</span> <span id="w343" class="w key">fifteen</span> <span id="w344" class="w">years.</span></div>
+        <div id="g79" class="grp"><span id="w345" class="w">Shiratori</span> <span id="w346" class="w">broke.</span></div>
+        <div id="g80" class="grp"><span id="w347" class="w">He</span> <span id="w348" class="w">told</span> <span id="w349" class="w">the</span> <span id="w350" class="w">man</span> <span id="w351" class="w">exactly</span> <span id="w352" class="w">who</span></div>
+        <div id="g81" class="grp"><span id="w353" class="w">he</span> <span id="w354" class="w">was.</span></div>
+        <div id="g82" class="grp"><span id="w355" class="w key">Four</span> <span id="w356" class="w">prisons</span> <span id="w357" class="w">couldn&#x27;t</span> <span id="w358" class="w">hold</span> <span id="w359" class="w">him.</span></div>
+        <div id="g83" class="grp"><span id="w360" class="w">One</span> <span id="w361" class="w key">cigarette</span> <span id="w362" class="w">did.</span></div>
+      </div>
+      <audio id="naracija" src="assets/zvuk/naracija.wav" data-start="0" data-duration="125.5" data-volume="1" data-track-index="10"></audio>
+      <audio id="muzika" src="assets/zvuk/muzika.mp3" data-start="0" data-duration="125.5" data-volume="0.55" data-fade-out="1.5" data-track-index="11"></audio>
+      <audio id="s_burst1" src="assets/zvuk/whoosh-short.mp3" data-start="3.42" data-duration="0.57" data-volume="0.7" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_loc1" src="assets/zvuk/whoosh-cinematic.mp3" data-start="4.7" data-duration="2.4" data-volume="0.35" data-media-start="0.0" data-track-index="12"></audio>
+      <audio id="s_loc2" src="assets/zvuk/whoosh.mp3" data-start="14.6" data-duration="0.57" data-volume="0.55" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_lock" src="assets/zvuk/click.mp3" data-start="30.64" data-duration="0.36" data-volume="0.9" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_cuff1" src="assets/zvuk/click-soft.mp3" data-start="33.78" data-duration="0.36" data-volume="0.9" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_loc3" src="assets/zvuk/whoosh-cinematic.mp3" data-start="35.3" data-duration="2.4" data-volume="0.3" data-media-start="0.0" data-track-index="12"></audio>
+      <audio id="s_thunder" src="assets/zvuk/whoosh-cinematic.mp3" data-start="55.15" data-duration="3.2" data-volume="0.55" data-media-start="0.0" data-track-index="12"></audio>
+      <audio id="s_loc4" src="assets/zvuk/whoosh.mp3" data-start="58.2" data-duration="0.57" data-volume="0.5" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_cuff2" src="assets/zvuk/click-soft.mp3" data-start="66.35" data-duration="0.36" data-volume="0.7" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_burst2" src="assets/zvuk/whoosh-short.mp3" data-start="81.7" data-duration="0.57" data-volume="0.7" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_loc5" src="assets/zvuk/whoosh-cinematic.mp3" data-start="92.0" data-duration="2.4" data-volume="0.3" data-media-start="0.0" data-track-index="12"></audio>
+      <audio id="s_loc6" src="assets/zvuk/whoosh.mp3" data-start="100.5" data-duration="0.57" data-volume="0.45" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_riser" src="assets/zvuk/riser.mp3" data-start="112.3" data-duration="9.9" data-volume="0.28" data-media-start="0.0" data-track-index="12"></audio>
+      <audio id="s_hit" src="assets/zvuk/impact-bass-1.mp3" data-start="122.34" data-duration="2.1" data-volume="0.8" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop0" src="assets/zvuk/pop.mp3" data-start="7.933000000000001" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop1" src="assets/zvuk/pop.mp3" data-start="15.253" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop2" src="assets/zvuk/pop.mp3" data-start="24.833000000000002" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop3" src="assets/zvuk/pop.mp3" data-start="30.653000000000002" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop4" src="assets/zvuk/pop.mp3" data-start="32.093" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop5" src="assets/zvuk/pop.mp3" data-start="35.993" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop6" src="assets/zvuk/pop.mp3" data-start="39.233000000000004" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop7" src="assets/zvuk/pop.mp3" data-start="42.173" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop8" src="assets/zvuk/pop.mp3" data-start="47.793" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop9" src="assets/zvuk/pop.mp3" data-start="50.093" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop10" src="assets/zvuk/pop.mp3" data-start="62.493" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop11" src="assets/zvuk/pop.mp3" data-start="66.333" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop12" src="assets/zvuk/pop.mp3" data-start="67.813" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop13" src="assets/zvuk/pop.mp3" data-start="71.373" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop14" src="assets/zvuk/pop.mp3" data-start="74.293" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop15" src="assets/zvuk/pop.mp3" data-start="75.773" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop16" src="assets/zvuk/pop.mp3" data-start="81.973" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop17" src="assets/zvuk/pop.mp3" data-start="85.433" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop18" src="assets/zvuk/pop.mp3" data-start="86.953" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop19" src="assets/zvuk/pop.mp3" data-start="90.873" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop20" src="assets/zvuk/pop.mp3" data-start="93.793" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop21" src="assets/zvuk/pop.mp3" data-start="97.233" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop22" src="assets/zvuk/pop.mp3" data-start="98.833" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop23" src="assets/zvuk/pop.mp3" data-start="102.013" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_pop24" src="assets/zvuk/pop.mp3" data-start="114.333" data-duration="0.7" data-volume="0.32" data-media-start="0" data-track-index="12"></audio>
+    </div>
+    <script src="assets/svet.js"></script>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // 3D svet prati vreme timeline-a
+      tl.to({ v: 0 }, { v: 1, duration: 125.5, ease: "none", onUpdate: function () { window.__svetRender && window.__svetRender(tl.time()); } }, 0);
+
+      function cg(sel, s, e) {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.06, immediateRender: false }, s);
+        tl.to(sel, { opacity: 0, duration: 0.08 }, e - 0.08);
+        tl.set(sel, { opacity: 0, visibility: "hidden" }, e);
+      }
+      function cw(sel, s, e, key) {
+        tl.fromTo(sel, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.1, ease: "power2.out", immediateRender: false }, s);
+        tl.to(sel, { opacity: 0.5, duration: 0.12 }, e + 0.05);
+        if (key) { tl.fromTo(sel, { "--ko": 0 }, { "--ko": 1, duration: 0.08, immediateRender: false }, s); tl.to(sel, { "--ko": 0, duration: 0.1 }, e + 0.25); }
+      }
+      function pop(sel, s, d) {
+        tl.fromTo(sel, { scale: 0.4, opacity: 0, y: 16 }, { scale: 1, opacity: 1, y: 0, duration: 0.32, ease: "back.out(2.4)" }, s);
+        tl.to(sel, { scale: 0.9, opacity: 0, duration: 0.14, ease: "power2.in" }, s + d - 0.16);
+      }
+      function card(sel, s, d) {
+        tl.fromTo(sel, { x: -40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, s);
+        tl.to(sel, { opacity: 0, duration: 0.18 }, s + d - 0.2);
+      }
+      cw("#w0",0.000,0.540,1);
+      cw("#w1",0.540,0.920,0);
+      cw("#w2",0.920,1.240,0);
+      cw("#w3",1.240,1.460,0);
+      cw("#w4",1.460,1.660,0);
+      cw("#w5",1.660,2.100,0);
+      cg("#g0",0.050,2.060);
+      cw("#w6",2.100,2.600,0);
+      cg("#g1",2.060,3.200);
+      cw("#w7",3.340,3.480,1);
+      cw("#w8",3.480,3.880,0);
+      cw("#w9",3.880,4.240,0);
+      cg("#g2",3.300,4.840);
+      cw("#w10",4.880,5.100,0);
+      cw("#w11",5.100,5.740,1);
+      cw("#w12",5.960,6.040,0);
+      cw("#w13",6.040,6.340,0);
+      cw("#w14",6.340,6.500,0);
+      cw("#w15",6.500,6.580,0);
+      cg("#g3",4.840,6.540);
+      cw("#w16",6.580,6.820,0);
+      cw("#w17",6.820,6.940,0);
+      cw("#w18",6.940,7.300,0);
+      cg("#g4",6.540,7.620);
+      cw("#w19",7.660,7.760,0);
+      cw("#w20",7.760,7.960,0);
+      cw("#w21",7.960,8.380,0);
+      cw("#w22",8.380,8.620,0);
+      cw("#w23",8.620,8.840,0);
+      cw("#w24",8.840,9.080,0);
+      cg("#g5",7.620,9.040);
+      cw("#w25",9.080,9.320,0);
+      cw("#w26",9.320,9.540,0);
+      cg("#g6",9.040,9.860);
+      cw("#w27",9.900,10.120,0);
+      cw("#w28",10.120,10.220,0);
+      cw("#w29",10.220,10.420,0);
+      cw("#w30",10.420,10.600,0);
+      cw("#w31",10.600,11.060,0);
+      cw("#w32",11.060,11.500,0);
+      cg("#g7",9.860,11.460);
+      cw("#w33",11.500,11.700,0);
+      cg("#g8",11.460,11.980);
+      cw("#w34",12.020,12.180,0);
+      cw("#w35",12.180,12.380,0);
+      cw("#w36",12.380,12.740,0);
+      cw("#w37",12.740,13.020,0);
+      cw("#w38",13.020,13.440,1);
+      cg("#g9",11.980,14.040);
+      cw("#w39",14.640,15.220,1);
+      cw("#w40",15.220,15.800,1);
+      cg("#g10",14.600,16.400);
+      cw("#w41",16.480,16.980,0);
+      cw("#w42",16.980,17.500,0);
+      cw("#w43",17.500,17.640,0);
+      cw("#w44",17.640,17.840,0);
+      cw("#w45",17.840,18.200,0);
+      cw("#w46",18.200,18.600,0);
+      cg("#g11",16.440,18.980);
+      cw("#w47",19.020,19.340,0);
+      cw("#w48",19.340,19.820,0);
+      cg("#g12",18.980,20.000);
+      cw("#w49",20.040,20.160,0);
+      cw("#w50",20.160,20.280,0);
+      cw("#w51",20.280,20.580,0);
+      cw("#w52",20.580,20.940,0);
+      cw("#w53",20.940,21.420,0);
+      cg("#g13",20.000,21.780);
+      cw("#w54",21.820,21.920,0);
+      cw("#w55",21.920,22.040,0);
+      cw("#w56",22.040,22.340,0);
+      cg("#g14",21.780,22.660);
+      cw("#w57",22.700,22.860,0);
+      cw("#w58",22.860,22.980,0);
+      cw("#w59",22.980,23.220,0);
+      cw("#w60",23.220,23.460,0);
+      cw("#w61",23.460,23.560,0);
+      cw("#w62",23.560,23.920,0);
+      cg("#g15",22.660,24.200);
+      cw("#w63",24.240,24.400,0);
+      cw("#w64",24.400,24.500,0);
+      cw("#w65",24.500,24.800,0);
+      cw("#w66",24.800,25.080,0);
+      cw("#w67",25.080,25.420,0);
+      cw("#w68",25.420,25.680,0);
+      cg("#g16",24.200,25.640);
+      cw("#w69",25.680,26.100,0);
+      cw("#w70",26.100,26.360,0);
+      cw("#w71",26.360,26.700,0);
+      cw("#w72",26.700,27.180,0);
+      cg("#g17",25.640,27.760);
+      cw("#w73",27.800,27.900,0);
+      cw("#w74",27.900,28.060,0);
+      cw("#w75",28.060,28.240,0);
+      cw("#w76",28.240,28.480,0);
+      cw("#w77",28.480,28.740,0);
+      cw("#w78",28.740,28.900,0);
+      cg("#g18",27.760,28.860);
+      cw("#w79",28.900,29.260,1);
+      cw("#w80",29.260,29.680,0);
+      cw("#w81",29.680,29.880,0);
+      cw("#w82",29.880,30.160,0);
+      cg("#g19",28.860,30.120);
+      cw("#w83",30.160,30.420,0);
+      cw("#w84",30.420,30.580,0);
+      cw("#w85",30.580,30.840,1);
+      cw("#w86",30.840,31.080,0);
+      cw("#w87",31.080,31.320,0);
+      cg("#g20",30.120,31.740);
+      cw("#w88",31.780,31.880,0);
+      cw("#w89",31.880,32.060,0);
+      cw("#w90",32.060,32.360,0);
+      cw("#w91",32.360,32.620,0);
+      cw("#w92",32.620,32.800,0);
+      cw("#w93",32.800,33.100,0);
+      cg("#g21",31.740,33.380);
+      cw("#w94",33.420,33.600,0);
+      cw("#w95",33.600,33.700,0);
+      cw("#w96",33.700,33.800,0);
+      cw("#w97",33.800,34.040,0);
+      cw("#w98",34.040,34.200,0);
+      cw("#w99",34.200,34.560,1);
+      cg("#g22",33.380,35.160);
+      cw("#w100",35.480,35.960,1);
+      cw("#w101",35.960,36.440,1);
+      cg("#g23",35.440,37.040);
+      cw("#w102",37.260,37.440,0);
+      cw("#w103",37.440,37.720,0);
+      cw("#w104",37.720,37.860,0);
+      cw("#w105",37.860,37.960,0);
+      cw("#w106",37.960,38.200,0);
+      cg("#g24",37.220,38.580);
+      cw("#w107",38.620,38.760,0);
+      cw("#w108",38.760,39.000,0);
+      cw("#w109",39.000,39.200,0);
+      cw("#w110",39.200,39.520,0);
+      cw("#w111",39.520,39.880,0);
+      cw("#w112",39.880,40.240,0);
+      cg("#g25",38.580,40.620);
+      cw("#w113",40.660,40.880,0);
+      cw("#w114",40.880,41.100,0);
+      cw("#w115",41.100,41.400,0);
+      cg("#g26",40.620,41.360);
+      cw("#w116",41.400,41.620,0);
+      cw("#w117",41.620,41.800,0);
+      cw("#w118",41.800,42.140,0);
+      cw("#w119",42.140,42.540,1);
+      cg("#g27",41.360,42.500);
+      cw("#w120",42.540,42.840,0);
+      cw("#w121",42.840,43.080,0);
+      cw("#w122",43.080,43.280,0);
+      cw("#w123",43.280,43.520,0);
+      cg("#g28",42.500,44.000);
+      cw("#w124",44.040,44.380,0);
+      cw("#w125",44.380,44.840,0);
+      cw("#w126",44.840,45.300,0);
+      cg("#g29",44.000,45.720);
+      cw("#w127",45.760,45.900,0);
+      cw("#w128",45.900,46.180,0);
+      cw("#w129",46.180,46.440,0);
+      cw("#w130",46.440,46.780,0);
+      cg("#g30",45.720,46.880);
+      cw("#w131",46.920,47.080,0);
+      cw("#w132",47.080,47.320,0);
+      cw("#w133",47.320,47.600,0);
+      cw("#w134",47.600,47.760,0);
+      cg("#g31",46.880,47.720);
+      cw("#w135",47.760,48.100,0);
+      cw("#w136",48.100,48.300,0);
+      cw("#w137",48.300,48.620,0);
+      cg("#g32",47.720,48.700);
+      cw("#w138",48.740,48.880,0);
+      cw("#w139",48.880,49.180,0);
+      cw("#w140",49.180,49.420,0);
+      cg("#g33",48.700,49.740);
+      cw("#w141",49.780,49.940,0);
+      cw("#w142",49.940,50.060,0);
+      cw("#w143",50.060,50.220,0);
+      cw("#w144",50.220,50.380,0);
+      cw("#w145",50.380,50.640,1);
+      cg("#g34",49.740,50.600);
+      cw("#w146",50.640,50.860,0);
+      cw("#w147",50.860,51.180,0);
+      cw("#w148",51.180,51.260,0);
+      cw("#w149",51.260,51.520,0);
+      cg("#g35",50.600,51.480);
+      cw("#w150",51.520,51.780,0);
+      cw("#w151",51.780,51.900,0);
+      cw("#w152",51.900,52.120,0);
+      cw("#w153",52.120,52.300,0);
+      cw("#w154",52.300,52.400,0);
+      cw("#w155",52.400,52.720,0);
+      cg("#g36",51.480,52.680);
+      cw("#w156",52.720,53.260,0);
+      cw("#w157",53.260,53.360,0);
+      cw("#w158",53.360,53.680,1);
+      cw("#w159",53.680,54.000,0);
+      cg("#g37",52.680,54.440);
+      cw("#w160",54.480,54.600,0);
+      cw("#w161",54.600,54.880,0);
+      cw("#w162",54.880,55.100,0);
+      cw("#w163",55.100,55.240,0);
+      cw("#w164",55.240,55.500,1);
+      cg("#g38",54.440,55.640);
+      cw("#w165",55.680,55.840,0);
+      cw("#w166",55.840,56.040,0);
+      cw("#w167",56.040,56.260,0);
+      cw("#w168",56.260,56.560,0);
+      cg("#g39",55.640,56.660);
+      cw("#w169",56.700,56.740,0);
+      cw("#w170",56.740,56.960,0);
+      cw("#w171",56.960,57.160,0);
+      cw("#w172",57.160,57.360,0);
+      cw("#w173",57.360,57.560,0);
+      cg("#g40",56.660,58.160);
+      cw("#w174",58.240,58.380,0);
+      cw("#w175",58.380,58.540,0);
+      cw("#w176",58.540,58.760,0);
+      cw("#w177",58.760,58.860,0);
+      cw("#w178",58.860,59.160,0);
+      cg("#g41",58.200,59.480);
+      cw("#w179",59.520,60.080,1);
+      cg("#g42",59.480,60.460);
+      cw("#w180",60.500,60.740,0);
+      cw("#w181",60.740,61.060,0);
+      cw("#w182",61.060,61.220,0);
+      cw("#w183",61.220,61.300,0);
+      cw("#w184",61.300,61.560,0);
+      cg("#g43",60.460,61.880);
+      cw("#w185",61.920,62.160,0);
+      cw("#w186",62.160,62.460,0);
+      cw("#w187",62.460,62.820,0);
+      cw("#w188",62.820,63.040,0);
+      cw("#w189",63.040,63.180,0);
+      cw("#w190",63.180,63.480,1);
+      cg("#g44",61.880,63.560);
+      cw("#w191",63.600,63.740,0);
+      cw("#w192",63.740,63.980,0);
+      cw("#w193",63.980,64.280,0);
+      cw("#w194",64.280,64.480,0);
+      cw("#w195",64.480,64.680,0);
+      cw("#w196",64.680,65.120,0);
+      cg("#g45",63.560,65.500);
+      cw("#w197",65.540,65.880,0);
+      cw("#w198",65.880,66.300,1);
+      cw("#w199",66.300,66.880,0);
+      cw("#w200",66.880,67.100,0);
+      cg("#g46",65.500,67.500);
+      cw("#w201",67.540,67.780,0);
+      cw("#w202",67.780,68.060,0);
+      cw("#w203",68.060,68.560,0);
+      cw("#w204",68.560,69.100,0);
+      cw("#w205",69.100,69.260,0);
+      cw("#w206",69.260,69.360,0);
+      cg("#g47",67.500,69.320);
+      cw("#w207",69.360,69.760,1);
+      cw("#w208",69.760,70.060,0);
+      cw("#w209",70.060,70.300,0);
+      cw("#w210",70.300,70.460,0);
+      cw("#w211",70.460,70.680,0);
+      cg("#g48",69.320,71.180);
+      cw("#w212",71.220,71.340,0);
+      cw("#w213",71.340,71.560,1);
+      cw("#w214",71.560,71.820,0);
+      cw("#w215",71.820,72.040,0);
+      cw("#w216",72.040,72.400,0);
+      cg("#g49",71.180,72.760);
+      cw("#w217",72.800,73.240,0);
+      cg("#g50",72.760,73.380);
+      cw("#w218",73.420,73.720,0);
+      cg("#g51",73.380,74.220);
+      cw("#w219",74.260,74.380,0);
+      cw("#w220",74.380,74.700,0);
+      cg("#g52",74.220,75.260);
+      cw("#w221",75.300,75.540,0);
+      cw("#w222",75.540,75.740,0);
+      cw("#w223",75.740,76.040,0);
+      cw("#w224",76.040,76.920,1);
+      cg("#g53",75.260,77.380);
+      cw("#w225",77.420,77.600,0);
+      cw("#w226",77.600,77.780,0);
+      cw("#w227",77.780,78.180,0);
+      cw("#w228",78.180,78.720,1);
+      cg("#g54",77.380,78.680);
+      cw("#w229",78.720,79.120,0);
+      cw("#w230",79.120,79.380,0);
+      cw("#w231",79.380,79.600,0);
+      cw("#w232",79.600,79.940,1);
+      cw("#w233",79.940,80.260,0);
+      cw("#w234",80.260,80.360,0);
+      cg("#g55",78.680,80.320);
+      cw("#w235",80.360,80.460,0);
+      cw("#w236",80.460,80.900,0);
+      cg("#g56",80.320,81.280);
+      cw("#w237",81.320,81.540,0);
+      cw("#w238",81.540,81.740,0);
+      cw("#w239",81.740,81.940,0);
+      cw("#w240",81.940,82.180,1);
+      cw("#w241",82.180,82.620,0);
+      cw("#w242",82.620,82.840,0);
+      cg("#g57",81.280,82.800);
+      cw("#w243",82.840,82.960,0);
+      cw("#w244",82.960,83.240,0);
+      cw("#w245",83.340,83.400,0);
+      cw("#w246",83.400,83.540,0);
+      cw("#w247",83.540,83.840,0);
+      cg("#g58",82.800,84.320);
+      cw("#w248",84.360,84.620,0);
+      cw("#w249",84.620,84.800,0);
+      cw("#w250",84.800,85.160,0);
+      cw("#w251",85.160,85.320,0);
+      cw("#w252",85.320,85.400,0);
+      cw("#w253",85.400,85.640,0);
+      cg("#g59",84.320,85.600);
+      cw("#w254",85.640,85.880,0);
+      cw("#w255",85.880,86.040,0);
+      cw("#w256",86.040,86.280,1);
+      cg("#g60",85.600,86.880);
+      cw("#w257",86.920,87.120,0);
+      cw("#w258",87.120,87.320,0);
+      cw("#w259",87.320,87.700,0);
+      cw("#w260",87.700,87.860,0);
+      cw("#w261",87.860,87.940,0);
+      cw("#w262",87.940,88.240,0);
+      cg("#g61",86.880,88.740);
+      cw("#w263",88.780,88.900,0);
+      cw("#w264",88.900,89.040,0);
+      cw("#w265",89.040,89.240,0);
+      cw("#w266",89.240,89.440,0);
+      cw("#w267",89.440,89.540,0);
+      cw("#w268",89.540,89.920,0);
+      cg("#g62",88.740,90.080);
+      cw("#w269",90.120,90.200,0);
+      cw("#w270",90.200,90.460,0);
+      cw("#w271",90.640,90.720,0);
+      cw("#w272",90.720,90.840,0);
+      cw("#w273",90.840,91.020,0);
+      cw("#w274",91.020,91.440,0);
+      cg("#g63",90.080,92.040);
+      cw("#w275",92.180,92.540,1);
+      cw("#w276",92.540,92.860,0);
+      cw("#w277",92.860,93.040,0);
+      cw("#w278",93.040,93.140,0);
+      cw("#w279",93.140,93.460,0);
+      cw("#w280",93.460,93.660,0);
+      cg("#g64",92.140,93.620);
+      cw("#w281",93.660,93.760,0);
+      cw("#w282",93.760,94.040,0);
+      cw("#w283",94.040,94.520,0);
+      cg("#g65",93.620,94.780);
+      cw("#w284",94.820,95.020,0);
+      cw("#w285",95.020,95.140,0);
+      cw("#w286",95.140,95.320,0);
+      cw("#w287",95.320,95.600,0);
+      cw("#w288",95.600,95.960,0);
+      cg("#g66",94.780,96.440);
+      cw("#w289",96.480,96.640,0);
+      cw("#w290",96.640,96.840,0);
+      cw("#w291",96.840,97.100,0);
+      cw("#w292",97.100,97.220,0);
+      cw("#w293",97.220,97.460,0);
+      cw("#w294",97.460,97.700,0);
+      cg("#g67",96.440,97.660);
+      cw("#w295",97.700,97.840,0);
+      cw("#w296",97.840,98.080,0);
+      cw("#w297",98.080,98.340,1);
+      cg("#g68",97.660,98.700);
+      cw("#w298",98.740,99.060,0);
+      cw("#w299",99.060,99.380,0);
+      cw("#w300",99.380,99.800,1);
+      cg("#g69",98.700,100.400);
+      cw("#w301",100.580,100.820,0);
+      cw("#w302",100.820,101.120,0);
+      cw("#w303",101.120,101.480,0);
+      cw("#w304",101.480,101.780,0);
+      cw("#w305",101.780,101.980,0);
+      cw("#w306",101.980,102.800,1);
+      cg("#g70",100.540,103.400);
+      cw("#w307",103.440,103.540,0);
+      cw("#w308",103.540,103.740,0);
+      cw("#w309",103.740,104.120,0);
+      cw("#w310",104.120,104.280,0);
+      cw("#w311",104.280,104.420,0);
+      cw("#w312",104.420,104.580,0);
+      cg("#g71",103.400,105.100);
+      cw("#w313",105.140,105.260,0);
+      cw("#w314",105.260,105.580,1);
+      cw("#w315",105.580,106.000,0);
+      cw("#w316",106.000,106.340,0);
+      cw("#w317",106.340,106.600,0);
+      cw("#w318",106.600,106.780,0);
+      cg("#g72",105.100,106.740);
+      cw("#w319",106.780,106.940,0);
+      cg("#g73",106.740,106.900);
+      cw("#w320",106.940,107.400,0);
+      cw("#w321",107.400,107.620,0);
+      cw("#w322",107.620,107.840,0);
+      cw("#w323",107.840,108.060,0);
+      cw("#w324",108.060,108.180,0);
+      cw("#w325",108.180,108.780,0);
+      cg("#g74",106.900,109.080);
+      cw("#w326",109.120,109.320,0);
+      cw("#w327",109.320,109.580,0);
+      cw("#w328",109.580,109.820,0);
+      cw("#w329",109.820,109.960,0);
+      cw("#w330",109.960,110.320,0);
+      cg("#g75",109.080,110.280);
+      cw("#w331",110.320,110.540,0);
+      cw("#w332",110.540,110.800,0);
+      cw("#w333",110.800,111.320,0);
+      cw("#w334",111.320,111.680,0);
+      cw("#w335",111.680,112.080,1);
+      cg("#g76",110.280,112.680);
+      cw("#w336",112.880,113.440,0);
+      cw("#w337",113.440,113.720,0);
+      cw("#w338",113.720,113.880,0);
+      cw("#w339",113.880,114.140,1);
+      cw("#w340",114.140,114.340,0);
+      cw("#w341",114.340,114.500,0);
+      cg("#g77",112.840,114.460);
+      cw("#w342",114.500,114.660,0);
+      cw("#w343",114.660,114.960,1);
+      cw("#w344",114.960,115.340,0);
+      cg("#g78",114.460,115.940);
+      cw("#w345",116.220,116.760,0);
+      cw("#w346",116.760,117.120,0);
+      cg("#g79",116.180,117.560);
+      cw("#w347",117.600,117.700,0);
+      cw("#w348",117.700,117.840,0);
+      cw("#w349",117.840,117.980,0);
+      cw("#w350",117.980,118.200,0);
+      cw("#w351",118.200,118.640,0);
+      cw("#w352",118.640,119.000,0);
+      cg("#g80",117.560,118.960);
+      cw("#w353",119.000,119.140,0);
+      cw("#w354",119.140,119.420,0);
+      cg("#g81",118.960,120.020);
+      cw("#w355",120.420,120.640,1);
+      cw("#w356",120.640,121.000,0);
+      cw("#w357",121.000,121.360,0);
+      cw("#w358",121.360,121.580,0);
+      cw("#w359",121.580,121.820,0);
+      cg("#g82",120.380,122.160);
+      cw("#w360",122.200,122.340,0);
+      cw("#w361",122.340,122.720,1);
+      cw("#w362",122.720,123.100,0);
+      cg("#g83",122.160,123.700);
+      pop("#p0 .pill",7.9,2.0);
+      pop("#p1 .pill",15.22,1.25);
+      pop("#p2 .pill",24.8,2.9);
+      pop("#p3 .pill",30.62,1.15);
+      pop("#p4 .pill",32.06,1.35);
+      pop("#p5 .pill",35.96,1.3);
+      pop("#p6 .pill",39.2,1.45);
+      pop("#p7 .pill",42.14,1.85);
+      pop("#p8 .pill",47.76,1.98);
+      pop("#p9 .pill",50.06,2.6);
+      pop("#p10 .pill",62.46,3.0);
+      pop("#p11 .pill",66.3,1.2);
+      pop("#p12 .pill",67.78,3.4);
+      pop("#p13 .pill",71.34,2.0);
+      pop("#p14 .pill",74.26,1.0);
+      pop("#p15 .pill",75.74,2.95);
+      pop("#p16 .pill",81.94,2.35);
+      pop("#p17 .pill",85.4,1.5);
+      pop("#p18 .pill",86.92,1.85);
+      pop("#p19 .pill",90.84,1.3);
+      pop("#p20 .pill",93.76,1.05);
+      pop("#p21 .pill",97.2,1.5);
+      pop("#p22 .pill",98.8,1.75);
+      pop("#p23 .pill",101.98,2.1);
+      pop("#p24 .pill",114.3,2.1);
+      card("#c0 .card",4.95,2.6);
+      card("#c1 .card",14.7,1.7);
+      card("#c2 .card",35.5,1.7);
+      card("#c3 .card",59.55,2.3);
+      card("#c4 .card",92.2,2.5);
+      card("#c5 .card",100.6,2.0);
+      // legenda: sepija
+      tl.fromTo("#sepia-sat", { opacity: 0 }, { opacity: 0.78, duration: 0.35, immediateRender: false }, 67.54);
+      tl.fromTo("#sepia-ton", { opacity: 0 }, { opacity: 0.55, duration: 0.35, immediateRender: false }, 67.54);
+      tl.to(["#sepia-sat", "#sepia-ton"], { opacity: 0, duration: 0.3 }, 84.2);
+      tl.fromTo("#legenda span", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 67.6);
+      tl.fromTo("#cinjenice span", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 84.4);
+      // grom
+      tl.fromTo("#blic", { opacity: 0 }, { opacity: 0.85, duration: 0.05, immediateRender: false }, 55.22);
+      tl.to("#blic", { opacity: 0, duration: 0.35 }, 55.28);
+      // kraj
+      tl.fromTo("#crno", { opacity: 0 }, { opacity: 1, duration: 0.9, immediateRender: false }, 125.5 - 0.95);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
