@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #0b0d12;
+        --ink: #f5f3ee;
+        --accent: #ffcf3a;
+        --muted: #6b7180;
+        --font-display: "Archivo Black";
+        --font-body: "Inter";
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); }
+      #root { position: relative; width: 100%; height: 100%; font-family: var(--font-body); }
+      #glow { position: absolute; left: 960px; top: 540px; width: 1400px; height: 1400px; margin: -700px 0 0 -700px;
+        border-radius: 50%; background: radial-gradient(circle, rgba(255,207,58,0.22) 0%, rgba(255,207,58,0) 60%); }
+      #ring { position: absolute; left: 960px; top: 500px; width: 300px; height: 300px; margin: -150px 0 0 -150px;
+        border-radius: 50%; border: 6px solid var(--accent); }
+      #naslov { position: absolute; left: 0; top: 340px; width: 1920px; text-align: center;
+        font-family: var(--font-display); font-size: 300px; line-height: 320px; color: var(--ink); }
+      #naslov span { display: inline-block; }
+      #titlovi { position: absolute; left: 0; top: 820px; width: 1920px; text-align: center;
+        font-size: 54px; font-weight: 700; color: var(--muted); }
+      .rec { display: inline-block; margin: 0 10px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-variables='[{"id":"naslov","type":"string","label":"Natpis","default":"Radi!"}]' data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+      <audio id="glas" src="assets/glas.wav" data-start="0" data-duration="2.8" data-track-index="9"></audio>
+
+      <div id="glow" class="clip" data-start="2.06" data-duration="2.94" data-track-index="0"></div>
+      <div id="ring" class="clip" data-start="2.06" data-duration="1.2" data-track-index="1"></div>
+      <h1 id="naslov" class="clip" data-start="2.06" data-duration="2.94" data-track-index="2"><span id="naslov-tekst" data-var-text="naslov">Radi!</span></h1>
+
+      <div id="titlovi" class="clip" data-start="0" data-duration="5" data-track-index="3" data-track-kind="captions">
+        <span id="w0" class="rec">Okay,</span><span id="w1" class="rec">here</span><span id="w2" class="rec">we</span><span id="w3" class="rec">go,</span><span id="w4" class="rec">and</span><span id="w5" class="rec">now</span><span id="w6" class="rec">it</span><span id="w7" class="rec">works.</span>
+      </div>
+    </div>
+    <script>
+      // Vremena reči iz Whispera (reci.json)
+      const reci = [0.00, 0.56, 0.68, 0.80, 1.28, 1.38, 1.66, 2.06];
+      const T = 2.06; // reč "works"
+      const tl = gsap.timeline({ paused: true });
+
+      // Titlovi: svaka reč zasvetli kad je izgovorena
+      gsap.set(".rec", { opacity: 0.25, y: 10 });
+      reci.forEach((t, i) => {
+        tl.to("#w" + i, { opacity: 1, y: 0, color: i === 7 ? "#ffcf3a" : "#f5f3ee", duration: 0.14, ease: "power2.out" }, t);
+      });
+
+      // "Radi!" uleće s desna, sa odskokom
+      tl.fromTo("#naslov-tekst",
+        { x: 1300, rotation: 12, scale: 0.6, opacity: 0 },
+        { x: 0, rotation: -3, scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, T);
+      tl.to("#naslov-tekst", { rotation: 0, duration: 0.3, ease: "power2.out" }, T + 0.42);
+      tl.to("#naslov-tekst", { scale: 1.04, duration: 1.6, ease: "sine.inOut" }, T + 0.72);
+
+      // Prsten i sjaj na udarac
+      tl.fromTo("#ring", { scale: 0.2, opacity: 1 }, { scale: 6, opacity: 0, duration: 1.0, ease: "expo.out" }, T + 0.1);
+      tl.fromTo("#glow", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, T + 0.1);
+
+      // Kraj: blago spuštanje
+      tl.to("#titlovi", { opacity: 0, duration: 0.4 }, 4.4);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
