@@ -46,6 +46,7 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="1920" data-height="1080">
       <canvas id="svet" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="0"></canvas>
+      <canvas id="mapa" class="clip" width="1920" height="1080" data-start="0" data-duration="{{DUR}}" data-track-index="2" style="position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0"></canvas>
       <div id="looks" class="clip" data-start="0" data-duration="{{DUR}}" data-track-index="1" data-layout-allow-overlap>
         <div id="sepia-sat"></div><div id="sepia-ton"></div><div id="vinjeta"></div><div id="blic"></div><div id="crno"></div>
       </div>
@@ -59,6 +60,9 @@
       <audio id="muzika" src="assets/zvuk/muzika.mp3" data-start="0" data-duration="{{DUR}}" data-volume="0.55" data-fade-out="1.5" data-track-index="11"></audio>
       {{SFX}}
     </div>
+    <script src="assets/mapa.js"></script>
+    <script>{{MAPJS}}</script>
+    <script src="assets/mapa_draw.js"></script>
     <script type="module">
       import "./assets/scena.js";
       window.__svetBuild.then(function () { window.__svetResolve(); }, function (e) { window.__svetReject(e); });
@@ -66,7 +70,7 @@
     <script>
       const tl = gsap.timeline({ paused: true });
       // 3D svet prati vreme timeline-a
-      tl.to({ v: 0 }, { v: 1, duration: {{DUR}}, ease: "none", onUpdate: function () { window.__svetReady && window.__svetRender(tl.time()); } }, 0);
+      tl.to({ v: 0 }, { v: 1, duration: {{DUR}}, ease: "none", onUpdate: function () { window.drawMap && window.drawMap(tl.time()); window.__svetReady && window.__svetRender(tl.time()); } }, 0);
 
       function cg(sel, s, e) {
         tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.06, immediateRender: false }, s);
