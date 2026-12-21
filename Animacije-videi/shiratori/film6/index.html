@@ -33,6 +33,8 @@
       .pill { display: inline-block; background: var(--pill-bg); color: var(--pill-ink); font-weight: 900;
         font-size: 40px; letter-spacing: 0.02em; padding: 10px 28px 8px; border-radius: 14px;
         box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+      .pill.death { background: #b3120c; color: #fff; font-size: 96px; padding: 18px 56px 14px; border-radius: 10px; letter-spacing: 0.08em;
+        border: 5px solid #fff; box-shadow: 0 0 60px rgba(255,30,20,0.75), 0 14px 40px rgba(0,0,0,0.6); text-shadow: 0 4px 0 rgba(0,0,0,0.35); }
       .cardwrap { position: absolute; left: 120px; top: 846px; }
       .card { display: inline-block; background: rgba(18,16,20,0.88); border: 2px solid rgba(255,255,255,0.85);
         border-radius: 8px; padding: 12px 22px 10px; color: #fff; }
@@ -77,7 +79,7 @@
       <div id="p22" class="clip pillwrap" data-start="189.773" data-duration="2.2" data-track-index="4" style="top:800px"><span class="pill">SMALLER THAN HIS HEAD</span></div>
       <div id="p23" class="clip pillwrap" data-start="194.014" data-duration="1.5" data-track-index="4" style="top:800px"><span class="pill">ONLY THE CUFFS</span></div>
       <div id="p24" class="clip pillwrap" data-start="195.185" data-duration="1.8" data-track-index="4" style="top:800px"><span class="pill">2 YEARS ALONE</span></div>
-      <div id="p25" class="clip pillwrap" data-start="218.13" data-duration="1.4" data-track-index="4" style="top:800px"><span class="pill">DEATH SENTENCE</span></div>
+      <div id="p25" class="clip pillwrap" data-start="218.13" data-duration="1.4" data-track-index="4" style="top:440px"><span class="pill death">DEATH SENTENCE</span></div>
       <div id="p26" class="clip pillwrap" data-start="221.261" data-duration="1.4" data-track-index="4" style="top:800px"><span class="pill">ARMORED CEILING</span></div>
       <div id="p27" class="clip pillwrap" data-start="222.631" data-duration="1.2" data-track-index="4" style="top:800px"><span class="pill">6 GUARDS</span></div>
       <div id="p28" class="clip pillwrap" data-start="232.742" data-duration="1.6" data-track-index="4" style="top:800px"><span class="pill">A FOOD BOWL</span></div>
@@ -301,8 +303,9 @@
       <audio id="s_pbeat2030" src="assets/zvuk/punch.wav" data-start="63.238" data-duration="0.35" data-volume="0.85" data-media-start="0" data-track-index="12"></audio>
       <audio id="s_pbeat2068" src="assets/zvuk/punch.wav" data-start="63.737" data-duration="0.35" data-volume="0.85" data-media-start="0" data-track-index="12"></audio>
       <audio id="s_pburglaryFight042" src="assets/zvuk/punch.wav" data-start="32.295" data-duration="0.35" data-volume="0.85" data-media-start="0" data-track-index="12"></audio>
-      <audio id="s_gav0" src="assets/zvuk/gavel.wav" data-start="217.528" data-duration="0.35" data-volume="1.0" data-media-start="0" data-track-index="12"></audio>
-      <audio id="s_gavb0" src="assets/zvuk/impact-bass-1.mp3" data-start="217.528" data-duration="2.1" data-volume="0.7" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_gav0" src="assets/zvuk/gavel_echo.wav" data-start="217.685" data-duration="2.2" data-volume="1.0" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_gavb0" src="assets/zvuk/impact-bass-1.mp3" data-start="217.695" data-duration="2.1" data-volume="1.0" data-media-start="0" data-track-index="12"></audio>
+      <audio id="s_heart0" src="assets/zvuk/heart.wav" data-start="218.12" data-duration="1.6" data-volume="1.0" data-media-start="0" data-track-index="12"></audio>
       <audio id="s_cr0" src="assets/zvuk/crack.wav" data-start="187.57" data-duration="0.25" data-volume="0.9" data-media-start="0" data-track-index="12"></audio>
       <audio id="s_lk0" src="assets/zvuk/click.mp3" data-start="83.162" data-duration="0.36" data-volume="0.9" data-media-start="0" data-track-index="12"></audio>
       <audio id="s_th20" src="assets/zvuk/whoosh-cinematic.mp3" data-start="123.302" data-duration="3.2" data-volume="0.5" data-media-start="0" data-track-index="12"></audio>
@@ -1430,7 +1433,7 @@
       pop("#p22 .pill",189.773,2.2);
       pop("#p23 .pill",194.014,1.5);
       pop("#p24 .pill",195.185,1.8);
-      pop("#p25 .pill",218.13,1.4);
+      pop("#p25 .pill",218.13,1.4);tl.fromTo("#p25 .pill",{x:-9,rotation:-1.2},{x:9,rotation:1.2,duration:0.045,repeat:20,yoyo:true,ease:"none",immediateRender:false},218.43);
       pop("#p26 .pill",221.261,1.4);
       pop("#p27 .pill",222.631,1.2);
       pop("#p28 .pill",232.742,1.6);
@@ -1449,6 +1452,8 @@
       tl.to(["#sepia-sat", "#sepia-ton"], { opacity: 0, duration: 0.3 }, 191.98100000000002);
       tl.fromTo("#legenda span", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 174.148);
       tl.fromTo("#cinjenice span", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 192.221);
+      tl.fromTo("#blic", { opacity: 0 }, { opacity: 0.85, duration: 0.03, immediateRender: false }, 217.695);
+      tl.to("#blic", { opacity: 0, duration: 0.28 }, 217.73499999999999);
       tl.fromTo("#blic", { opacity: 0 }, { opacity: 0.6, duration: 0.05, immediateRender: false }, 122.569);
       tl.to("#blic", { opacity: 0, duration: 0.35 }, 122.629);
       // kraj

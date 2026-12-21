@@ -33,6 +33,8 @@
       .pill { display: inline-block; background: var(--pill-bg); color: var(--pill-ink); font-weight: 900;
         font-size: 40px; letter-spacing: 0.02em; padding: 10px 28px 8px; border-radius: 14px;
         box-shadow: 0 8px 24px rgba(0,0,0,0.28); }
+      .pill.death { background: #b3120c; color: #fff; font-size: 96px; padding: 18px 56px 14px; border-radius: 10px; letter-spacing: 0.08em;
+        border: 5px solid #fff; box-shadow: 0 0 60px rgba(255,30,20,0.75), 0 14px 40px rgba(0,0,0,0.6); text-shadow: 0 4px 0 rgba(0,0,0,0.35); }
       .cardwrap { position: absolute; left: 120px; top: 846px; }
       .card { display: inline-block; background: rgba(18,16,20,0.88); border: 2px solid rgba(255,255,255,0.85);
         border-radius: 8px; padding: 12px 22px 10px; color: #fff; }

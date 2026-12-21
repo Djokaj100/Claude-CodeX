@@ -126,7 +126,7 @@ P = [(2, "ever", 2.0, "0 ESCAPES"), (5, "1907", 1.6, "1907"), (8, "1933", 1.6, "
      (71, "sentence", 1.4, "DEATH SENTENCE"), (72, "armored", 1.4, "ARMORED CEILING"), (73, "six", 1.2, "6 GUARDS"),
      (78, "bowl", 1.6, "A FOOD BOWL"), (80, "four", 1.7, "ESCAPE #4"), (81, "1948", 2.0, "1948"), (85, "fifteen", 2.1, "15 YEARS"),
      (92, "twenty", 2.0, "20 YEARS"), (96, "1961", 2.0, "FREE · 1961"), (97, "1979", 2.2, "1907 – 1979")]
-PILLS = [(round(wat(i, a), 3), d, t, 800) for (i, a, d, t) in P]
+PILLS = [(round(wat(i, a), 3), d, t, 440 if t == "DEATH SENTENCE" else 800) for (i, a, d, t) in P]
 C = [(2, "ABASHIRI", "HOKKAIDO · THE FAR NORTH", 2.6), (49, "ABASHIRI", "HOKKAIDO · 1943", 2.3), (81, "SAPPORO", "A PARK · WINTER", 2.0)]
 CARDS = [(round(sstart(i) + 0.05, 3), d, t, sub) for (i, t, sub, d) in C]
 def shot_t(name, frac):
@@ -144,7 +144,8 @@ HITS = {"beat": [0.4], "beat2": [0.3, 0.68], "burglaryFight": [0.42]}
 for nm, fr in HITS.items():
     for f in fr:
         for j, tt in enumerate(shot_t(nm, f)): SFX.append((f"s_p{nm}{j}{int(f*100)}", "punch.wav", tt - 0.01, 0.35, 0.85, 0))
-for j, tt in enumerate(shot_t("gavel", 0.45)): SFX.append((f"s_gav{j}", "gavel.wav", tt, 0.35, 1.0, 0)); SFX.append((f"s_gavb{j}", "impact-bass-1.mp3", tt, 2.1, 0.7, 0))
+for j, tt in enumerate(shot_t("gavel", 0.62)): SFX.append((f"s_gav{j}", "gavel_echo.wav", tt - 0.01, 2.2, 1.0, 0)); SFX.append((f"s_gavb{j}", "impact-bass-1.mp3", tt, 2.1, 1.0, 0))
+for j, tt in enumerate(shot_t("courtSentence", 0.0)): SFX.append((f"s_heart{j}", "heart.wav", tt + 0.05, 1.6, 1.0, 0))
 for j, tt in enumerate(shot_t("shoulder", 0.55)): SFX.append((f"s_cr{j}", "crack.wav", tt, 0.25, 0.9, 0))
 for j, tt in enumerate(shot_t("lockPick2", 0.55)): SFX.append((f"s_lk{j}", "click.mp3", tt, 0.36, 0.9, 0))
 for j, tt in enumerate(shot_t("dPush", 0.34)): SFX.append((f"s_th2{j}", "whoosh-cinematic.mp3", tt - 0.05, 3.2, 0.5, 0))
@@ -155,8 +156,9 @@ json.dump({"sfx": SFX, "dur": DUR}, open(os.path.join(HERE, "sfx.json"), "w"))
 
 pill_html, pill_js = [], []
 for i, (s, d, t, y) in enumerate(PILLS):
-    pill_html.append(f'<div id="p{i}" class="clip pillwrap" data-start="{s}" data-duration="{d}" data-track-index="4" style="top:{y}px"><span class="pill">{html.escape(t)}</span></div>')
-    pill_js.append(f'pop("#p{i} .pill",{s},{d});')
+    dz = t == "DEATH SENTENCE"
+    pill_html.append(f'<div id="p{i}" class="clip pillwrap" data-start="{s}" data-duration="{d}" data-track-index="4" style="top:{y}px"><span class="pill{" death" if dz else ""}">{html.escape(t)}</span></div>')
+    pill_js.append(f'pop("#p{i} .pill",{s},{d});' + (f'tl.fromTo("#p{i} .pill",{{x:-9,rotation:-1.2}},{{x:9,rotation:1.2,duration:0.045,repeat:{int((d-0.5)/0.045)},yoyo:true,ease:"none",immediateRender:false}},{s+0.3});' if dz else ''))
 card_html, card_js = [], []
 for i, (s, d, t, sub) in enumerate(CARDS):
     card_html.append(f'<div id="c{i}" class="clip cardwrap" data-start="{s}" data-duration="{d}" data-track-index="5"><div class="card"><div class="ct">{html.escape(t)}</div><div class="cs">{html.escape(sub)}</div></div></div>')
@@ -169,6 +171,10 @@ looks_js = f'''
       tl.to(["#sepia-sat", "#sepia-ton"], {{ opacity: 0, duration: 0.3 }}, {L1 - 0.2});
       tl.fromTo("#legenda span", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {L0 + 0.06});
       tl.fromTo("#cinjenice span", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25 }}, {L1 + 0.04});'''
+for t in shot_t("gavel", 0.62):
+    looks_js += f'''
+      tl.fromTo("#blic", {{ opacity: 0 }}, {{ opacity: 0.85, duration: 0.03, immediateRender: false }}, {t});
+      tl.to("#blic", {{ opacity: 0, duration: 0.28 }}, {t + 0.04});'''
 for t in THUNDER:
     looks_js += f'''
       tl.fromTo("#blic", {{ opacity: 0 }}, {{ opacity: 0.6, duration: 0.05, immediateRender: false }}, {t});

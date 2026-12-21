@@ -381,10 +381,30 @@ const PROPMAKERS = {
     for (let i = 0; i < 5; i++) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.12), m); l.position.set(0.0, 0.11, 0.0); l.rotation.set(i * 0.4, i * 1.3, 0.3); g.add(l); } return g; },
   frog() { const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: 0x4a6a2a, roughness: 0.4 }); const b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 12, 8), m); b.scale.set(1, 0.6, 1.3); b.position.set(-0.04, 0.09, 0); g.add(b);
     for (const z of [-0.02, 0.02]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.009, 8, 6), m); e.position.set(-0.025, 0.105, z); g.add(e); } return g; },
+  bundle() { const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: 0x4a5a7a, roughness: 1 }); const b = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), m); b.scale.set(1.2, 0.8, 1); b.position.set(-0.02, -0.12, 0); g.add(b);
+    const k = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), m); k.position.set(-0.02, 0.0, 0); g.add(k); return g; },
   carrot() { const g = new THREE.Group(); const m = new THREE.MeshStandardMaterial({ color: 0xc86a2a, roughness: 0.6 }); const c = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.16, 10), m); c.position.set(-0.02, 0.11, 0); c.rotation.z = Math.PI; g.add(c);
     const l = new THREE.Mesh(new THREE.ConeGeometry(0.02, 0.08, 6), new THREE.MeshStandardMaterial({ color: 0x3a6a2a })); l.position.set(-0.02, 0.22, 0); g.add(l); return g; },
 };
 // šaka: kost Y = prema prstima, Z = prema kažiprstu, -X (desna) / +X (leva) = dlan
+const WPM = {
+  wlog: () => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.11, 2.0, 12), new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: 1 })); m.rotation.x = Math.PI / 2; const g = new THREE.Group(); g.add(m);
+    for (const z of [-1, 1]) { const e = new THREE.Mesh(new THREE.CircleGeometry(0.1, 12), new THREE.MeshStandardMaterial({ color: 0xb08a5a, roughness: 1 })); e.position.z = z * 1.0; e.rotation.y = z > 0 ? 0 : Math.PI; g.add(e); } return g; },
+  wbeam: () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.15, 3.0), new THREE.MeshStandardMaterial({ color: 0x6a4e34, roughness: 0.9 })); g.add(m); return g; },
+  trunk: () => { const g = new THREE.Group(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.22, 4.5, 12), new THREE.MeshStandardMaterial({ color: 0x5a4030, roughness: 1 })); m.position.y = 2.25; g.add(m);
+    const cut = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.1, 0.2), new THREE.MeshStandardMaterial({ color: 0xc8a070, roughness: 1 })); cut.position.set(0, 0.85, 0.15); g.add(cut); return g; },
+};
+const WP = {};
+function placeWP(ex, u, rel) {
+  for (const k in WP) WP[k].visible = false;
+  for (const w of ex.wp || []) { if (!WP[w.k]) { WP[w.k] = WPM[w.make](); WP[w.k].traverse((n) => n.isMesh && (n.castShadow = n.receiveShadow = true)); scene.add(WP[w.k]); }
+    const o = WP[w.k]; const r = w.at(u, rel); if (!r) continue; o.visible = true; o.position.copy(r.p); if (r.d) o.quaternion.setFromUnitVectors(V(0, 0, 1), r.d.clone().normalize()); else o.quaternion.identity(); if (r.spin) o.rotateZ(r.spin); }
+}
+function shoulderPt(a, side = "r") { return bonePos(a, "clavicle_" + side).add(actRight(a).multiplyScalar(side === "r" ? 0.1 : -0.1)).add(V(0, 0.13, 0)); }
+const logOn = (who, side = 1) => { const a = ACT[who]; const f = a._wfwd || actFwd(a); const sd = V(-f.z, 0, f.x).multiplyScalar(-side); return { p: bonePos(a, "neck_01").add(sd.multiplyScalar(0.21)).add(V(0, 0.07, 0)).add(f.clone().multiplyScalar(0.15)), d: f.clone() }; };
+function carryIK(getLog) { return [
+  { side: "r", w: (u) => (getLog(u) ? 1 : 0), target: (u, a) => { const L = getLog(u); return L.p.clone().add(L.d.clone().normalize().multiplyScalar(0.22)).add(V(0, -0.02, 0)); }, pole: (u, a) => bonePos(a, "upperarm_r").add(V(0, -0.6, 0)).add(actRight(a).multiplyScalar(0.3)) },
+  { side: "l", w: (u) => (getLog(u) ? 1 : 0), target: (u, a) => { const L = getLog(u); return L.p.clone().add(L.d.clone().normalize().multiplyScalar(0.42)).add(V(0, -0.02, 0)); }, pole: (u, a) => bonePos(a, "upperarm_l").add(V(0, -0.6, 0)).add(actRight(a).multiplyScalar(-0.3)) }]; }
 function gripProp(actor, side, name) {
   const key = name + "_" + side; actor.held = actor.held || {};
   if (!actor.held[key]) { const p = PROPMAKERS[name](); p.position.set(side === "r" ? -0.028 : 0.028, 0.085, 0.0); p.rotation.x = p.userData.tilt || 0; p.traverse((n) => n.isMesh && (n.castShadow = true)); actor.bones["hand_" + side].add(p); actor.held[key] = p; }
@@ -408,6 +428,12 @@ const FLAME_M = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
 function initFX() {
   for (let i = 0; i < 4; i++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.34), FLAME_M.clone()); f.material.uniforms = { uT: { value: 0 }, uSeed: { value: i * 3.7 } };
     f.visible = false; scene.add(f); FX.flames.push(f); }
+  FX.fill = new THREE.PointLight(0xffe6c8, 0, 8, 2); scene.add(FX.fill);
+  { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, 128, 128);
+    g.strokeStyle = "rgba(0,0,0,0.18)"; g.lineWidth = 6; for (let i = -128; i < 256; i += 22) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 128, 128); g.stroke(); g.beginPath(); g.moveTo(i + 128, 0); g.lineTo(i, 128); g.stroke(); }
+    const tx = new THREE.CanvasTexture(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(3, 5); tx.colorSpace = THREE.SRGBColorSpace;
+    FX.cover = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, 1, 6, 16), new THREE.MeshStandardMaterial({ color: 0x6a3a44, map: tx, roughness: 1 })); FX.cover.castShadow = FX.cover.receiveShadow = true; FX.cover.visible = false; scene.add(FX.cover); }
+  FX.fill2 = new THREE.SpotLight(0xffffff, 0, 30, 0.5, 0.6, 1.2); scene.add(FX.fill2, FX.fill2.target);
   for (let i = 0; i < 2; i++) { const l = new THREE.PointLight(0xff9a50, 0, 11, 2); l.castShadow = i === 0; if (i === 0) { l.shadow.mapSize.set(512, 512); l.shadow.bias = -0.002; } scene.add(l); FX.lights.push(l); }
 }
 
@@ -454,7 +480,7 @@ function groundY(x, z) {
   return y - 0.02;
 }
 const HARB = V(-45, 0, 45), MINE = V(-49, 0, -51), GRAVES = V(-24, 0, 17), CHOP = V(22, 0, -8), BUILD = V(-27, 0, -4), ROAD = V(31, 0, -27), FUCHU = V(42, 0, 22), GARDEN = V(38, 0, -32);
-const CLEARS = [[HARB, 16], [MINE, 6], [GRAVES, 7], [CHOP, 6], [BUILD, 8], [ROAD, 7], [FUCHU, 17], [GARDEN, 6], [V(-34.6, 0, -38.6), 4.5], [V(-31.5, 0, -44), 3.5]];
+const CLEARS = [[HARB, 16], [MINE, 6], [GRAVES, 7], [CHOP, 6], [BUILD, 8], [ROAD, 7], [FUCHU, 17], [GARDEN, 6], [V(-34.6, 0, -38.6), 4.5], [V(-31.5, 0, -44), 3.5], [V(88, 0, -10), 34], [V(64, 0, -10), 8]];
 function nearClear(x, z, r) { return [CAMP, FARM].some((c) => Math.hypot(x - c.x, z - c.z) < r) || CLEARS.some(([c, rr]) => Math.hypot(x - c.x, z - c.z) < rr); }
 
 async function buildA() {
@@ -747,10 +773,36 @@ async function buildA2(S) {
   for (let i = 0; i < 14; i++) { const z = -60 + i * 2.2, x = -32 + Math.sin((z + 45) * 0.25) * 1.4 + (i % 2 ? 1.1 : -1.1); await put("n", "Pebble_Round_" + (1 + i % 5), "A", x, groundY(x, z), z, i, 1.4); }
   for (let i = 0; i < 16; i++) { const x = -36 + (i % 4) * 1.4 + Math.sin(i) * 0.4, z = -40 + Math.floor(i / 4) * 1.3; await put("n", ["Fern_1", "Bush_Common", "Plant_1", "Plant_7"][i % 4], "A", x, groundY(x, z), z, i, 0.6); }
   // bašta na farmi
+  { const pk = snow(new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 1 })); const gx0 = GARDEN.x - 3.8, gx1 = GARDEN.x + 3.6, gz0 = GARDEN.z - 2.3, gz1 = GARDEN.z + 2.4;
+    const fence = (x0, z0, x1, z1) => { const L = Math.hypot(x1 - x0, z1 - z0), n = Math.round(L / 0.3), ry = Math.atan2(x1 - x0, z1 - z0); for (let k = 0; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, z = z0 + (z1 - z0) * k / n; bx(0.06, 0.8 + (k % 2) * 0.06, 0.04, pk, x, groundY(x, z) + 0.4, z, S, ry); }
+      for (const hh of [0.3, 0.62]) { const r = bx(0.03, 0.06, L, pk, (x0 + x1) / 2, groundY((x0 + x1) / 2, (z0 + z1) / 2) + hh, (z0 + z1) / 2, S, ry); } };
+    fence(gx0, gz0, gx1, gz0); fence(gx0, gz0, gx0, gz1); fence(gx1, gz0, gx1, GARDEN.z + 0.3); fence(gx0, gz1, GARDEN.x + 1.6, gz1);
+    const lf = new THREE.MeshStandardMaterial({ color: 0x3e6a2a, roughness: 0.8, side: THREE.DoubleSide }), rad = new THREE.MeshStandardMaterial({ color: 0xeae6dc, roughness: 0.6 }), car = new THREE.MeshStandardMaterial({ color: 0xd8742a, roughness: 0.6 });
+    for (let i = 0; i < 12; i++) for (const [z, kind] of [[GARDEN.z - 1.0, 0], [GARDEN.z + 0.5, 1]]) { const x = GARDEN.x - 3 + i * 0.5; const y = groundY(x, z) + 0.06;
+      const top = kind ? car : rad; const c = new THREE.Mesh(new THREE.CylinderGeometry(kind ? 0.03 : 0.05, kind ? 0.025 : 0.045, kind ? 0.05 : 0.12, 8), top); c.position.set(x, y + (kind ? 0.02 : 0.05), z); S.add(c);
+      for (let k = 0; k < 5; k++) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.05, kind ? 0.22 : 0.3), lf); l.position.set(x, y + 0.14, z); l.rotation.set(0.35 * Math.cos(k * 1.3), k * 1.26, 0.35 * Math.sin(k * 1.3)); S.add(l); } } }
+  minka(S, GARDEN.x + 0.5, GARDEN.z - 7.5, 0.1, 0.5);
   for (let r = 0; r < 4; r++) for (let i = 0; i < 7; i++) { const x = GARDEN.x - 3 + i * 0.8, z = GARDEN.z - 1.5 + r * 1.0; const cab = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), snow(new THREE.MeshStandardMaterial({ color: 0x4c6a36, roughness: 0.8 }))); cab.scale.y = 0.7; cab.position.set(x, groundY(x, z) + 0.1, z); cab.castShadow = true; S.add(cab); }
   for (let r = 0; r < 4; r++) { const row = new THREE.Mesh(new THREE.BoxGeometry(6, 0.12, 0.5), snow(new THREE.MeshStandardMaterial({ color: 0x3a2c20, roughness: 1 }))); row.position.set(GARDEN.x, groundY(GARDEN.x, GARDEN.z - 1.5 + r) + 0.03, GARDEN.z - 1.5 + r); S.add(row); }
   // --- groblje: drveni znaci u snegu ---
-  for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { const x = GRAVES.x - 4 + i * 1.0 + (r % 2) * 0.3, z = GRAVES.z - 2 + r * 1.6; const h = 0.8 + ((i * 7 + r * 3) % 5) * 0.08; const p = bx(0.13, h, 0.05, dwood, x, h / 2, z, S); p.rotation.z = ((i * 13 + r) % 7 - 3) * 0.03; }
+  { const sotTex = canvasTex(64, 512, (g, w, h) => { g.fillStyle = "#c8b48c"; g.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(90,70,40,${0.08 + Math.random() * 0.1})`; g.fillRect(0, Math.random() * h, w, 1 + Math.random() * 3); }
+      g.fillStyle = "#1a1410"; for (let k = 0; k < 9; k++) { const y = 70 + k * 46; g.fillRect(w / 2 - 9, y, 18, 4); g.fillRect(w / 2 - 2, y - 6, 4, 26); if (k % 2) g.fillRect(w / 2 - 10, y + 12, 7, 3); else g.fillRect(w / 2 + 3, y + 12, 8, 3); g.fillRect(w / 2 - 8, y + 22, 16, 3); } });
+    const sotM = snow(new THREE.MeshStandardMaterial({ map: sotTex, roughness: 0.95 }));
+    const sotG = (hh) => { const sh = new THREE.Shape(); const w = 0.12; sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, hh - 0.12); for (let k = 0; k < 3; k++) { const y = hh - 0.12 + k * 0.03; sh.lineTo(w / 2 - 0.01, y + 0.01); sh.lineTo(w / 2, y + 0.02); } sh.lineTo(0, hh); sh.lineTo(-w / 2, hh - 0.04);
+      for (let k = 2; k >= 0; k--) { const y = hh - 0.12 + k * 0.03; sh.lineTo(-w / 2, y + 0.02); sh.lineTo(-w / 2 + 0.01, y + 0.01); } sh.lineTo(-w / 2, 0);
+      const gg = new THREE.ExtrudeGeometry(sh, { depth: 0.016, bevelEnabled: false }); gg.translate(0, 0, -0.008); const uv = gg.attributes.uv; const pos = gg.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / w + 0.5, pos.getY(i) / hh); return gg; };
+    const mound = snow(new THREE.MeshStandardMaterial({ color: 0xeef2f8, roughness: 0.9 })); const stoneM = snow(new THREE.MeshStandardMaterial({ color: 0x6a6a66, roughness: 0.95 }));
+    A.candles = [];
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) { const x = GRAVES.x - 4.2 + i * 1.5 + (r % 2) * 0.5, z = GRAVES.z - 2.4 + r * 1.9; const gy0 = groundY(x, z);
+      const m = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 10), mound); m.scale.set(0.42, 0.16, 0.7); m.position.set(x, gy0 - 0.02, z + 0.55); m.receiveShadow = m.castShadow = true; S.add(m);
+      const n = 1 + ((i + r * 2) % 3); for (let k = 0; k < n; k++) { const hh = 1.05 + ((i * 7 + r * 3 + k) % 5) * 0.1; const so = new THREE.Mesh(sotG(hh), sotM); so.position.set(x - (n - 1) * 0.07 + k * 0.14, gy0 - 0.05, z - k * 0.03); so.rotation.set(-0.03 + k * 0.02, (k - 1) * 0.06, ((i * 13 + r + k) % 7 - 3) * 0.02); so.castShadow = true; S.add(so); }
+      if ((i + r) % 2 === 0) { const st = bx(0.22, 0.45, 0.16, stoneM, x + 0.32, gy0 + 0.2, z + 0.05, S); st.castShadow = true; bx(0.3, 0.06, 0.22, stoneM, x + 0.32, gy0 + 0.45, z + 0.05, S); }
+      if ((i * 3 + r) % 3 !== 1) { const cx = x + 0.12, cz = z + 0.2; const c = cyl(0.018, 0.02, 0.11, new THREE.MeshStandardMaterial({ color: 0xf0e8d8, roughness: 0.6 }), 8); c.position.set(cx, gy0 + 0.05, cz); S.add(c);
+        const f = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 0.08), FLAME_M.clone()); f.material.uniforms = { uT: { value: 0 }, uSeed: { value: i + r * 7 } }; f.position.set(cx, gy0 + 0.14, cz); S.add(f); A.candles.push(f); } }
+    const crowM = new THREE.MeshStandardMaterial({ color: 0x0c0c10, roughness: 0.6 }); A.crows = [];
+    for (const [x, z, ry] of [[GRAVES.x - 1.2, GRAVES.z - 0.5, 0.6], [GRAVES.x + 1.85, GRAVES.z + 1.4, -1.2], [GRAVES.x - 2.6, GRAVES.z + 1.4, 2.2]]) { const c = new THREE.Group(); const b = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), crowM); b.scale.set(0.8, 0.8, 1.4); c.add(b); const hd = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 6), crowM); hd.position.set(0, 0.06, 0.09); c.add(hd);
+      const bk = new THREE.Mesh(new THREE.ConeGeometry(0.012, 0.05, 6), crowM); bk.rotation.x = Math.PI / 2; bk.position.set(0, 0.055, 0.14); c.add(bk); const tl = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.01, 0.1), crowM); tl.position.set(0, -0.01, -0.12); tl.rotation.x = 0.3; c.add(tl);
+      c.position.set(x, groundY(x, z) + 1.2, z); c.rotation.y = ry; S.add(c); A.crows.push(c); } }
   // --- gradilište (zatvorenici grade) ---
   const BG = new THREE.Group(); BG.position.copy(BUILD); BG.rotation.y = 0.3; S.add(BG);
   for (let i = 0; i < 4; i++) for (const z of [-2, 2]) bx(0.22, 3.6, 0.22, wood, -3 + i * 2, 1.8, z, BG);
@@ -758,21 +810,50 @@ async function buildA2(S) {
   for (let i = 0; i < 6; i++) bx(3.2, 0.2, 0.2, wood, 3.6, 0.1 + i * 0.2, -0.6 + (i % 3) * 0.25, BG);
   for (let i = 0; i < 8; i++) { const st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), rock); st.position.set(-4.2 + (i % 4) * 0.5, 0.2 + Math.floor(i / 4) * 0.35, 3.2); BG.add(st); }
   // --- seča šume (put) i cepanje drva ---
-  for (let i = 0; i < 6; i++) { const lg = cyl(0.16, 0.2, 4.5, new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: 1 }), 10); lg.rotation.z = Math.PI / 2; lg.rotation.y = 0.2 + i * 0.5; lg.position.set(ROAD.x - 3 + i * 1.3, groundY(ROAD.x, ROAD.z) + 0.18, ROAD.z + 2.5 - i * 0.6); lg.castShadow = true; S.add(lg); }
-  for (let i = 0; i < 5; i++) { const st = cyl(0.22, 0.26, 0.45, new THREE.MeshStandardMaterial({ color: 0x6a5038, roughness: 1 }), 10); st.position.set(ROAD.x - 4 + i * 2, groundY(ROAD.x - 4 + i * 2, ROAD.z - 2) + 0.2, ROAD.z - 2); S.add(st); }
+  for (let i = 0; i < 6; i++) { const row = i < 3 ? 0 : i < 5 ? 1 : 2; const col = i < 3 ? i : i < 5 ? i - 3 + 0.5 : 1; const lg = cyl(0.18, 0.2, 4.5, new THREE.MeshStandardMaterial({ color: 0x4a3626, roughness: 1 }), 10); lg.rotation.z = Math.PI / 2; lg.position.set(ROAD.x - 1, groundY(ROAD.x, ROAD.z + 3.4) + 0.19 + row * 0.33, ROAD.z + 3.4 + (col - 1) * 0.38); lg.castShadow = true; S.add(lg); }
+  for (let i = 0; i < 5; i++) { const st = cyl(0.22, 0.26, 0.45, new THREE.MeshStandardMaterial({ color: 0x6a5038, roughness: 1 }), 10); st.position.set(ROAD.x - 3 + i * 2, groundY(ROAD.x - 3 + i * 2, ROAD.z - 0.9) + 0.2, ROAD.z - 0.9); S.add(st); }
   for (let i = 0; i < 10; i++) await put("n", "Pine_" + (1 + i % 5), "A", ROAD.x - 8 + i * 1.8, groundY(ROAD.x - 8 + i * 1.8, ROAD.z - 5.5) - 0.1, ROAD.z - 5.5 - (i % 3), i, 0.9 + (i % 3) * 0.15);
   const block = cyl(0.3, 0.33, 0.5, new THREE.MeshStandardMaterial({ color: 0x6a5038, roughness: 1 }), 12); block.position.set(CHOP.x, groundY(CHOP.x, CHOP.z) + 0.25, CHOP.z); block.castShadow = true; S.add(block);
   for (let i = 0; i < 12; i++) { const lg = cyl(0.1, 0.1, 1.2, new THREE.MeshStandardMaterial({ color: 0x5a4230, roughness: 1 }), 8); lg.rotation.z = Math.PI / 2; lg.position.set(CHOP.x + 1.6, groundY(CHOP.x + 1.6, CHOP.z) + 0.1 + Math.floor(i / 4) * 0.19, CHOP.z - 0.6 + (i % 4) * 0.2 + (Math.floor(i / 4) % 2) * 0.1); lg.rotation.y = Math.PI / 2; lg.castShadow = true; S.add(lg); }
   // --- Fuchu: moderan betonski zatvor ---
   const conc = snow(new THREE.MeshStandardMaterial({ color: 0xa8a8a4, roughness: 0.92 })); const concD = snow(new THREE.MeshStandardMaterial({ color: 0x8a8a88, roughness: 0.95 }));
   const F = new THREE.Group(); F.position.copy(FUCHU); S.add(F);
-  bx(30, 5, 0.5, conc, 0, 2.5, 12, F); bx(30, 5, 0.5, conc, 0, 2.5, -12, F); bx(0.5, 5, 24, conc, -15, 2.5, 0, F); bx(0.5, 5, 24, conc, 15, 2.5, 0, F);
-  bx(4, 0.6, 0.7, concD, 0, 4.9, 12.1, F); const gateF = bx(3.4, 3.6, 0.2, iron, 0, 1.8, 12.3, F);
+  bx(13, 5, 0.5, conc, -8.5, 2.5, 12, F); bx(13, 5, 0.5, conc, 8.5, 2.5, 12, F); bx(30, 5, 0.5, conc, 0, 2.5, -12, F); bx(0.5, 5, 24, conc, -15, 2.5, 0, F); bx(0.5, 5, 24, conc, 15, 2.5, 0, F);
+  bx(4.4, 1.3, 0.8, concD, 0, 4.4, 12.1, F); for (const sx of [-1, 1]) bx(0.6, 5.4, 0.9, concD, sx * 2.25, 2.7, 12.1, F);
+  { const plate = new THREE.MeshStandardMaterial({ color: 0x3a3e44, metalness: 0.6, roughness: 0.5 }); A.fuLeaves = [];
+    for (const sx of [-1, 1]) { const pv = new THREE.Group(); pv.position.set(FUCHU.x + sx * 1.95, 0, FUCHU.z + 12.4); S.add(pv); A.fuLeaves.push(pv);
+      const lf = new THREE.Group(); lf.position.x = -sx * 0.975; pv.add(lf); bx(1.95, 0.9, 0.1, plate, 0, 0.45, 0, lf); bx(1.95, 0.12, 0.12, plate, 0, 3.7, 0, lf); bx(1.95, 0.12, 0.12, plate, 0, 2.2, 0, lf);
+      for (let k = 0; k < 9; k++) { const b = cyl(0.02, 0.02, 2.9, iron, 6); b.position.set(-0.88 + k * 0.22, 2.3, 0); lf.add(b); } lf.traverse((n) => n.isMesh && (n.castShadow = true)); } }
+  { class Helix extends THREE.Curve { constructor(L) { super(); this.L = L; } getPoint(u) { const a = u * this.L / 0.28 * Math.PI * 2; return new THREE.Vector3(u * this.L - this.L / 2, Math.sin(a) * 0.2, Math.cos(a) * 0.2); } }
+    const wireM = new THREE.MeshStandardMaterial({ color: 0x5a5a58, metalness: 0.7, roughness: 0.4 });
+    for (const [x, L] of [[-8.75, 12.5], [8.75, 12.5]]) { const tb = new THREE.Mesh(new THREE.TubeGeometry(new Helix(L), 900, 0.007, 4, false), wireM); tb.position.set(x, 5.25, 12); F.add(tb);
+      for (let k = 0; k <= 10; k++) { const po = bx(0.05, 0.6, 0.05, iron, x - L / 2 + k * L / 10, 5.25, 12, F); po.rotation.x = -0.35; } }
+    const tw = new THREE.Group(); tw.position.set(-4.6, 0, 10.6); F.add(tw); for (const [a, b] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) bx(0.22, 7.4, 0.22, concD, a, 3.7, b, tw);
+    bx(2.6, 1.0, 2.6, conc, 0, 7.6, 0, tw); const gl = glow(0xffd8a0, 1.4); bx(2.62, 0.45, 2.62, gl, 0, 8.35, 0, tw); bx(3.2, 0.25, 3.2, concD, 0, 8.7, 0, tw);
+    const spot = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 0.3, 10), iron); spot.position.set(0, 9.0, 1.0); spot.rotation.x = 0.8; tw.add(spot);
+    for (const sx of [-1, 1]) { const lm = bx(0.3, 0.2, 0.2, glow(0xffd090, 2.0), sx * 2.25, 4.95, 12.6, F); } }
+  const gateF = new THREE.Group();
   const winTex = canvasTex(512, 256, (g, w, h) => { g.fillStyle = "#b4b4b0"; g.fillRect(0, 0, w, h); for (let r = 0; r < 3; r++) for (let c = 0; c < 10; c++) { g.fillStyle = (r + c) % 4 === 0 ? "#e8c890" : "#2a2e34"; g.fillRect(14 + c * 50, 20 + r * 80, 26, 44); g.fillStyle = "#555"; for (let k = 0; k < 3; k++) g.fillRect(16 + c * 50 + k * 9, 20 + r * 80, 2, 44); } });
   const blk = new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.9 });
   for (const [x, z, ry] of [[-5, 0, 0], [6, -3, Math.PI / 2]]) { const b = bx(16, 10, 6, blk, x, 5, z, F, ry); b.material = [conc, conc, conc, conc, blk, blk]; bx(16.6, 0.4, 6.6, concD, x, 10.2, z, F, ry); }
   bx(2.4, 9, 2.4, conc, 13.5, 4.5, 10.5, F); bx(3.4, 1.6, 3.4, concD, 13.5, 9.8, 10.5, F); bx(3.8, 0.3, 3.8, conc, 13.5, 10.7, 10.5, F);
-  A.fuGate = gateF.parent ? new THREE.Group() : null; A.fuGate = new THREE.Group(); A.fuGate.position.set(FUCHU.x, 0, 0); S.add(A.fuGate); F.remove(gateF); gateF.position.set(0, 1.8, FUCHU.z + 12.3); A.fuGate.add(gateF);
+  A.fuGate = new THREE.Group(); S.add(A.fuGate);
+  { const road = new THREE.Mesh(new THREE.PlaneGeometry(4, 22), snow(new THREE.MeshStandardMaterial({ color: 0x6a665e, roughness: 1 }))); road.rotation.x = -Math.PI / 2; road.position.set(FUCHU.x, 0.03, FUCHU.z + 23.5); road.receiveShadow = true; S.add(road); }
+  // dolina sa gradom (townLights) i litica
+  A.town = new THREE.Group(); S.add(A.town); A.townWin = [];
+  { const TC = V(88, 0, -10); const wallM = snow(new THREE.MeshStandardMaterial({ color: 0x5a4a3a, roughness: 1 })); const roofM = snow(new THREE.MeshStandardMaterial({ color: 0x3a3430, roughness: 1 }));
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 70; i++) { const st = i % 7; const x = TC.x - 16 + Math.floor(i / 7) * 3.4 + rnd() * 1.2, z = TC.z - 18 + st * 5.6 + rnd() * 1.4; const y = groundY(x, z); const w = 2 + rnd() * 1.2, d = 2.4 + rnd() * 1.4, hh = 1.6 + rnd() * 0.6;
+      const h = new THREE.Group(); h.position.set(x, y, z); h.rotation.y = (rnd() - 0.5) * 0.2; A.town.add(h); bx(w, hh, d, wallM, 0, hh / 2, 0, h);
+      const rf = new THREE.Mesh(new THREE.ConeGeometry(Math.max(w, d) * 0.78, 1.3, 4), roofM); rf.rotation.y = Math.PI / 4; rf.scale.set(w / Math.max(w, d), 1, d / Math.max(w, d)); rf.position.y = hh + 0.62; h.add(rf);
+      const m = new THREE.MeshBasicMaterial({ color: 0x000000 }); m.userData.on = rnd(); A.townWin.push(m); for (const sx of [-1, 1]) { const wn = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 0.6), m); wn.position.set(sx * w * 0.25, hh * 0.55, d / 2 + 0.01); h.add(wn); const wb = wn.clone(); wb.position.z = -d / 2 - 0.01; wb.rotation.y = Math.PI; h.add(wb); } }
+    for (let k = 0; k < 7; k++) for (let j = 0; j < 12; j++) { const x = TC.x - 17 + j * 3, z = TC.z - 15.4 + k * 5.6; const m = new THREE.MeshBasicMaterial({ color: 0x000000 }); m.userData.on = 0.15 + rnd() * 0.85; m.userData.lamp = 1; A.townWin.push(m); const l = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), m); l.position.set(x, groundY(x, z) + 2.2, z); A.town.add(l); }
+    const rockM = snow(new THREE.MeshStandardMaterial({ color: 0x4a4744, roughness: 1, flatShading: true }));
+    const cl = new THREE.Mesh(new THREE.CylinderGeometry(6, 9, 12, 9, 3), rockM); const pa = cl.geometry.attributes.position; for (let i = 0; i < pa.count; i++) { const yy = pa.getY(i); if (yy < 5.9) { pa.setX(i, pa.getX(i) * (0.85 + ((i * 37) % 11) / 30)); pa.setZ(i, pa.getZ(i) * (0.85 + ((i * 53) % 13) / 34)); } }
+    cl.geometry.computeVertexNormals(); cl.position.set(64, 6 + groundY(64, -10) - 0.4, -10); cl.castShadow = cl.receiveShadow = true; A.town.add(cl);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(6.1, 6.1, 0.3, 9), snow(new THREE.MeshStandardMaterial({ color: 0xeef2f8, roughness: 0.9 }))); top.position.set(64, 12 + groundY(64, -10) - 0.3, -10); A.town.add(top);
+    A.cliffTop = 12 + groundY(64, -10) - 0.15; }
+  A.town.visible = false;
   // japanski park: kamena lampa i bor kod klupe
   toro(S, PARK.x + 1.2, PARK.z - 2.4, 0.9); await put("n", "TwistedTree_2", "A", PARK.x + 2.4, 0, PARK.z - 3.2, 0.6, 0.5);
   // ćebe, rupa u snegu, kontra svetlo
@@ -1164,6 +1245,12 @@ async function buildG() {
 // [start, end, set, camFrom, lookFrom, camTo, lookTo, fov, focus, aperture, extra]
 // =====================================================================
 const PRB = V(BX - 1.3, 0.16, -0.3);
+function hugW(u) { return ease((u - 0.5) / 0.16); }
+function HUGIK(me, other, dy) {
+  const mk = (side, sgn, lvl) => ({ side, w: (u) => hugW(u), target: (u, a) => { const o = ACT[other]; const c = bonePos(o, lvl); return c.add(actFwd(o).multiplyScalar(-0.12)).add(actRight(a).multiplyScalar(0.13 * sgn)).add(V(0, dy, 0)); },
+    pole: (u, a) => bonePos(a, "upperarm_" + side).add(actRight(a).multiplyScalar(0.5 * sgn)).add(V(0, -0.45, 0)).add(actFwd(a).multiplyScalar(-0.1)) });
+  return [mk("r", 1, "spine_03"), mk("l", -1, "spine_03")];
+}
 const SEATF = V(PARK.x + 0.04, 0.6, PARK.z - 0.55), SEATC = V(PARK.x + 0.04, 0.6, PARK.z + 0.55), SEATC_ROOT = V(PARK.x - 0.29, 0.058, PARK.z + 0.55);
 const gy = (x, z, dy = 0) => V(x, groundY(x, z) + dy, z);
 // Šabloni kadrova: [set, camFrom, lookFrom, camTo, lookTo, fov, focus, aperture, extra]
@@ -1199,7 +1286,7 @@ const TPL = {
   bListen: ["B", null, null, null, null, 34, "head:pr", 0.0014, { cast: [["pr", "Sitting_Idle_Loop", V(BX - 0.3, 0.07, 1.42), Math.PI / 2 + 0.15], ["gd", "Walk_Loop", null, -Math.PI / 2, { walk: [V(BX + 4.5, 0, 4.0), V(BX - 3.0, 0, 4.0), 1.25] }]], rel: ["pr", [0.95, 0.75, 0.0], [0.82, 0.62, 0.0], -0.04] }],
   boots: ["B", V(BX - 1.6, 0.22, 3.55), V(BX + 1.5, 0.2, 4.1), V(BX - 1.4, 0.22, 3.55), V(BX + 0.6, 0.22, 4.1), 40, "feet:gd", 0.0025, { cast: [["gd", "Walk_Loop", null, -Math.PI / 2, { walk: [V(BX + 4.0, 0, 4.15), V(BX - 1.0, 0, 4.15), 1.25] }]] }],
   corridor: ["B", V(BX + 0.2, 1.55, 1.2), V(BX + 0.4, 1.5, 6), V(BX + 0.25, 1.55, 1.55), V(BX + 0.4, 1.55, 6), 44, V(BX + 0.4, 1.4, 5.5), 0.0006, { bMode: "dim" }],
-  beat: ["B", V(BX + 0.05, 1.45, 1.88), V(BX - 0.15, 1.15, 0.2), V(BX - 0.1, 1.4, 1.85), V(BX - 0.2, 1.1, 0.2), 58, "head:pr", 0.0012, { bMode: "dim", hits: [0.4], cast: [["pr", null, V(BX - 0.55, 0, 0.2), Math.PI / 2, { seq: [["Idle_Loop", 0], ["Hit_Head", 0.4 * 2.6, { rate: 0.7 }], ["Crouch_Idle_Loop", 0.4 * 2.6 + 0.55, { rate: 0.5 }]] }], ["gd", null, V(BX + 0.22, 0, 0.2), -Math.PI / 2, { seq: [["Idle_Loop", 0], ["Punch_Cross", 0.4 * 2.6 - 0.32], ["Idle_Loop", 0.4 * 2.6 + 0.75]], hold: { l: "baton" } }]] }],
+  beat: ["B", V(BX + 0.05, 1.45, 1.88), V(BX - 0.15, 1.15, 0.2), V(BX - 0.1, 1.4, 1.85), V(BX - 0.2, 1.1, 0.2), 58, "head:pr", 0.0012, { bMode: "dim", hits: [0.4], cast: [["pr", null, V(BX - 0.55, 0, 0.2), Math.PI / 2, { seq: [["Idle_Loop", 0], ["Hit_Head", [0.4, 0], { rate: 0.7 }], ["Crouch_Idle_Loop", [0.4, 0.55], { rate: 0.5 }]] }], ["gd", null, V(BX + 0.22, 0, 0.2), -Math.PI / 2, { seq: [["Idle_Loop", 0], ["Punch_Cross", [0.4, -0.32]], ["Idle_Loop", [0.4, 0.75]]], hold: { l: "baton" } }]] }],
   cold: ["B", null, null, null, null, 34, "head:pr", 0.0012, { bMode: "dim", breath: "pr", cast: [["pr", "Idle_Loop", V(BX - 0.3, 0, 0.4), 0.3, { rate: 0.4, shiver: 0.04 }]], rel: ["pr", [1.6, 0.3, -0.2], [1.3, 0.25, -0.15], -0.2] }],
   lockPick: ["B", V(BX + 0.75, 1.02, 2.3), V(BX + 0.58, 0.97, 2.02), V(BX + 0.72, 1.0, 2.24), V(BX + 0.58, 0.97, 2.02), 30, "lock", 0.0022, { wire: 1, jiggle: 1, cast: [["pr", "Pistol_Aim_Down", null, 0, { handTo: ["hand_r", V(BX + 0.46, 0.9, 1.9)], handJit: 0.006 }]] }],
   sprint: ["A", V(1.5, 1.4, 30), V(0, 1.4, 45), V(1.2, 1.5, 32), V(0, 1.4, 47), 38, "head:pr", 0.0004, { mode: "dawn", cast: [["pr", "Sprint_Loop", null, 0, { walk: [V(0.5, 0, 32.5), V(0.5, 0, 48), 6.0] }]] }],
@@ -1263,24 +1350,27 @@ const TPL = {
   // ======== NOVI KADROVI (ispravke) ========
   mapHold: ["X", V(0, 0, 0), V(0, 0, -1), V(0, 0, 0), V(0, 0, -1), 40, null, 0.0001, {}],
   village: ["A", V(-1.6, 1.75, 23.5), V(0.2, 1.5, 40), V(-0.7, 1.65, 26.5), V(0.2, 1.5, 42), 40, V(0, 1.5, 33), 0.0003, { mode: "dawn", cast: [["host", "Walk_Loop", null, Math.PI, { walk: [V(1.3, 0, 37), V(1.1, 0, 28), 1.0] }], ["mother", "Walk_Loop", null, 0, { walk: [V(-1.6, 0, 30.5), V(-1.6, 0, 37), 0.85] }], ["child", "Walk_Loop", null, 0, { walk: [V(-1.0, 0, 30.7), V(-1.0, 0, 37), 0.85], rate: 1.35 }], ["farmer", "Idle_Talking_Loop", V(2.6, 0, 33.5), -Math.PI / 2 - 0.3]] }],
-  fatherDeath: ["H", V(HX - 1.75, 0.95, 1.55), V(HX - 0.4, 0.35, 0.2), V(HX - 1.6, 0.9, 1.3), V(HX - 0.4, 0.35, 0.2), 38, V(HX - 0.3, 0.5, 0.4), 0.0012, { hMode: "rich", cast: [["father", "Death01", null, Math.PI / 2, { once: 1, off: 2.39, pelvisAt: V(HX - 0.9, 0.22, 0.25) }], ["mother", "Fixing_Kneeling", V(HX - 0.1, 0, 0.1), -Math.PI / 2, { rate: 0.12, off: 1.5 }], ["child", "Crouch_Idle_Loop", V(HX - 0.15, 0, 0.85), -Math.PI / 2 - 0.3, { rate: 0.4 }]] }],
+  fatherDeath: ["H", V(HX - 1.8, 1.75, 1.65), V(HX - 0.75, 0.25, 0.0), V(HX - 1.65, 1.6, 1.4), V(HX - 0.75, 0.25, 0.05), 40, V(HX - 0.8, 0.3, -0.3), 0.0012, { hMode: "rich", cover: { who: "father", color: 0x7a3c48, w: 0.55, h: 0.2, lift: 0.02 }, fill: [V(HX - 1.4, 1.4, 0.6), 2.2, 0xffc890], cast: [["father", "Death01", null, 0, { once: 1, off: 2.39, pelvisAt: V(HX - 0.85, 0.2, 0.15), ik: [{ side: "r", target: (u, a) => bonePos(a, "spine_02").add(V(0, 0.16, 0)).add(actRight(a).multiplyScalar(0.06)), pole: (u, a) => bonePos(a, "upperarm_r").add(actRight(a).multiplyScalar(0.4)).add(V(0, 0.1, 0)) }, { side: "l", target: (u, a) => bonePos(a, "spine_02").add(V(0, 0.18, 0)).add(actRight(a).multiplyScalar(-0.05)), pole: (u, a) => bonePos(a, "upperarm_l").add(actRight(a).multiplyScalar(-0.4)).add(V(0, 0.1, 0)) }, { side: "r", leg: 1, target: (u, a) => { const p = bonePos(a, "pelvis"); const ax = p.clone().sub(bonePos(a, "neck_01")).setY(0).normalize(); const sd = new THREE.Vector3(-ax.z, 0, ax.x); return p.add(ax.multiplyScalar(0.86)).add(sd.multiplyScalar(0.09)).setY(p.y - 0.02); }, pole: (u, a) => bonePos(a, "pelvis").add(V(0, 0.8, 0)) }, { side: "l", leg: 1, target: (u, a) => { const p = bonePos(a, "pelvis"); const ax = p.clone().sub(bonePos(a, "neck_01")).setY(0).normalize(); const sd = new THREE.Vector3(-ax.z, 0, ax.x); return p.add(ax.multiplyScalar(0.86)).add(sd.multiplyScalar(-0.09)).setY(p.y - 0.02); }, pole: (u, a) => bonePos(a, "pelvis").add(V(0, 0.8, 0)) }] }], ["mother", "Crouch_Idle_Loop", V(HX - 0.15, 0, -0.25), -Math.PI / 2, { rate: 0.3, shiver: 0.015, post: (u, a) => a.bones.Head.quaternion.multiply(_qq.setFromEuler(_ee.set(0.45, 0, 0))) }], ["child", "Idle_Loop", V(HX + 0.25, 0, 0.55), -Math.PI / 2 - 0.4, { rate: 0.4, post: (u, a) => a.bones.Head.quaternion.multiply(_qq.setFromEuler(_ee.set(0.5, 0, 0))) }]] }],
   shack: ["H", V(HX - 0.05, 0.95, 1.15), V(HX - 0.62, 0.5, -0.2), V(HX - 0.15, 0.9, 0.95), V(HX - 0.62, 0.5, -0.2), 34, "head:child", 0.0016, { hMode: "poor", cast: [["child", "Sitting_Idle_Loop", null, 0.35, { rate: 0.5, pelvisAt: V(HX - 0.6, 0.36, -0.3), hold: { r: "bowl" } }]] }],
   harbor: ["A", V(HARB.x - 15, 2.3, HARB.z + 6.5), V(HARB.x - 5, 0.8, HARB.z), V(HARB.x - 13.6, 2.1, HARB.z + 5.6), V(HARB.x - 5, 0.8, HARB.z), 40, V(HARB.x - 4.5, 0.8, HARB.z), 0.0004, { mode: "dawn", harbor: 1, cast: [["young", "Fixing_Kneeling", V(HARB.x - 4.8, 0.48, HARB.z + 1.0), Math.PI, { rate: 0.6 }], ["farmer", "Walk_Loop", null, Math.PI / 2, { walk: [V(HARB.x - 13, 0.48, HARB.z - 0.3), V(HARB.x - 6, 0.48, HARB.z - 0.3), 1.0], hold: { r: "log" } }]] }],
-  docksSleep: ["A", V(HARB.x + 4.4, 0.75, HARB.z + 5.6), V(HARB.x + 2.4, 0.2, HARB.z + 3.4), V(HARB.x + 4.1, 0.7, HARB.z + 5.2), V(HARB.x + 2.4, 0.2, HARB.z + 3.4), 36, V(HARB.x + 2.4, 0.25, HARB.z + 3.4), 0.0012, { mode: "night", heavy: 1, blanket: "young", cast: [["young", "Death01", null, 0.2, { once: 1, off: 2.39, pelvisAt: V(HARB.x + 2.45, 0.14, HARB.z + 3.4) }]] }],
+  docksSleep: ["A", V(HARB.x + 3.7, 1.3, HARB.z + 5.0), V(HARB.x + 2.1, 0.25, HARB.z + 4.2), V(HARB.x + 3.5, 1.2, HARB.z + 4.8), V(HARB.x + 2.1, 0.25, HARB.z + 4.2), 38, V(HARB.x + 2.45, 0.3, HARB.z + 3.4), 0.0012, { mode: "night", heavy: 1, breath: "young", cover: { who: "young", color: 0x5a4a3c, w: 0.55, h: 0.2 }, fill: [V(HARB.x + 3.2, 1.6, HARB.z + 4.0), 2.5, 0xffb070], cast: [["young", "Death01", null, 0.2 + Math.PI, { once: 1, off: 2.39, pelvisAt: V(HARB.x + 2.1, 0.14, HARB.z + 3.95), ik: [{ side: "r", target: (u, a) => bonePos(a, "spine_02").add(V(0, 0.16, 0)).add(actRight(a).multiplyScalar(0.06)), pole: (u, a) => bonePos(a, "upperarm_r").add(actRight(a).multiplyScalar(0.4)).add(V(0, 0.1, 0)) }, { side: "l", target: (u, a) => bonePos(a, "spine_02").add(V(0, 0.18, 0)).add(actRight(a).multiplyScalar(-0.05)), pole: (u, a) => bonePos(a, "upperarm_l").add(actRight(a).multiplyScalar(-0.4)).add(V(0, 0.1, 0)) }, { side: "r", leg: 1, target: (u, a) => { const p = bonePos(a, "pelvis"); const ax = p.clone().sub(bonePos(a, "neck_01")).setY(0).normalize(); const sd = new THREE.Vector3(-ax.z, 0, ax.x); return p.add(ax.multiplyScalar(0.86)).add(sd.multiplyScalar(0.09)).setY(p.y - 0.02); }, pole: (u, a) => bonePos(a, "pelvis").add(V(0, 0.8, 0)) }, { side: "l", leg: 1, target: (u, a) => { const p = bonePos(a, "pelvis"); const ax = p.clone().sub(bonePos(a, "neck_01")).setY(0).normalize(); const sd = new THREE.Vector3(-ax.z, 0, ax.x); return p.add(ax.multiplyScalar(0.86)).add(sd.multiplyScalar(-0.09)).setY(p.y - 0.02); }, pole: (u, a) => bonePos(a, "pelvis").add(V(0, 0.8, 0)) }] }]] }],
   burglarySneak: ["A", V(0.6, 1.35, 38.2), V(-5.4, 1.0, 42), V(0.1, 1.3, 38.9), V(-5.4, 1.0, 42), 38, "head:young", 0.0006, { mode: "night", cast: [["young", "Crouch_Fwd_Loop", null, -1.17, { walk: [V(-1.4, 0, 40.4), V(-4.4, 0, 41.7), 0.8] }], ["partner", "Crouch_Fwd_Loop", null, -1.2, { walk: [V(-0.4, 0, 40.0), V(-3.4, 0, 41.3), 0.8], off: 1.1 }]] }],
-  burglaryFight: ["A", V(-1.0, 1.35, 44.6), V(-5.0, 1.15, 42), V(-1.3, 1.3, 44.1), V(-5.0, 1.15, 42), 36, V(-4.6, 1.2, 42), 0.0008, { mode: "night", hits: [0.42], cast: [["host", null, V(-5.25, 0, 42), Math.PI / 2, { seq: [["Idle_Loop", 0], ["Hit_Head", 0.42 * 2.4, { rate: 0.7 }], ["Death01", 0.42 * 2.4 + 0.5, { rate: 1.1, off: 0.2 }]], hold: { l: "lantern" } }], ["partner", null, V(-4.55, 0, 42.15), -Math.PI / 2, { seq: [["Idle_Loop", 0], ["Punch_Cross", 0.42 * 2.4 - 0.32, { rate: 1.0 }], ["Idle_Loop", 0.42 * 2.4 + 0.7]], hold: { r: "baton" } }], ["young", "Idle_Loop", V(-4.2, 0, 41.3), -Math.PI / 2 - 0.5, { rate: 0.6 }]] }],
+  burglaryFight: ["A", V(-1.0, 1.35, 44.6), V(-5.0, 1.15, 42), V(-1.3, 1.3, 44.1), V(-5.0, 1.15, 42), 36, V(-4.6, 1.2, 42), 0.0008, { mode: "night", hits: [0.42], cast: [["host", null, V(-5.25, 0, 42), Math.PI / 2, { seq: [["Idle_Loop", 0], ["Hit_Head", [0.42, 0], { rate: 0.7 }], ["Death01", [0.42, 0.5], { rate: 1.1, off: 0.2 }]], hold: { l: "lantern" } }], ["partner", null, V(-4.55, 0, 42.15), -Math.PI / 2, { seq: [["Idle_Loop", 0], ["Punch_Cross", [0.42, -0.32], { rate: 1.0 }], ["Idle_Loop", [0.42, 0.7]]], hold: { r: "baton" } }], ["young", "Idle_Loop", V(-4.2, 0, 41.3), -Math.PI / 2 - 0.5, { rate: 0.6 }]] }],
   fleeSnow: ["A", V(1.6, 1.45, 27.2), V(-1.2, 1.2, 38), V(1.4, 1.4, 27.8), V(-0.8, 1.1, 36), 40, "head:young", 0.0005, { mode: "night", heavy: 1, cast: [["young", "Sprint_Loop", null, 2.88, { walk: [V(-2.6, 0, 42.5), V(0.4, 0, 29), 5.0] }]] }],
   partner: ["A", V(-5.3, 1.45, 43.9), V(-3.9, 1.15, 41.9), V(-5.2, 1.42, 43.6), V(-3.9, 1.15, 41.9), 34, "head:partner", 0.0012, { mode: "night", sepia: 1, cast: [["host", "Death01", V(-5.6, 0, 41.6), Math.PI / 2, { once: 1, off: 2.39 }], ["partner", "Idle_Loop", V(-4.4, 0, 42.3), -Math.PI / 2 - 0.4, { hold: { r: "baton" } }], ["young", "Idle_Loop", V(-3.6, 0, 41.4), -Math.PI / 2 + 0.3, { rate: 0.5 }]] }],
   court: ["K", V(KX + 1.8, 2.0, 4.6), V(KX, 1.45, -2.2), V(KX + 1.4, 1.9, 4.0), V(KX, 1.45, -2.2), 40, V(KX, 1.4, 0), 0.0005, { cuffs: 1, cast: [["pr", "Idle_Loop", V(KX, 0, -0.1), Math.PI, { rate: 0.5 }], ["gd", "Idle_Loop", V(KX + 0.9, 0, 0.8), Math.PI + 0.3, { hold: { r: "baton" } }], ["judge", "Sitting_Idle_Loop", null, 0, { pelvisAt: V(KX, 1.42, -2.75) }], ["judge2", "Sitting_Talking_Loop", null, 0, { pelvisAt: V(KX - 1.5, 1.42, -2.75), rate: 0.6 }], ["judge3", "Sitting_Idle_Loop", null, 0, { pelvisAt: V(KX + 1.5, 1.42, -2.75), off: 0.5 }]] }],
   court2: ["K", V(KX - 0.9, 1.75, 0.9), V(KX, 1.75, -2.6), V(KX - 0.7, 1.75, 0.6), V(KX, 1.8, -2.6), 36, "head:judge", 0.0008, { kWarm: 1, cast: [["judge", "Sitting_Talking_Loop", null, 0, { pelvisAt: V(KX, 1.42, -2.75), rate: 0.7 }], ["judge2", "Sitting_Idle_Loop", null, 0, { pelvisAt: V(KX - 1.5, 1.42, -2.75) }], ["judge3", "Sitting_Idle_Loop", null, 0, { pelvisAt: V(KX + 1.5, 1.42, -2.75), off: 0.5 }]] }],
-  gavel: ["K", V(KX + 1.35, 1.98, -1.45), V(KX + 0.9, 1.85, -2.25), V(KX + 1.3, 1.96, -1.55), V(KX + 0.9, 1.85, -2.25), 30, V(KX + 0.9, 1.86, -2.25), 0.003, { red: 1, gavel: 0.45, hits: [0.45], cast: [["judge", "Sitting_Idle_Loop", null, 0, { pelvisAt: V(KX, 1.42, -2.75) }]] }],
-  courtSentence: ["K", V(KX + 0.5, 1.62, 1.9), V(KX, 1.55, 0.0), V(KX + 0.12, 1.6, 0.62), V(KX, 1.6, 0.0), 34, "head:fug", 0.0016, { red: 1, cuffs: 1, cuffWho: "fug", cast: [["fug", "Idle_Loop", V(KX, 0, -0.1), 0, { rate: 0.3 }]] }],
+  gavel: ["K", V(KX + 1.05, 2.12, -1.5), V(KX + 0.3, 1.98, -2.35), V(KX + 0.95, 2.08, -1.62), V(KX + 0.3, 1.96, -2.35), 36, V(KX + 0.22, 1.9, -2.25), 0.003, { red: 1, gavel: 0.62, gavelAt: V(KX + 0.55, 1.92, -2.25), hits: [0.62], kFlash: 0.62,
+    cast: [["judge", "Sitting_Idle_Loop", null, 0, { pelvisAt: V(KX, 1.42, -2.75), ik: [{ side: "l", target: () => K.gavel.localToWorld(V(0.03, 0, 0)), pole: (u, a) => bonePos(a, "upperarm_l").add(V(0.4, -0.5, 0)) }] }]] }],
+  courtSentence: ["K", V(KX + 0.35, 1.58, 1.3), V(KX, 1.6, 0.0), V(KX + 0.1, 1.62, 0.42), V(KX, 1.62, 0.0), 36, "head:fug", 0.0016, { red: 1, cuffs: 1, cuffWho: "fug", shake: 0.004, kFlash: 0.02, cast: [["fug", "Idle_Loop", V(KX, 0, -0.1), 0, { rate: 0.3, shiver: 0.03, post: (u, a) => a.bones.Head.quaternion.multiply(_qq.setFromEuler(_ee.set(-0.12 * ease(u / 0.3), 0, 0))) }]] }],
   laborChop: ["A", gy(CHOP.x - 4.2, CHOP.z + 3.8, 1.7), gy(CHOP.x + 0.5, CHOP.z, 0.9), gy(CHOP.x - 3.6, CHOP.z + 3.2, 1.6), gy(CHOP.x + 0.5, CHOP.z, 0.9), 40, gy(CHOP.x, CHOP.z, 1), 0.0005, { mode: "day", breath: "pr", cast: [["pr", "Sword_Attack", gy(CHOP.x - 0.75, CHOP.z), Math.PI / 2, { rate: 0.8, hold: { r: "axe" } }], ["pr2", "Push_Loop", null, -Math.PI / 2, { walk: [gy(CHOP.x + 4, CHOP.z + 1.5), gy(CHOP.x + 1.8, CHOP.z + 1.5), 0.7], hold: { r: "log" } }], ["pr3", "Sword_Attack", gy(CHOP.x + 2.2, CHOP.z - 2.2), 0.4, { rate: 0.6, off: 0.6, hold: { r: "shovel" } }], ["gd", "Idle_Loop", gy(CHOP.x - 1.6, CHOP.z - 2.6), 0.6, { hold: { r: "rifle" } }]] }],
-  laborCollapse: ["A", gy(CHOP.x - 0.6, CHOP.z + 5.2, 1.5), gy(CHOP.x + 2.0, CHOP.z + 1.0, 0.5), gy(CHOP.x - 0.2, CHOP.z + 4.6, 1.4), gy(CHOP.x + 2.4, CHOP.z + 1.4, 0.4), 38, gy(CHOP.x + 2.3, CHOP.z + 1.5, 0.4), 0.0009, { mode: "day", cast: [["pr2", null, gy(CHOP.x + 2.4, CHOP.z + 1.5), -Math.PI / 2, { seq: [["Push_Loop", 0, { rate: 0.5 }], ["Death01", 0.5, { rate: 0.8 }]] }], ["gd", "Walk_Loop", null, 2.4, { walk: [gy(CHOP.x - 0.6, CHOP.z - 2.4), gy(CHOP.x + 1.5, CHOP.z + 0.3), 1.0], hold: { r: "rifle" } }]] }],
+  laborCollapse: ["A", gy(CHOP.x + 1.6, CHOP.z + 7.6, 1.4), gy(CHOP.x + 1.3, CHOP.z + 2.6, 0.7), gy(CHOP.x + 1.9, CHOP.z + 7.0, 1.2), gy(CHOP.x + 2.0, CHOP.z + 2.6, 0.4), 44, gy(CHOP.x + 1.6, CHOP.z + 2.6, 0.5), 0.0009, { mode: "day", wp: [{ k: "lcLog", make: "wlog", at: (u) => { const L = logOn("pr2"); if (u < 0.5) return L; const G = { p: gy(CHOP.x + 2.35, CHOP.z + 3.05, 0.11), d: V(0.95, 0, 0.3) }; const e = clamp01((u - 0.5) / 0.1); const pp = L.p.clone().lerp(G.p, e * e); const bounce = u > 0.6 ? Math.abs(Math.sin((u - 0.6) * 30)) * 0.05 * Math.exp(-(u - 0.6) * 25) : 0; return { p: pp.add(V(0, bounce, 0)), d: L.d.clone().lerp(G.d, e) }; } }],
+    cast: [["pr2", null, null, 1.93, { walk: [gy(CHOP.x - 0.4, CHOP.z + 3.6), gy(CHOP.x + 2.6, CHOP.z + 2.5), 0.8], walkStop: 0.5, seq: [["Walk_Loop", 0, { rate: 0.7 }], ["Death01", [0.5, 0], { rate: 0.9 }]], blend: 0.25, ik: carryIK((u) => (u < 0.5 ? logOn("pr2") : null)) }],
+    ["gd", "Walk_Loop", null, -2.3, { walk: [gy(CHOP.x + 4.6, CHOP.z + 0.6), gy(CHOP.x + 3.2, CHOP.z + 1.8), 1.1], fromU: 0.55, arrive: 1, hold: { r: "rifle" } }]] }],
   courtyard: ["A", V(-1.0, 1.55, 18.6), V(-5.4, 1.2, 13.4), V(-1.5, 1.5, 17.6), V(-5.4, 1.2, 13.4), 40, V(-5.2, 1.2, 13.4), 0.0005, { mode: "dawn", heavy: 1, cast: [["pr", "Idle_Loop", V(-8.4, 0, 12.6), 0, { shiver: 0.03 }], ["pr2", "Idle_Loop", V(-7.3, 0, 12.6), 0, { shiver: 0.035, off: 0.4 }], ["pr3", null, V(-6.2, 0, 12.6), 0, { seq: [["Idle_Loop", 0], ["Death01", 1.3, { rate: 0.9 }]] }], ["pr4", "Idle_Loop", V(-5.1, 0, 12.6), 0, { shiver: 0.03, off: 1.2 }], ["pr5", "Idle_Loop", V(-4.0, 0, 12.6), 0, { shiver: 0.04, off: 0.2 }], ["gd", null, null, -Math.PI / 2, { walk: [V(-2.0, 0, 14.2), V(-5.6, 0, 14.0), 1.4], seq: [["Walk_Loop", 0], ["Push_Loop", 2.6]], hold: { r: "baton" } }]] }],
   aerialAomori: ["A", V(-30, 22, 40), V(0, 2, 2), V(-24, 17, 32), V(0, 3, 2), 36, null, 0.00004, { mode: "night", cast: [TORCH_GD] }],
   aerialAkita: ["A", V(30, 16, 30), V(0, 3, 0), V(24, 13, 25), V(0, 4, 0), 38, null, 0.00004, { mode: "rain", flash: [0.6] }],
-  beat2: ["B", V(BX - 0.2, 1.45, 1.88), V(BX - 0.25, 1.05, 0.25), V(BX - 0.35, 1.4, 1.85), V(BX - 0.3, 1.0, 0.25), 60, "head:pr", 0.0012, { bMode: "dim", hits: [0.3, 0.68], cast: [["pr", null, V(BX - 0.6, 0, 0.2), Math.PI / 2, { seq: [["Idle_Loop", 0], ["Hit_Head", 0.3 * 2.6, { rate: 0.7 }], ["Hit_Chest", 0.68 * 2.6, { rate: 0.6 }], ["Crouch_Idle_Loop", 0.68 * 2.6 + 0.5]] }], ["gd", null, V(BX + 0.2, 0, 0.15), -Math.PI / 2, { seq: [["Idle_Loop", 0], ["Punch_Cross", 0.3 * 2.6 - 0.32], ["Idle_Loop", 0.3 * 2.6 + 0.7]] }], ["gd2", null, V(BX - 1.15, 0, 0.75), Math.PI / 2 + 0.7, { seq: [["Idle_Loop", 0], ["Punch_Jab", 0.68 * 2.6 - 0.3], ["Idle_Loop", 0.68 * 2.6 + 0.6]], hold: { r: "baton" } }]] }],
+  beat2: ["B", V(BX - 0.2, 1.45, 1.88), V(BX - 0.25, 1.05, 0.25), V(BX - 0.35, 1.4, 1.85), V(BX - 0.3, 1.0, 0.25), 60, "head:pr", 0.0012, { bMode: "dim", hits: [0.3, 0.68], cast: [["pr", null, V(BX - 0.6, 0, 0.2), Math.PI / 2, { seq: [["Idle_Loop", 0], ["Hit_Head", [0.3, 0], { rate: 0.7 }], ["Hit_Chest", [0.68, 0], { rate: 0.6 }], ["Crouch_Idle_Loop", [0.68, 0.5]]] }], ["gd", null, V(BX + 0.2, 0, 0.15), -Math.PI / 2, { seq: [["Idle_Loop", 0], ["Punch_Cross", [0.3, -0.32]], ["Idle_Loop", [0.3, 0.7]]] }], ["gd2", null, V(BX - 1.15, 0, 0.75), Math.PI / 2 + 0.7, { seq: [["Idle_Loop", 0], ["Punch_Jab", [0.68, -0.3]], ["Idle_Loop", [0.68, 0.6]]], hold: { r: "baton" } }]] }],
   lockPick2: ["B", V(BX + 0.95, 1.25, 2.75), V(BX + 0.5, 0.98, 1.9), V(BX + 0.9, 1.2, 2.6), V(BX + 0.5, 0.98, 1.9), 36, "lock", 0.0016, { wire: 1, open: 0.55, cast: [["pr", "Pistol_Aim_Down", null, 0, { handTo: ["hand_r", V(BX + 0.46, 0.9, 1.9)] }]] }],
   dGuard: ["A", V(-24, 2.2, 6), V(-14, 4, -2), V(-22, 2.4, 4.5), V(-14, 4.2, -2), 40, V(-14, 4, 0), 0.0002, { mode: "rain", cast: [["gd", "Walk_Loop", null, Math.PI / 2 + 0.2, { walk: [V(-19, 0, -1.5), V(-16.5, 0, -0.8), 1.0], hold: { l: "lantern" } }]] }],
   dCold: ["D", V(DX + 0.12, 1.6, 0.75), V(DX, 1.5, -0.2), V(DX + 0.1, 1.58, 0.62), V(DX, 1.52, -0.2), 40, "head:pr", 0.001, { breath: "pr", cast: [["pr", "Idle_Loop", V(DX, 0, -0.25), 0, { shiver: 0.04, rate: 0.4 }]] }],
@@ -1289,20 +1379,31 @@ const TPL = {
   hostCall: ["A", V(5.4, 1.65, 35.3), V(2.4, 1.2, 29), V(5.3, 1.65, 35.1), V(2.4, 1.2, 28), 38, "head:host", 0.0006, { mode: "night", cast: [["host", "Walk_Loop", null, Math.PI + 0.35, { walk: [V(4.6, 0, 33.6), V(2.3, 0, 27.5), 1.1], hold: { l: "lantern" } }]] }],
   train: ["T", V(TX + 1.0, 1.55, 3.0), V(TX - 0.9, 1.0, -1.0), V(TX + 0.9, 1.5, 2.6), V(TX - 0.9, 1.0, -1.2), 40, "head:pr", 0.0008, { train: 1, cuffs: 1, shake: 0.0015, breath: "pr", cast: [["pr", "Sitting_Idle_Loop", null, Math.PI / 2, { pelvisAt: V(TX - 1.05, 0.52, -0.9), rate: 0.4 }], ["pr2", "Sitting_Idle_Loop", null, Math.PI / 2, { pelvisAt: V(TX - 1.05, 0.52, 0.5), off: 0.6 }], ["pr3", "Sitting_Idle_Loop", null, -Math.PI / 2, { pelvisAt: V(TX + 1.05, 0.52, -2.2), off: 1.1 }], ["gd", "Idle_Loop", V(TX + 0.5, 0, 1.7), Math.PI + 0.4, { hold: { r: "rifle" } }]] }],
   abashiriArrive: ["A", V(15, 15, 40), V(0, 1, 18), V(9, 8.5, 31), V(0, 1.5, 15), 40, V(0, 1, 17), 0.00006, { mode: "day", heavy: 1, cast: [["pr", "Walk_Loop", null, Math.PI, { walk: [V(0.2, 0, 26), V(0.2, 0, 13), 0.9] }], ["pr2", "Walk_Loop", null, Math.PI, { walk: [V(-0.4, 0, 27.4), V(-0.4, 0, 14), 0.9], off: 0.4 }], ["pr3", "Walk_Loop", null, Math.PI, { walk: [V(0.3, 0, 28.8), V(0.3, 0, 15), 0.9], off: 0.8 }], ["pr4", "Walk_Loop", null, Math.PI, { walk: [V(-0.3, 0, 30.2), V(-0.3, 0, 16), 0.9], off: 1.1 }], ["pr5", "Walk_Loop", null, Math.PI, { walk: [V(0.2, 0, 31.6), V(0.2, 0, 17), 0.9], off: 0.2 }], ["gd", "Walk_Loop", null, Math.PI, { walk: [V(1.4, 0, 27), V(1.4, 0, 14), 0.9], hold: { r: "rifle" } }], ["gd2", "Walk_Loop", null, Math.PI, { walk: [V(-1.5, 0, 30.6), V(-1.5, 0, 17), 0.9], hold: { r: "rifle" } }]] }],
-  buildCarry: ["A", gy(BUILD.x + 6.5, BUILD.z + 6.2, 2.4), gy(BUILD.x, BUILD.z, 1.6), gy(BUILD.x + 5.5, BUILD.z + 5.4, 2.2), gy(BUILD.x, BUILD.z, 1.6), 40, gy(BUILD.x + 1.5, BUILD.z + 2.5, 1), 0.0003, { mode: "day", heavy: 1, cast: [["pr", "Push_Loop", null, -Math.PI / 2 + 0.3, { walk: [gy(BUILD.x + 6, BUILD.z + 2.8), gy(BUILD.x + 1.5, BUILD.z + 1.4), 0.7], hold: { r: "beam" } }], ["pr2", "Push_Loop", null, -Math.PI / 2 + 0.3, { walk: [gy(BUILD.x + 7.2, BUILD.z + 4.2), gy(BUILD.x + 2.7, BUILD.z + 2.8), 0.7], hold: { r: "beam" }, off: 0.6 }], ["pr3", "Fixing_Kneeling", gy(BUILD.x - 3.2, BUILD.z + 2.2), 0.3, { rate: 0.7 }], ["gd", "Idle_Loop", gy(BUILD.x + 3.6, BUILD.z + 5.2), Math.PI + 0.6, { hold: { r: "rifle" } }]] }],
-  graves: ["A", gy(GRAVES.x + 5.8, GRAVES.z + 3.2, 0.75), gy(GRAVES.x - 2, GRAVES.z - 0.6, 0.5), gy(GRAVES.x + 4.4, GRAVES.z + 2.4, 0.7), gy(GRAVES.x - 2, GRAVES.z - 0.6, 0.5), 38, gy(GRAVES.x + 1, GRAVES.z, 0.6), 0.0008, { mode: "day", heavy: 1, fogD: 0.03 }],
-  roadCut: ["A", gy(ROAD.x + 5.5, ROAD.z + 4.6, 1.8), gy(ROAD.x - 1, ROAD.z - 2.5, 1.2), gy(ROAD.x + 4.6, ROAD.z + 3.8, 1.7), gy(ROAD.x - 1, ROAD.z - 2.5, 1.2), 40, gy(ROAD.x, ROAD.z - 2, 1), 0.0004, { mode: "day", cast: [["pr", "Sword_Attack", gy(ROAD.x - 2.2, ROAD.z - 4.3), 3.0, { rate: 0.8, hold: { r: "axe" } }], ["pr2", "Sword_Attack", gy(ROAD.x + 0.8, ROAD.z - 4.4), 3.2, { rate: 0.75, off: 0.7, hold: { r: "axe" } }], ["pr3", "Push_Loop", null, Math.PI / 2, { walk: [gy(ROAD.x - 4, ROAD.z + 0.5), gy(ROAD.x - 1, ROAD.z + 0.5), 0.6], hold: { r: "log" } }], ["gd", "Idle_Loop", gy(ROAD.x + 2.4, ROAD.z - 0.8), -2.6, { hold: { r: "rifle" } }], ["gd2", "Walk_Loop", null, -Math.PI / 2, { walk: [gy(ROAD.x + 4, ROAD.z + 1.8), gy(ROAD.x + 1.2, ROAD.z + 1.8), 1.0], hold: { r: "rifle" } }]] }],
+  buildCarry: ["A", gy(BUILD.x + 7.9, BUILD.z - 1.6, 1.6), gy(BUILD.x + 5.6, BUILD.z + 4.2, 1.3), gy(BUILD.x + 7.2, BUILD.z - 1.2, 1.6), gy(BUILD.x + 4.8, BUILD.z + 3.9, 1.3), 46, gy(BUILD.x + 5.4, BUILD.z + 4.0, 1.2), 0.0005, { mode: "day", heavy: 1, wp: [{ k: "bcBeam", make: "wbeam", at: (u) => { const A1 = ACT.pr, A2 = ACT.pr2; const p1 = logOn("pr").p, p2 = logOn("pr2").p; const d = p1.clone().sub(p2); const mid = p1.clone().lerp(p2, 0.5); return { p: mid, d }; } }],
+    cast: [["pr", "Walk_Loop", null, -1.95, { walk: [gy(BUILD.x + 6.4, BUILD.z + 4.3), gy(BUILD.x + 3.6, BUILD.z + 3.2), 0.75], rate: 0.75, ik: carryIK(() => logOn("pr")) }],
+    ["pr2", "Walk_Loop", null, -1.95, { walk: [gy(BUILD.x + 8.2, BUILD.z + 5.0), gy(BUILD.x + 5.4, BUILD.z + 3.9), 0.75], rate: 0.75, off: 0.5, ik: carryIK(() => logOn("pr2")) }],
+    ["pr3", "Fixing_Kneeling", gy(BUILD.x + 1.4, BUILD.z + 1.6), 1.2, { rate: 0.8 }], ["gd", "Idle_Loop", gy(BUILD.x + 3.0, BUILD.z + 5.4), 2.6, { hold: { r: "rifle" } }]] }],
+  graves: ["A", gy(GRAVES.x + 4.0, GRAVES.z + 3.4, 0.55), gy(GRAVES.x - 0.5, GRAVES.z - 0.2, 0.75), gy(GRAVES.x + 3.2, GRAVES.z + 2.9, 0.6), gy(GRAVES.x - 0.5, GRAVES.z - 0.2, 0.75), 40, gy(GRAVES.x + 1.2, GRAVES.z + 1.2, 0.6), 0.0012, { mode: "dusk", heavy: 1, fogD: 0.03, candles: 1 }],
+  roadCut: ["A", gy(ROAD.x + 4.2, ROAD.z + 2.2, 1.6), gy(ROAD.x - 0.3, ROAD.z - 2.6, 1.1), gy(ROAD.x + 3.6, ROAD.z + 1.6, 1.5), gy(ROAD.x - 0.3, ROAD.z - 2.6, 1.1), 42, gy(ROAD.x - 0.4, ROAD.z - 2.6, 1), 0.0005, { mode: "day", wp: [{ k: "rcT1", make: "trunk", at: () => ({ p: gy(ROAD.x - 1.25, ROAD.z - 3.55) }) }, { k: "rcT2", make: "trunk", at: () => ({ p: gy(ROAD.x + 1.35, ROAD.z - 3.75) }) }, { k: "rcLog", make: "wlog", at: () => logOn("pr3") }],
+    cast: [["pr", "Sword_Attack", gy(ROAD.x - 1.0, ROAD.z - 2.8), Math.PI + 0.25, { rate: 0.8, hold: { r: "axe" } }], ["pr2", "Sword_Attack", gy(ROAD.x + 1.6, ROAD.z - 3.0), Math.PI + 0.25, { rate: 0.75, off: 0.7, hold: { r: "axe" } }],
+    ["pr3", "Walk_Loop", null, Math.PI / 2, { walk: [gy(ROAD.x - 4.5, ROAD.z + 0.6), gy(ROAD.x - 0.5, ROAD.z + 0.6), 0.75], rate: 0.75, ik: carryIK(() => logOn("pr3")) }],
+    ["gd", "Idle_Loop", gy(ROAD.x - 3.2, ROAD.z - 1.6), 2.0, { hold: { r: "rifle" } }], ["gd2", "Idle_Loop", gy(ROAD.x + 2.7, ROAD.z - 1.7), -2.3, { rate: 0.5, hold: { r: "rifle" } }]] }],
   shoulder: ["B", V(BX - 0.15, 1.55, 0.85), V(BX - 0.9, 1.3, -0.6), V(BX - 0.2, 1.5, 0.75), V(BX - 0.9, 1.25, -0.6), 42, "head:pr", 0.002, { bMode: "dim", bFill: [V(BX - 0.2, 1.9, 0.3), 7], hits: [0.55], cast: [["pr", "Idle_Loop", V(BX - 0.9, 0, -0.6), 0.3, { rate: 0.3, bones: [["clavicle_r", [0, 0, -0.35], 0.4, 0.58], ["upperarm_r", [0.9, 0, -0.5], 0.42, 0.6], ["Head", [0.15, 0.35, 0.1], 0.3, 0.6]], shiver: 0.02 }]] }],
-  hatch: ["B", V(BX - 0.45, 1.45, -0.55), V(BX - 0.9, 3.05, -1.0), V(BX - 0.5, 1.5, -0.6), V(BX - 0.9, 3.05, -1.0), 46, V(BX - 0.9, 2.9, -1.0), 0.0008, { bMode: "hatch", hatch: [0.02, 0.2], cast: [["pr", "Jump_Loop", null, 0.9, { walk: [V(BX - 0.92, 1.12, -1.0), V(BX - 0.9, 3.2, -1.0), 0.9], from: 0.32, squeeze: 1 }]] }],
+  hatch: ["B", V(BX - 0.25, 1.25, -0.35), V(BX - 0.9, 2.9, -1.0), V(BX - 0.3, 1.3, -0.4), V(BX - 0.9, 3.05, -1.0), 50, V(BX - 0.9, 2.9, -1.0), 0.0008, { bMode: "hatch", hatch: [0.02, 0.2],
+    cast: [["pr", "Idle_Loop", null, 0.9, { rate: 0.4, pelvisAt: V(BX - 0.9, 2.05, -1.0), post: (u, a) => { const k = ease((u - 0.28) / 0.72); a.o.position.y += k * 1.45; const sq = 1 - 0.28 * Math.sin(Math.PI * clamp01((k - 0.25) / 0.6)); a.o.scale.x *= sq; a.o.scale.z *= sq; a.o.updateMatrixWorld(true); a.bones.Head.quaternion.multiply(_qq.setFromEuler(_ee.set(-0.25, 0, 0))); },
+      ik: [{ side: "r", target: (u, a) => { const k = ease((u - 0.28) / 0.72); return V(BX - 0.9 - 0.07, 3.12 + k * 1.2 + Math.sin(u * 30) * 0.01, -1.0 + 0.02); }, pole: (u, a) => bonePos(a, "upperarm_r").add(actRight(a).multiplyScalar(0.3)).add(actFwd(a).multiplyScalar(-0.2)) },
+        { side: "l", target: (u, a) => { const k = ease((u - 0.28) / 0.72); return V(BX - 0.9 + 0.07, 3.14 + k * 1.2 + Math.cos(u * 27) * 0.01, -1.0 - 0.02); }, pole: (u, a) => bonePos(a, "upperarm_l").add(actRight(a).multiplyScalar(-0.3)).add(actFwd(a).multiplyScalar(-0.2)) }] }]] }],
   mountainWide: ["A", V(CAMP.x + 16, 7.5, CAMP.z + 18), V(CAMP.x - 4, 4, CAMP.z - 8), V(CAMP.x + 13, 6.2, CAMP.z + 15), V(CAMP.x - 3, 3, CAMP.z - 8), 40, V(CAMP.x, 0.6, CAMP.z), 0.0001, { mode: "night", fire: 1, fogD: 0.009, cast: [["fug", "Sitting_Idle_Loop", null, Math.PI / 2 + 0.2, { pelvisAt: V(CAMP.x - 1.15, 0.6, CAMP.z + 0.2) }]] }],
   camp: ["A", V(CAMP.x - 3.6, 1.4, CAMP.z + 3.4), V(CAMP.x, 0.7, CAMP.z), V(CAMP.x - 3.0, 1.3, CAMP.z + 2.8), V(CAMP.x, 0.8, CAMP.z), 40, V(CAMP.x - 0.9, 1.0, CAMP.z + 0.2), 0.0007, { mode: "night", fire: 1, fogD: 0.02, cast: [["fug", "Sitting_Idle_Loop", null, Math.PI / 2 + 0.2, { pelvisAt: V(CAMP.x - 1.15, 0.6, CAMP.z + 0.2) }]] }],
   campFace: ["A", null, null, null, null, 32, "head:fug", 0.0016, { mode: "night", fire: 1, fogD: 0.02, rim: "fug", cast: [["fug", "Sitting_Idle_Loop", null, Math.PI / 2 + 0.2, { rate: 0.5, pelvisAt: V(CAMP.x - 1.15, 0.6, CAMP.z + 0.2) }]], rel: ["fug", [0.95, 0.55, 0.0], [0.82, 0.45, 0.0], -0.04] }],
   mineEntrance: ["A", V(MINE.x + 3.4, 1.7, MINE.z + 6.4), V(MINE.x - 0.2, 1.3, MINE.z - 0.3), V(MINE.x + 2.8, 1.6, MINE.z + 5.4), V(MINE.x - 0.2, 1.3, MINE.z - 0.3), 40, "head:fug", 0.0004, { mode: "night", mine: 1, fogD: 0.02, rim: "fug", cast: [["fug", "Walk_Loop", null, 0.5, { walk: [V(MINE.x - 0.2, 0, MINE.z - 0.4), V(MINE.x + 0.75, 0, MINE.z + 1.4), 0.8], hold: { l: "torch" } }]] }],
   forage: ["A", gy(-31.6, -42.6, 1.25), gy(-29.6, -44.6, 0.55), gy(-31.3, -42.9, 1.15), gy(-29.6, -44.6, 0.5), 38, "head:fug", 0.0012, { mode: "summer", cast: [["fug", "Fixing_Kneeling", gy(-29.6, -44.6), -2.4, { rate: 0.5, hold: { r: "plant" } }]] }],
   frog: ["A", gy(-33.1, -43.2, 1.15), gy(-31.3, -44.0, 0.55), gy(-32.9, -43.4, 1.05), gy(-31.3, -44.0, 0.5), 40, gy(-31.6, -44.0, 0.4), 0.0016, { mode: "summer", cast: [["fug", "Crouch_Idle_Loop", gy(-31.1, -44.0), -Math.PI / 2 - 0.3, { rate: 0.5, hold: { r: "frog" } }]] }],
-  steal: ["A", gy(GARDEN.x + 3.8, GARDEN.z + 2.6, 0.9), gy(GARDEN.x, GARDEN.z, 0.5), gy(GARDEN.x + 3.2, GARDEN.z + 2.2, 0.85), gy(GARDEN.x - 0.4, GARDEN.z, 0.5), 38, "head:fug", 0.0007, { mode: "night", rim: "fug", cast: [["fug", "Crouch_Fwd_Loop", null, -Math.PI / 2, { walk: [gy(GARDEN.x + 2.2, GARDEN.z - 0.5), gy(GARDEN.x - 0.8, GARDEN.z - 0.5), 0.55], hold: { r: "carrot" } }]] }],
+  steal: ["A", gy(GARDEN.x - 1.05, GARDEN.z - 0.55, 0.62), gy(GARDEN.x - 0.6, GARDEN.z + 0.8, 0.55), gy(GARDEN.x - 0.95, GARDEN.z - 0.4, 0.6), gy(GARDEN.x - 0.6, GARDEN.z + 0.8, 0.55), 46, gy(GARDEN.x - 0.6, GARDEN.z + 0.8, 0.5), 0.0012, { mode: "night", fill: [gy(GARDEN.x - 0.9, GARDEN.z - 0.2, 1.4), 2.2, 0xa8bcff], wp: [{ k: "gCar", make: "trunk", at: () => null }],
+    cast: [["fug", "Crouch_Idle_Loop", gy(GARDEN.x - 0.62, GARDEN.z + 1.05), Math.PI + 0.3, { rate: 0.6, hold: { r: "carrot" }, holdIf: { r: (u) => u > 0.45 },
+      ik: [{ side: "r", w: (u) => Math.min(ease(u / 0.25), 1), target: (u, a) => { const c = gy(GARDEN.x - 0.5, GARDEN.z + 0.5, 0.05); const up = bonePos(a, "spine_03").add(actFwd(a).multiplyScalar(0.25)).add(actRight(a).multiplyScalar(0.12)); return u < 0.45 ? c.clone().add(V(0, 0.12 * (1 - ease(u / 0.3)), 0)) : c.clone().add(V(0, Math.sin((u - 0.45) * 60) * 0.008, 0)).lerp(up, ease((u - 0.5) / 0.35)); }, pole: (u, a) => bonePos(a, "upperarm_r").add(V(0, 0.2, 0)).add(actRight(a).multiplyScalar(0.5)) }] }]] }],
   fugWalk: ["A", null, null, null, null, 36, "head:fug", 0.0009, { mode: "night", fogD: 0.016, rim: "fug", cast: [["fug", "Walk_Loop", null, 0.4, { walk: [V(CAMP.x + 1.5, 0, CAMP.z + 1.5), V(CAMP.x + 4.5, 0, CAMP.z + 8.5), 1.0], rate: 0.8 }]], rel: ["fug", [3.0, 0.3, 0.05], [2.5, 0.25, 0.05], -0.15] }],
-  townLights: ["A", gy(-29, 70, 2.0), V(0, 2, 42), gy(-28, 69, 1.9), V(0, 2, 42), 40, V(0, 2, 42), 0.0001, { mode: "night", rim: "fug", cast: [["fug", "Idle_Loop", gy(-26.2, 67.5), 2.3]] }],
+  townLights: ["A", V(67.9, groundY(64, -10) + 11.85 + 2.5, -11.0), V(88, 0.5, -10), V(68.3, groundY(64, -10) + 11.85 + 2.3, -10.8), V(90, 0.5, -10), 50, V(88, 1, -10), 0.00002, { mode: "night", town: 1, cast: [["fug", "Idle_Loop", V(69.3, 0, -10.3), Math.PI / 2 - 0.15, { rate: 0.4, cliff: 1 }]] }],
   gSix: ["G", V(GX + 1.75, 2.55, -1.75), V(GX - 0.5, 0.95, 0.5), V(GX + 1.65, 2.45, -1.6), V(GX - 0.5, 0.95, 0.5), 52, V(GX - 0.3, 1.0, 0.4), 0.0003, { cuffs: 1, cast: [["pr", "Sitting_Idle_Loop", null, 0, { pelvisAt: V(GX - 1.3, 0.5, -0.45), rate: 0.4 }], ["gd", "Idle_Loop", V(GX - 1.55, 0, 1.25), Math.PI - 0.2], ["gd2", "Idle_Loop", V(GX - 0.7, 0, 1.45), Math.PI + 0.3, { off: 0.3 }], ["gd3", "Idle_Loop", V(GX + 0.15, 0, 1.45), Math.PI + 0.6, { off: 0.6, hold: { r: "baton" } }], ["gd4", "Idle_Loop", V(GX + 1.0, 0, 1.3), -Math.PI / 2 - 0.6, { off: 0.9 }], ["gd5", "Idle_Loop", V(GX + 1.45, 0, 0.45), -Math.PI / 2 - 0.3, { off: 1.2, hold: { r: "baton" } }], ["gd6", "Idle_Loop", V(GX + 0.2, 0, 0.35), -Math.PI / 2 - 0.9, { off: 1.5 }]] }],
   gWindow: ["G", V(GX - 0.45, 1.05, 0.9), V(GX + 0.55, 2.45, -1.95), V(GX - 0.4, 1.0, 0.75), V(GX + 0.55, 2.5, -1.95), 46, V(GX + 0.55, 2.4, -1.95), 0.0005, { cast: [["pr", "Idle_Loop", V(GX + 0.35, 0, -1.25), Math.PI - 0.15, { rate: 0.4, bones: [["Head", [-0.45, 0, 0]], ["neck_01", [-0.2, 0, 0]]] }]] }],
   gKneel: ["G", V(GX + 1.4, 2.0, 1.4), V(GX + 0.5, 0.15, -0.6), V(GX + 1.2, 1.8, 1.15), V(GX + 0.5, 0.15, -0.6), 44, V(GX + 0.5, 0.2, -0.6), 0.0008, { pry: [0.25, 0.7], cast: [["pr", "Fixing_Kneeling", V(GX + 0.5, 0, -0.05), Math.PI]] }],
@@ -1316,16 +1417,24 @@ const TPL = {
   copWalk: ["A", V(PARK.x - 4.4, 1.6, PARK.z - 2.6), V(PARK.x, 1.1, PARK.z + 1.5), V(PARK.x - 4.0, 1.6, PARK.z - 2.4), V(PARK.x, 1.1, PARK.z + 1.8), 40, "head:cop", 0.0005, { mode: "day", cast: [["fug", "Sitting_Idle_Loop", null, -Math.PI / 2, { pelvisAt: SEATF }], ["cop", "Walk_Loop", null, Math.PI, { walk: [V(PARK.x - 0.9, 0, PARK.z + 4.5), V(PARK.x - 0.9, 0, PARK.z + 2.4), 1.2] }]] }],
   copSit: ["A", V(PARK.x - 3.0, 1.25, PARK.z + 1.6), V(PARK.x, 0.95, PARK.z), V(PARK.x - 2.8, 1.2, PARK.z + 1.4), V(PARK.x, 0.95, PARK.z), 38, "head:cop", 0.0006, { mode: "day", cast: [["fug", "Sitting_Idle_Loop", null, -Math.PI / 2, { pelvisAt: SEATF }], ["cop", "Sitting_Enter", SEATC_ROOT, -Math.PI / 2, { once: 1, off: 0.2 }]] }],
   belt: ["A", V(PARK.x - 1.3, 0.85, PARK.z + 1.0), V(PARK.x - 0.05, 0.72, PARK.z + 0.55), V(PARK.x - 1.2, 0.82, PARK.z + 0.9), V(PARK.x - 0.05, 0.7, PARK.z + 0.55), 34, "cuffBelt", 0.002, { mode: "day", cast: [["fug", "Sitting_Idle_Loop", null, -Math.PI / 2, { pelvisAt: SEATF }], ["cop", "Sitting_Idle_Loop", null, -Math.PI / 2, { pelvisAt: SEATC }]] }],
-  cigPack: ["A", V(PARK.x - 1.55, 1.05, PARK.z + 0.15), V(PARK.x - 0.35, 0.8, PARK.z + 0.1), V(PARK.x - 1.4, 1.0, PARK.z + 0.1), V(PARK.x - 0.35, 0.8, PARK.z + 0.1), 30, "packHand", 0.0026, { mode: "day", cast: [["fug", "Sitting_Idle_Loop", null, -Math.PI / 2, { pelvisAt: SEATF }], ["cop", "Sitting_Idle_Loop", null, -Math.PI / 2 - 0.3, { pelvisAt: SEATC, rate: 0.5, hold: { r: "pack" }, bones: [["upperarm_r", [-0.5, 0.0, -0.35], 0.15, 0.7], ["lowerarm_r", [0, 0, -0.6], 0.15, 0.7]] }]] }],
-  cigHand: ["A", V(PARK.x - 1.6, 1.1, PARK.z + 0.05), V(PARK.x - 0.3, 0.95, PARK.z - 0.3), V(PARK.x - 1.45, 1.05, PARK.z), V(PARK.x - 0.3, 0.95, PARK.z - 0.3), 32, "cigFug", 0.0024, { mode: "day", cast: [["fug", "Sitting_Idle_Loop", null, -Math.PI / 2 + 0.2, { pelvisAt: SEATF, hold: { r: "cig" }, bones: [["upperarm_r", [-0.6, 0.0, 0.3], 0.0, 0.5], ["lowerarm_r", [0, 0, 0.8], 0.0, 0.5]] }], ["cop", "Sitting_Idle_Loop", null, -Math.PI / 2 - 0.3, { pelvisAt: SEATC, rate: 0.6, hold: { r: "pack" }, bones: [["upperarm_r", [-0.5, 0.0, -0.35]], ["lowerarm_r", [0, 0, -0.6]]] }]] }],
+  cigPack: ["A", V(PARK.x - 1.35, 1.12, PARK.z + 1.05), V(PARK.x - 0.05, 0.98, PARK.z + 0.45), V(PARK.x - 1.2, 1.1, PARK.z + 0.95), V(PARK.x - 0.05, 0.98, PARK.z + 0.42), 34, "head:cop", 0.0018, { mode: "day", fill: [V(PARK.x - 1.0, 1.5, PARK.z + 0.6), 2.0], cast: [["fug", "Sitting_Idle_Loop", null, -Math.PI / 2, { pelvisAt: SEATF }], ["cop", "Sitting_Idle_Loop", null, -Math.PI / 2 - 0.15, { pelvisAt: SEATC, rate: 0.5, hold: { r: "pack" }, holdIf: { r: (u) => u > 0.45 },
+    ik: [{ side: "r", w: (u) => ease(u / 0.25), target: (u, a) => { const pk = bonePos(a, "spine_03").add(actFwd(a).multiplyScalar(0.13)).add(actRight(a).multiplyScalar(-0.09)).add(V(0, -0.06 + Math.sin(u * 40) * 0.006, 0)); const out = bonePos(a, "spine_02").add(actFwd(a).multiplyScalar(0.36)).add(actRight(a).multiplyScalar(0.06)).add(V(0, 0.06, 0)); return pk.lerp(out, ease((u - 0.55) / 0.45)); }, pole: (u, a) => bonePos(a, "upperarm_r").add(V(0, -0.5, 0)).add(actRight(a).multiplyScalar(0.25)) }] }]] }],
+  cigHand: ["A", V(PARK.x - 1.55, 1.12, PARK.z + 0.1), V(PARK.x - 0.3, 0.95, PARK.z + 0.0), V(PARK.x - 1.4, 1.08, PARK.z + 0.05), V(PARK.x - 0.3, 0.95, PARK.z - 0.05), 34, V(PARK.x - 0.32, 0.92, PARK.z + 0.02), 0.0016, { mode: "day", fill: [V(PARK.x - 1.1, 1.5, PARK.z), 2.0], cast: [["fug", "Sitting_Idle_Loop", null, -Math.PI / 2 + 0.15, { pelvisAt: SEATF, hold: { l: "cig" }, holdIf: { l: (u) => u > 0.58 },
+    ik: [{ side: "l", w: (u) => ease((u - 0.22) / 0.2), target: (u, a) => { const M = V(PARK.x - 0.34, 0.9, PARK.z + 0.04); const mouth = bonePos(a, "Head").add(actFwd(a).multiplyScalar(0.2)).add(actRight(a).multiplyScalar(-0.06)).add(V(0, -0.12, 0)); const rest = bonePos(a, "spine_02").add(actFwd(a).multiplyScalar(0.3)).add(actRight(a).multiplyScalar(-0.18)); return u < 0.6 ? rest.lerp(M, ease((u - 0.25) / 0.22)) : M.clone().lerp(mouth, ease((u - 0.64) / 0.3)); }, pole: (u, a) => bonePos(a, "upperarm_l").add(V(0, -0.5, 0)).add(actRight(a).multiplyScalar(-0.3)) }] }],
+    ["cop", "Sitting_Idle_Loop", null, -Math.PI / 2 - 0.2, { pelvisAt: SEATC, rate: 0.6, hold: { r: "pack" },
+    ik: [{ side: "r", target: (u, a) => { const M = V(PARK.x - 0.3, 0.88, PARK.z + 0.1); const st = bonePos(a, "spine_02").add(actFwd(a).multiplyScalar(0.36)).add(actRight(a).multiplyScalar(0.06)).add(V(0, 0.06, 0)); const back = bonePos(a, "spine_02").add(actFwd(a).multiplyScalar(0.3)).add(V(0, -0.05, 0)); return u < 0.65 ? st.lerp(M, ease(u / 0.3)) : M.clone().lerp(back, ease((u - 0.66) / 0.3)); }, pole: (u, a) => bonePos(a, "upperarm_r").add(V(0, -0.5, 0)).add(actRight(a).multiplyScalar(0.25)) }] }]] }],
   fugFace: ["A", null, null, null, null, 30, "head:fug", 0.0016, { mode: "day", cast: [["fug", "Sitting_Idle_Loop", null, -Math.PI / 2, { rate: 0.5, pelvisAt: SEATF }], ["cop", "Sitting_Idle_Loop", null, -Math.PI / 2 - 0.3, { pelvisAt: SEATC }]], rel: ["fug", [0.9, -0.55, 0.02], [0.75, -0.45, 0.02], -0.03] }],
   fugFace2: ["A", null, null, null, null, 28, "head:fug", 0.0018, { mode: "day", cast: [["fug", "Sitting_Idle_Loop", null, -Math.PI / 2, { rate: 0.3, pelvisAt: SEATF, bones: [["Head", [0.35, 0, 0], 0.1, 0.8]] }], ["cop", "Sitting_Idle_Loop", null, -Math.PI / 2 - 0.3, { pelvisAt: SEATC }]], rel: ["fug", [0.62, -0.2, 0.0], [0.55, -0.15, 0.0], -0.03] }],
   parkWide: ["A", V(PARK.x - 3.2, 1.3, PARK.z + 0.6), V(PARK.x, 1.0, PARK.z), V(PARK.x - 7.5, 2.4, PARK.z + 1.4), V(PARK.x, 1.0, PARK.z), 38, V(PARK.x, 1.0, PARK.z), 0.0004, { mode: "day", cast: [["fug", "Sitting_Talking_Loop", null, -Math.PI / 2 + 0.3, { rate: 0.7, pelvisAt: SEATF }], ["cop", "Sitting_Idle_Loop", null, -Math.PI / 2 - 0.3, { pelvisAt: SEATC }]] }],
   exitSnow: ["A", gy(-21, 13.5, 0.3), gy(-21, 9.5, 1.0), gy(-21, 14, 4.0), gy(-19, 5, 1.0), 44, null, 0.00005, { mode: "night", snowHole: gy(-21, 13), heavy: 1 }],
   fuchu: ["A", V(FUCHU.x + 24, 17, FUCHU.z + 32), V(FUCHU.x, 3, FUCHU.z), V(FUCHU.x + 17, 12, FUCHU.z + 25), V(FUCHU.x, 3, FUCHU.z), 40, null, 0.00004, { mode: "day" }],
   bMorningTalk: ["B", V(BX + 0.15, 1.72, 3.8), V(BX - 0.4, 1.45, 0.6), V(BX + 0.25, 1.7, 3.6), V(BX - 0.3, 1.48, 0.6), 34, "head:pr", 0.0009, { bMode: "morning", cast: [["oldpr", "Idle_Loop", V(BX - 0.35, 0, 0.6), 0.12], ["gd", "Idle_Talking_Loop", V(BX + 0.8, 0, 2.75), Math.PI - 0.3]] }],
-  release: ["A", V(FUCHU.x - 3.5, 1.6, FUCHU.z + 19), V(FUCHU.x, 1.6, FUCHU.z + 12), V(FUCHU.x - 3.0, 1.6, FUCHU.z + 20.5), V(FUCHU.x + 0.2, 1.6, FUCHU.z + 15), 38, "head:old", 0.0006, { mode: "day", fuchuGate: 1, cast: [["old", "Walk_Loop", null, 0, { walk: [V(FUCHU.x, 0, FUCHU.z + 12.2), V(FUCHU.x, 0, FUCHU.z + 19), 0.85], rate: 0.85 }]] }],
-  daughter: ["A", V(-4.1, 1.6, 44.6), V(-4.6, 1.4, 41.95), V(-4.4, 1.55, 44.0), V(-4.6, 1.4, 41.95), 32, V(-4.7, 1.4, 41.9), 0.0007, { mode: "dusk", heavy: 1, hug: 0.5, cast: [["old", "Walk_Loop", null, -1.35, { walk: [V(-2.5, 0, 41.6), V(-4.3, 0, 41.95), 0.85], rate: 0.85, hug: "r" }], ["daughter", "Walk_Loop", null, Math.PI / 2, { walk: [V(-6.0, 0, 41.95), V(-4.88, 0, 41.95), 0.5], from: 0.12, hug: "l" }]] }],
+  release: ["A", V(FUCHU.x - 2.4, 1.2, FUCHU.z + 21.5), V(FUCHU.x, 2.2, FUCHU.z + 13), V(FUCHU.x - 1.9, 1.25, FUCHU.z + 20.2), V(FUCHU.x - 0.1, 2.0, FUCHU.z + 15.5), 40, "head:old", 0.0006, { mode: "dawn", gateAng: (u) => 1.45 * (1 - ease((u - 0.8) / 0.2)),
+    cast: [["old", null, null, 0, { walk: [V(FUCHU.x, 0, FUCHU.z + 12.6), V(FUCHU.x - 0.1, 0, FUCHU.z + 16.4), 1.25], walkStop: 0.72, seq: [["Walk_Loop", 0, { rate: 1.1 }], ["Idle_Loop", [0.72, 0], { rate: 0.4 }]], blend: 0.35, hold: { l: "bundle" }, post: (u, a) => { const k = ease((u - 0.76) / 0.2); a.bones.Head.quaternion.multiply(_qq.setFromEuler(_ee.set(-0.45 * k, 0, 0))); a.bones.neck_01.quaternion.multiply(_qq.setFromEuler(_ee.set(-0.2 * k, 0, 0))); } }],
+    ["gd", "Idle_Loop", V(FUCHU.x + 1.2, 0, FUCHU.z + 11.6), Math.PI - 0.4, { rate: 0.4, hold: { r: "rifle" } }]] }],
+  daughter: ["A", V(-2.0, 1.5, 46.0), V(-3.3, 1.35, 43.2), V(-2.3, 1.45, 45.3), V(-3.3, 1.38, 43.2), 34, V(-3.3, 1.4, 43.2), 0.0007, { mode: "dusk", heavy: 1, fill: [V(-2.4, 1.9, 44.6), 5, 0xffd2a0], cast: [
+    ["old", "Walk_Loop", null, -Math.PI / 2, { walk: [V(-1.4, 0, 43.2), V(-3.1, 0, 43.2), 0.8], rate: 0.85, arrive: 1, ik: HUGIK("old", "daughter", 0.0) }],
+    ["daughter", "Walk_Loop", null, Math.PI / 2, { walk: [V(-4.8, 0, 43.2), V(-3.48, 0, 43.2), 0.75], arrive: 1, ik: HUGIK("daughter", "old", -0.12), post: (u, a) => { const w = hugW(u); a.bones.Head.quaternion.multiply(_qq.setFromEuler(_ee.set(0.25 * w, 0.5 * w, 0))); } }]] }],
 };
 function instShot(t0, t1, name) {
   const T = TPL[name]; if (!T) throw new Error("nema sablona " + name);
@@ -1350,6 +1459,34 @@ const _qq = new THREE.Quaternion(), _ee = new THREE.Euler();
 const CUFFED = ["pr", "pr2", "pr3", "fug"];
 const BREATH = [];
 let HUG = [["upperarm_l", [0, -1.4, -1.4]], ["upperarm_r", [0, 1.4, 1.4]], ["lowerarm_l", [0, 0.7, -1.2]], ["lowerarm_r", [0, -0.7, 1.2]]];
+const _ikA = new THREE.Vector3(), _ikB = new THREE.Vector3(), _ikC = new THREE.Vector3(), _ikQ = new THREE.Quaternion(), _ikQ2 = new THREE.Quaternion();
+function boneAim(bone, pivotW, curW, desW) {
+  const from = curW.clone().sub(pivotW).normalize(), to = desW.clone().sub(pivotW).normalize();
+  const qW = new THREE.Quaternion().setFromUnitVectors(from, to);
+  const pq = bone.parent.getWorldQuaternion(new THREE.Quaternion()), bq = bone.getWorldQuaternion(new THREE.Quaternion());
+  bone.quaternion.copy(pq.invert().multiply(qW.multiply(bq))); bone.updateMatrixWorld(true);
+}
+function armIK(a, side, target, pole, w = 1, leg = false) {
+  if (w <= 0) return;
+  a.o.updateMatrixWorld(true);
+  const U = a.bones[(leg ? "thigh_" : "upperarm_") + side], L = a.bones[(leg ? "calf_" : "lowerarm_") + side], Hn = a.bones[(leg ? "foot_" : "hand_") + side];
+  const q0 = U.quaternion.clone(), q1 = L.quaternion.clone();
+  const pS = U.getWorldPosition(new THREE.Vector3()), pE = L.getWorldPosition(new THREE.Vector3()), pH = Hn.getWorldPosition(new THREE.Vector3());
+  const l1 = pS.distanceTo(pE), l2 = pE.distanceTo(pH);
+  const d = target.clone().sub(pS); const dist = Math.min(Math.max(d.length(), 0.05), l1 + l2 - 0.002); const dir = d.normalize();
+  const pd = pole.clone().sub(pS); pd.sub(dir.clone().multiplyScalar(pd.dot(dir))); if (pd.lengthSq() < 1e-6) pd.set(0, -1, 0); pd.normalize();
+  const ca = Math.min(1, Math.max(-1, (l1 * l1 + dist * dist - l2 * l2) / (2 * l1 * dist))); const an = Math.acos(ca);
+  const elbow = pS.clone().add(dir.clone().multiplyScalar(Math.cos(an) * l1)).add(pd.multiplyScalar(Math.sin(an) * l1));
+  boneAim(U, pS, pE, elbow);
+  const pE2 = L.getWorldPosition(new THREE.Vector3()), pH2 = Hn.getWorldPosition(new THREE.Vector3());
+  const tgt = pS.clone().add(dir.clone().multiplyScalar(dist));
+  boneAim(L, pE2, pH2, tgt);
+  if (!Number.isFinite(U.quaternion.x + L.quaternion.x)) { U.quaternion.copy(q0); L.quaternion.copy(q1); a.o.updateMatrixWorld(true); return; }
+  if (w < 1) { U.quaternion.copy(q0.slerp(U.quaternion.clone(), w)); L.quaternion.copy(q1.slerp(L.quaternion.clone(), w)); }
+  a.o.updateMatrixWorld(true);
+}
+function actFwd(a) { const r = a.o.rotation.y; return V(Math.sin(r), 0, Math.cos(r)); }
+function actRight(a) { const r = a.o.rotation.y; return V(-Math.cos(r), 0, Math.sin(r)); }
 function placeCast(ex, t, t0, t1) {
   for (const k in ACT) { const a = ACT[k]; a.o.visible = false; a.o.scale.copy(a.baseScale); if (a.held) for (const h in a.held) a.held[h].visible = false; }
   for (const f of FX.flames) f.visible = false; for (const l of FX.lights) l.intensity = 0;
@@ -1362,20 +1499,22 @@ function placeCast(ex, t, t0, t1) {
     if (op.once) lt = rel * (op.rate ?? 1) + (op.off ?? 0);
     if (op.walk) {
       const [w0, w1, sp] = op.walk;
-      const start = op.from ?? t0; const lw = Math.max(0, t - start);
+      const start = op.fromU != null ? t0 + op.fromU * (t1 - t0) : (op.from ?? t0); let lw = Math.max(0, t - start); if (op.walkStop != null) lw = Math.min(lw, op.walkStop * (t1 - t0));
       const wu = Math.min(1, lw * sp / w0.distanceTo(w1));
       a.o.position.lerpVectors(w0, w1, wu);
       if (op.arc) a.o.position.y += 4 * op.arc * wu * (1 - wu);
       if (op.from !== undefined) a.o.visible = t >= op.from;
-      if (op.arrive || op.hug) { const tArr = (op.from ?? t0) - t0 + w0.distanceTo(w1) / sp; if (!op.seq && rel > tArr) { const w = clamp01((rel - tArr) / 0.35); a.pose(anim, lt, true, "Idle_Loop", rel - tArr, true, w); a._posed = true; } }
+      a._wfwd = w1.clone().sub(w0).setY(0).normalize();
+      if (op.arrive || op.hug) { const tArr = (op.fromU != null ? op.fromU * (t1 - t0) : (op.from ?? t0) - t0) + w0.distanceTo(w1) / sp; if (!op.seq && rel > tArr) { const w = clamp01((rel - tArr) / 0.35); a.pose(anim, lt, true, "Idle_Loop", rel - tArr, true, w); a._posed = true; } }
     } else if (pos) a.o.position.copy(pos); else a.o.position.set(0, 0, 0);
     a.o.rotation.set(op.rx ?? 0, rot, op.rz ?? 0);
     if (op.scale) a.o.scale.multiply(V(...op.scale));
     if (op.seq) {
-      let i = 0; for (let j = 0; j < op.seq.length; j++) if (rel >= op.seq[j][1]) i = j;
-      const segT = (j) => { const [nm, at, o = {}] = op.seq[j]; const once = o.once ?? !/Loop/.test(nm); return [nm, Math.max(0, rel - at) * (o.rate ?? 1) + (o.off ?? 0), !once]; };
+      const atOf = (x) => Array.isArray(x) ? x[0] * (t1 - t0) + x[1] : x;
+      let i = 0; for (let j = 0; j < op.seq.length; j++) if (rel >= atOf(op.seq[j][1])) i = j;
+      const segT = (j) => { const [nm, at0, o = {}] = op.seq[j]; const at = atOf(at0); const once = o.once ?? !/Loop/.test(nm); return [nm, Math.max(0, rel - at) * (o.rate ?? 1) + (o.off ?? 0), !once]; };
       const [n1, l1, lp1] = segT(i);
-      const w = i > 0 ? clamp01((rel - op.seq[i][1]) / (op.blend ?? 0.2)) : 1;
+      const w = i > 0 ? clamp01((rel - atOf(op.seq[i][1])) / (op.blend ?? 0.2)) : 1;
       if (i > 0 && w < 1) { const [n0, l0, lp0] = segT(i - 1); a.pose(n0, l0, lp0, n1, l1, lp1, w); } else a.pose(n1, l1, lp1);
     } else if (!a._posed) a.pose(anim, lt, !op.once);
     a._posed = false;
@@ -1384,10 +1523,11 @@ function placeCast(ex, t, t0, t1) {
     if (op.bones) for (const [bn, e, f0, f1] of op.bones) { const w = f0 == null ? 1 : ease((rel - f0) / (f1 - f0)); a.bones[bn].quaternion.multiply(_qq.setFromEuler(_ee.set(e[0] * w, e[1] * w, e[2] * w))); }
     if (op.shiver) { const s = op.shiver; a.bones.spine_02.quaternion.multiply(_qq.setFromEuler(_ee.set(Math.sin(t * 41) * s, Math.sin(t * 37 + 1) * s * 0.6, Math.sin(t * 47 + 2) * s)));
       for (const sd of ["l", "r"]) a.bones["upperarm_" + sd].quaternion.multiply(_qq.setFromEuler(_ee.set(Math.sin(t * 53 + 3) * s * 1.5, 0, Math.sin(t * 43) * s))); }
+    if (op.cliff) a.o.position.y = A.cliffTop;
     if (op.pelvisAt || op.handTo) { a.o.updateMatrixWorld(true); const [bn, target] = op.pelvisAt ? ["pelvis", op.pelvisAt] : op.handTo; const bp = a.bones[bn].getWorldPosition(new THREE.Vector3()); a.o.position.add(target.clone().sub(bp));
       if (op.handJit) a.o.position.add(V(Math.sin(t * 13) * op.handJit, Math.sin(t * 9.7 + 1) * op.handJit * 0.6, Math.sin(t * 7.3) * op.handJit * 0.4)); }
     if (op.hold) for (const side in op.hold) {
-      const nm = op.hold[side]; if (!nm) continue; const pr = gripProp(a, side, nm); pr.visible = true;
+      const nm = op.hold[side]; if (!nm) continue; if (op.holdIf && op.holdIf[side] && !op.holdIf[side](rel / (t1 - t0))) continue; const pr = gripProp(a, side, nm); pr.visible = true;
       if (nm === "torch" || nm === "lantern") {
         a.o.updateMatrixWorld(true); const tip = pr.localToWorld(pr.userData.tip.clone());
         if (nm === "torch" && fi < FX.flames.length) { const f = FX.flames[fi++]; f.visible = true; f.position.copy(tip).add(V(0, 0.06, 0)); f.scale.set(1, 1.05 + Math.sin(t * 23 + fi) * 0.12, 1); f.material.uniforms.uT.value = t; }
@@ -1395,6 +1535,12 @@ function placeCast(ex, t, t0, t1) {
       }
     }
   }
+  const uS = (t - t0) / (t1 - t0);
+  for (const c of ex.cast || []) { const op = c[4]; if (!op || !op.ik) continue; const a = ACT[c[0]];
+    for (const k of op.ik) { const w = k.w ? k.w(uS, rel) : 1; if (w > 0) armIK(a, k.side, k.target(uS, a, rel), k.pole(uS, a, rel), w, !!k.leg); }
+    if (op.post) op.post(uS, a, rel); }
+  if (ex.post) ex.post(uS, rel);
+  placeWP(ex, uS, rel);
   if (ex.climb) { const u = ease((t - t0) / (t1 - t0)); ACT.pr.o.position.y = ex.climb[0] + (ex.climb[1] - ex.climb[0]) * u + Math.sin((t - t0) * 2.4) * 0.03; }
 }
 
@@ -1412,6 +1558,11 @@ function renderAt(t) {
   if (set === "B") applyB(ex.bMode || "night");
 
   placeCast(ex, t, t0, t1);
+  FX.cover.visible = !!ex.cover; if (ex.cover) { const a = ACT[ex.cover.who]; const hp = bonePos(a, "neck_01").add(bonePos(a, "spine_03")).multiplyScalar(0.5), fp = bonePos(a, "foot_l").add(bonePos(a, "foot_r")).multiplyScalar(0.5);
+    const dir = fp.clone().sub(hp); const Lg = dir.length() + 0.1; dir.normalize(); const up = V(0, 1, 0); up.sub(dir.clone().multiplyScalar(up.dot(dir))).normalize(); const X = new THREE.Vector3().crossVectors(dir, up);
+    FX.cover.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(X, dir, up)); FX.cover.position.copy(hp.clone().lerp(fp, 0.5)).add(V(0, ex.cover.lift ?? 0.03, 0)); FX.cover.scale.set(ex.cover.w ?? 0.5, Lg / 2, ex.cover.h ?? 0.16); FX.cover.material.color.set(ex.cover.color ?? 0x6a3a44); }
+  if (ex.fill) { FX.fill.position.copy(ex.fill[0]); FX.fill.intensity = ex.fill[1]; FX.fill.color.set(ex.fill[2] ?? 0xffe6c8); } else FX.fill.intensity = 0;
+  if (ex.spot) { FX.fill2.position.copy(ex.spot[0]); FX.fill2.target.position.copy(ex.spot[1]); FX.fill2.intensity = typeof ex.spot[2] === "function" ? ex.spot[2]((t - t0) / (t1 - t0)) : ex.spot[2]; FX.fill2.color.set(ex.spot[3] ?? 0xffffff); FX.fill2.angle = ex.spot[4] ?? 0.5; } else FX.fill2.intensity = 0;
   const pr = ACT.pr;
   for (const who of CUFFED) { const a = ACT[who]; const on = !!ex.cuffs && a.o.visible && (ex.train ? who.startsWith("pr") : who === (ex.cuffWho || "pr"));
     a.props.cuffL.visible = a.props.cuffR.visible = a.props.chain.visible = on;
@@ -1482,7 +1633,10 @@ function renderAt(t) {
     const mn = !!ex.mine; A.mineFlame.visible = true; A.mineFlame.material.uniforms.uT.value = t; A.mineL.intensity = 5 * (1 + Math.sin(t * 15) * 0.1);
     A.snowHole.visible = !!ex.snowHole; if (ex.snowHole) A.snowHole.position.copy(ex.snowHole).add(V(0, 0.03, 0));
     A.rim.intensity = 0; if (ex.rim && ACT[ex.rim].o.visible) { const hp = headPos(ACT[ex.rim]); const back = hp.clone().sub(camera.position).setY(0).normalize(); A.rim.position.copy(hp).add(back.multiplyScalar(3)).add(V(0, 1.6, 0)); A.rim.target.position.copy(hp).add(V(0, -0.5, 0)); A.rim.intensity = ex.mode === "summer" ? 60 : 45; }
-    A.fuGate.position.x = ex.fuchuGate ? FUCHU.x + 1.7 : FUCHU.x;
+    { const ga = ex.gateAng ? ex.gateAng((t - t0) / (t1 - t0)) : 0; A.fuLeaves[0].rotation.y = -ga; A.fuLeaves[1].rotation.y = ga; }
+    A.town.visible = !!ex.town; if (ex.town) { const u = (t - t0) / (t1 - t0); for (const m of A.townWin) { const k = clamp01((u - 0.12 - m.userData.on * 0.6) / 0.06); const fl = k * (0.9 + 0.1 * Math.sin(t * 9 + m.userData.on * 40)); m.color.setRGB(1.6 * fl, (m.userData.lamp ? 1.1 : 0.95) * fl, 0.45 * fl); } }
+    for (const f of A.candles) { f.visible = !!ex.candles; f.material.uniforms.uT.value = t; }
+    for (const c of A.crows) c.visible = !!ex.candles;
   }
   if (set === "B") {
     if (ex.jiggle) { B.lock.rotation.z = 0.06 + Math.sin(t * 17) * 0.05 + Math.sin(t * 31) * 0.02; B.lock.position.x = 0.62 + Math.sin(t * 23) * 0.003; } else { B.lock.rotation.z = 0.06; B.lock.position.x = 0.62; }
@@ -1506,13 +1660,15 @@ function renderAt(t) {
     G.exitGlow.material.color.setRGB(0.6, 0.69, 0.91).multiplyScalar(1.6 + (ex.whiteOut ? Math.pow(clamp01((k - ex.whiteOut) / (1 - ex.whiteOut)), 2) * 10 : 0));
   }
   if (set === "H") {
-    const rich = ex.hMode !== "poor"; HM.rich.visible = rich; HM.poor.visible = !rich;
+    const rich = ex.hMode !== "poor"; HM.rich.visible = rich; HM.poor.visible = !rich; HM.quilt.visible = !ex.cover;
     HM.candle.intensity = rich ? 3.5 * (1 + Math.sin(t * 13) * 0.08 + Math.sin(t * 29) * 0.05) : 0; HM.cflame.material.uniforms.uT.value = t;
     HM.fire.intensity = rich ? 1.2 : 2.2 * (1 + Math.sin(t * 11) * 0.12); HM.shojiM.emissiveIntensity = rich ? 0.2 : 0.45;
   }
   if (set === "K") {
     const red = !!ex.red; K.top.color.set(red ? 0xff5a4a : 0xffe0c0); K.top.intensity = red ? 160 : 90; K.hemi.intensity = red ? 0.08 : ex.kWarm ? 0.7 : 0.5; K.bench_l.intensity = red ? 34 : ex.kWarm ? 70 : 50;
-    K.gavel.visible = ex.gavel != null; if (ex.gavel != null) { const th = t0 + ex.gavel * (t1 - t0); const d = t - th; const ang = d < 0 ? 0.25 + 1.0 * clamp01(1 + d / 0.5) : 0.25 * Math.min(1, d * 6) * Math.exp(-d * 2); K.gavel.rotation.z = d < 0 ? 1.25 * ease(1 + d / 0.6) : ang; }
+    K.gavel.visible = ex.gavel != null; K.block.position.set(KX + 0.9, 1.84, -2.25); if (ex.gavel != null) { if (ex.gavelAt) { K.gavel.position.copy(ex.gavelAt).add(V(0.3, 0, 0)); K.block.position.set(ex.gavelAt.x - 0.02, 1.84, ex.gavelAt.z); } else K.gavel.position.set(KX + 1.22, 1.92, -2.25);
+      const th = t0 + ex.gavel * (t1 - t0); const d = t - th; const lift = d < 0 ? 1.35 * ease(clamp01((t - t0) / ((th - t0) * 0.55))) * (1 - Math.pow(clamp01(1 + d / 0.09), 2)) : 0.12 * Math.abs(Math.sin(d * 18)) * Math.exp(-d * 9); K.gavel.rotation.z = -lift; K.gavel.updateMatrixWorld(true); }
+    if (ex.kFlash != null) { const d = t - (t0 + ex.kFlash * (t1 - t0)); if (d > 0) K.top.intensity += 350 * Math.exp(-d * 12); }
   }
   if (set === "T") { T.snowM.uniforms.uT.value = t; T.lamp.intensity = 4 * (1 + Math.sin(t * 7) * 0.05); T.bulb.position.x = TX + Math.sin(t * 2.1) * 0.03; }
 
