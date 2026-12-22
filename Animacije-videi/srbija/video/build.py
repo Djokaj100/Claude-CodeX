@@ -1,5 +1,7 @@
 # Pravi index.html za "Made in Serbia" short (1080x1920): satelitska mapa, brendovi po gradovima, natpisi.
-import json, os, html
+import json, os, html, sys
+SR = "sr" in sys.argv[1:]
+TXT = {"naslov": 'Napravljeno u <span class="y">Srbiji</span>' if SR else 'Made in <span class="y">Serbia</span>', "pill": "BRENDOVA KOJE VEĆ ZNAŠ" if SR else "BRANDS YOU ALREADY KNOW", "fs": 84 if SR else 100}
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H)
 B = json.load(open("assets/brendovi.json"))
 G = json.load(open("assets/geo.json"))
@@ -79,7 +81,7 @@ page = f'''<!doctype html>
   #logos {{ position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }}
   .logo {{ position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; will-change: transform; }}
   .li {{ position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; text-align: center; }}
-  #naslov {{ position: absolute; left: 0; top: 200px; width: 1080px; text-align: center; font-weight: 800; font-size: 100px; color: #fff; letter-spacing: 0.5px;
+  #naslov {{ position: absolute; left: 0; top: 200px; width: 1080px; text-align: center; font-weight: 800; font-size: {TXT["fs"]}px; color: #fff; letter-spacing: 0.5px;
             text-shadow: 0 4px 14px rgba(0,0,0,.7), 0 0 3px rgba(0,0,0,.6); opacity: 0; }}
   #naslov .y {{ color: #ffd21f; }}
   #zastava {{ display: inline-block; width: 96px; height: 64px; border-radius: 8px; overflow: hidden; vertical-align: 6px; margin-left: 22px; box-shadow: 0 4px 12px rgba(0,0,0,.6); border: 3px solid #fff; }}
@@ -99,8 +101,8 @@ page = f'''<!doctype html>
 {logos}
   </div>
   <div id="vinjeta" class="clip" data-start="0" data-duration="{DUR}" data-track-index="2"></div>
-  <div id="naslov" class="clip" data-start="0" data-duration="{DUR}" data-track-index="3">Made in <span class="y">Serbia</span><span id="zastava"><i style="background:#c6363c"></i><i style="background:#0c4076"></i><i style="background:#fff"></i></span></div>
-  <div id="pillw" class="clip" data-start="0" data-duration="{DUR}" data-track-index="4"><div id="pill"><span id="pn">{N}</span><span id="pt">BRANDS YOU ALREADY KNOW</span><div id="pbar"></div></div></div>
+  <div id="naslov" class="clip" data-start="0" data-duration="{DUR}" data-track-index="3">{TXT["naslov"]}<span id="zastava"><i style="background:#c6363c"></i><i style="background:#0c4076"></i><i style="background:#fff"></i></span></div>
+  <div id="pillw" class="clip" data-start="0" data-duration="{DUR}" data-track-index="4"><div id="pill"><span id="pn">{N}</span><span id="pt">{TXT["pill"]}</span><div id="pbar"></div></div></div>
   <audio id="zvuk" src="assets/zvuk/final.wav" data-start="0" data-duration="{DUR}" data-volume="1" data-track-index="10"></audio>
 </div>
 <script>window.__DATA = {json.dumps(data, ensure_ascii=False)};</script>
