@@ -1,0 +1,18 @@
+{
+ "codes": [
+  "MNE"
+ ],
+ "rename": {
+  "Nikšic": "Nikšić"
+ },
+ "tol": 3,
+ "view": 1600,
+ "slot": 1.4,
+ "fit": 0.8,
+ "title_html": "Napravljeno u <span class=\"y\">Crnoj Gori</span>",
+ "title_fs": 68,
+ "pill": "BRENDOVA KOJE VEĆ ZNAŠ",
+ "flag_html": "<span id=\"zastava\" style=\"background:#c40308;border:4px solid #d3ae3b;position:relative\"><b style=\"position:absolute;left:31px;top:14px;width:26px;height:28px;border-radius:40% 40% 50% 50%;background:#d3ae3b\"></b></span>",
+ "voice": "sr-RS-NicholasNeural",
+ "intro_say": "Направљено у Црној Гори!"
+}

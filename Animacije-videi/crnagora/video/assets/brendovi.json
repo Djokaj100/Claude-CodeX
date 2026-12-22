@@ -1,0 +1,248 @@
+[
+ {
+  "name": "Rudnik Pljevlja",
+  "lat": 43.356,
+  "lon": 19.358,
+  "say": "Рудник угља Пљевља",
+  "logo": "<div style=\"font:700 26px Oswald;color:#111;letter-spacing:7px;background:#f2c300;padding:2px 10px;border-radius:4px;display:inline-block\">RUDNIK UGLJA</div><div style=\"font:80px Anton;color:#f2c300;-webkit-text-stroke:3px #111;letter-spacing:2px\">PLJEVLJA</div>",
+  "px": [
+   3914.0,
+   3536.6
+  ],
+  "district": "Pljevlja"
+ },
+ {
+  "name": "Franca",
+  "lat": 43.04,
+  "lon": 19.75,
+  "say": "Месопромет Франца",
+  "logo": "<div style=\"font:700 24px Oswald;color:#fff;letter-spacing:8px\">MESOPROMET</div><div style=\"font:900 72px Montserrat;color:#d71920;-webkit-text-stroke:2.5px #fff\">FRANCA</div>",
+  "px": [
+   4786.7,
+   4501.7
+  ],
+  "district": "Bijelo Polje"
+ },
+ {
+  "name": "Nikšićko Pivo",
+  "lat": 42.775,
+  "lon": 18.955,
+  "say": "Никшићко пиво",
+  "off": [
+   -60,
+   -170
+  ],
+  "logo": "<div style=\"font:italic 900 72px 'Playfair Display';color:#fff;-webkit-text-stroke:2.5px #c8102e;line-height:1\">Nikšićko</div><div style=\"display:inline-block;font:700 26px Oswald;color:#fff;background:#c8102e;letter-spacing:12px;padding:1px 8px 1px 20px;border-radius:4px\">PIVO</div>",
+  "px": [
+   3016.8,
+   5307.2
+  ],
+  "district": "Nikšić"
+ },
+ {
+  "name": "EPCG",
+  "lat": 42.765,
+  "lon": 18.94,
+  "say": "Електропривреда",
+  "off": [
+   60,
+   170
+  ],
+  "logo": "<span style=\"display:inline-block;font:900 66px Inter;color:#fff;background:#0055a5;padding:0 24px 6px;border-radius:12px;border:4px solid #fff;letter-spacing:3px\">EPCG<span style=\"color:#ffd200\">⚡</span></span>",
+  "px": [
+   2983.4,
+   5337.5
+  ],
+  "district": "Nikšić"
+ },
+ {
+  "name": "Institut Igalo",
+  "lat": 42.455,
+  "lon": 18.51,
+  "say": "Институт Игало",
+  "off": [
+   40,
+   -150
+  ],
+  "logo": "<div style=\"font:700 24px Oswald;color:#0a6e78;letter-spacing:9px;background:#fff;display:inline-block;padding:0 8px;border-radius:4px\">INSTITUT</div><div style=\"font:84px Righteous;color:#0aa3b0;-webkit-text-stroke:2.5px #fff\">IGALO</div>",
+  "px": [
+   2026.0,
+   6275.3
+  ],
+  "district": "Herceg Novi"
+ },
+ {
+  "name": "Njeguški pršut",
+  "lat": 42.43,
+  "lon": 18.81,
+  "say": "Његушки пршут",
+  "off": [
+   0,
+   -150
+  ],
+  "logo": "<span style=\"font:italic 900 62px 'Playfair Display';color:#7a2e12;-webkit-text-stroke:2px #f3d39a\">Njeguški pršut</span>",
+  "px": [
+   2693.9,
+   6350.7
+  ],
+  "district": "Cetinje"
+ },
+ {
+  "name": "Voli",
+  "lat": 42.45,
+  "lon": 19.24,
+  "say": "Воли",
+  "off": [
+   0,
+   -330
+  ],
+  "view": 1150,
+  "sz": 0.8,
+  "logo": "<span style=\"font:96px Righteous;color:#e30613;-webkit-text-stroke:3px #fff\">VOLI</span><span style=\"font:60px FreeSerif;color:#2fa53a;vertical-align:30px\">♥</span>",
+  "px": [
+   3651.3,
+   6290.4
+  ],
+  "district": "Podgorica"
+ },
+ {
+  "name": "Crnogorski Telekom",
+  "lat": 42.442,
+  "lon": 19.262,
+  "say": "Црногорски Телеком",
+  "off": [
+   -280,
+   -120
+  ],
+  "view": 1150,
+  "sz": 0.8,
+  "logo": "<span style=\"display:inline-block;font:900 70px Inter;color:#fff;background:#e20074;width:76px;border-radius:10px;border:3px solid #fff\">T</span><span style=\"font:800 54px Montserrat;color:#e20074;-webkit-text-stroke:2px #fff;margin-left:10px;vertical-align:8px\">Telekom</span>",
+  "px": [
+   3700.3,
+   6314.5
+  ],
+  "district": "Podgorica"
+ },
+ {
+  "name": "Vijesti",
+  "lat": 42.452,
+  "lon": 19.27,
+  "say": "Вијести",
+  "off": [
+   300,
+   -110
+  ],
+  "view": 1150,
+  "sz": 0.8,
+  "logo": "<span style=\"font:900 76px 'Playfair Display';color:#111;-webkit-text-stroke:2px #fff\">Vijesti</span><span style=\"display:inline-block;width:16px;height:16px;background:#e30613;border-radius:50%;margin-left:4px\"></span>",
+  "px": [
+   3718.1,
+   6284.4
+  ],
+  "district": "Podgorica"
+ },
+ {
+  "name": "CKB",
+  "lat": 42.441,
+  "lon": 19.263,
+  "say": "Це Ка Бе",
+  "off": [
+   -280,
+   220
+  ],
+  "view": 1150,
+  "sz": 0.8,
+  "logo": "<span style=\"display:inline-block;font:900 70px Montserrat;color:#fff;background:#003f7d;padding:2px 26px 6px;border-radius:12px;border:4px solid #fff;letter-spacing:4px\">CKB</span>",
+  "px": [
+   3702.5,
+   6317.5
+  ],
+  "district": "Podgorica"
+ },
+ {
+  "name": "RTCG",
+  "lat": 42.44,
+  "lon": 19.25,
+  "say": "Ер Те Це Ге",
+  "off": [
+   290,
+   230
+  ],
+  "view": 1150,
+  "sz": 0.8,
+  "logo": "<span style=\"font:900 76px Inter;color:#d7141a;-webkit-text-stroke:2.5px #fff;letter-spacing:2px\">RT</span><span style=\"font:900 76px Inter;color:#0d47a1;-webkit-text-stroke:2.5px #fff;letter-spacing:2px\">CG</span>",
+  "px": [
+   3673.5,
+   6320.6
+  ],
+  "district": "Podgorica"
+ },
+ {
+  "name": "KAP",
+  "lat": 42.385,
+  "lon": 19.21,
+  "say": "Комбинат алуминијума",
+  "off": [
+   -60,
+   320
+  ],
+  "view": 1300,
+  "sz": 0.9,
+  "logo": "<div style=\"font:88px Anton;color:#c7ccd2;-webkit-text-stroke:3px #2b2f36;letter-spacing:6px\">KAP</div><div style=\"font:700 20px Oswald;color:#fff;letter-spacing:5px\">KOMBINAT ALUMINIJUMA</div>",
+  "px": [
+   3584.5,
+   6486.4
+  ],
+  "district": "Podgorica"
+ },
+ {
+  "name": "Plantaže",
+  "lat": 42.375,
+  "lon": 19.255,
+  "say": "Плантаже",
+  "off": [
+   220,
+   330
+  ],
+  "view": 1300,
+  "sz": 0.9,
+  "logo": "<div style=\"font:italic 900 70px 'Playfair Display';color:#6d0f2a;-webkit-text-stroke:2px #f1d38a\">Plantaže</div><div style=\"font:700 24px Oswald;color:#f1d38a;letter-spacing:10px\">VRANAC</div>",
+  "px": [
+   3684.7,
+   6516.6
+  ],
+  "district": "Podgorica"
+ },
+ {
+  "name": "Budvanska rivijera",
+  "lat": 42.287,
+  "lon": 18.84,
+  "say": "Будванска ривијера",
+  "off": [
+   -40,
+   -150
+  ],
+  "logo": "<span style=\"font:62px Lobster;color:#0a7cc4;-webkit-text-stroke:2.5px #fff\">Budvanska rivijera</span>",
+  "px": [
+   2760.7,
+   6781.6
+  ],
+  "district": "Budva"
+ },
+ {
+  "name": "Luka Bar",
+  "lat": 42.095,
+  "lon": 19.09,
+  "say": "Лука Бар",
+  "off": [
+   0,
+   -150
+  ],
+  "logo": "<span style=\"font:60px FreeSerif;color:#fff;vertical-align:4px\">⚓</span><span style=\"font:900 66px Montserrat;color:#0b2f6b;-webkit-text-stroke:2.5px #fff;letter-spacing:3px;margin-left:8px\">LUKA BAR</span>",
+  "px": [
+   3317.3,
+   7358.5
+  ],
+  "district": "Bar"
+ }
+]

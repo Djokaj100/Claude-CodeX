@@ -1,0 +1,15 @@
+{
+ "codes": [
+  "BIH"
+ ],
+ "tol": 5,
+ "view": 2400,
+ "slot": 1.2,
+ "fit": 0.8,
+ "title_html": "Napravljeno u <span class=\"y\">BiH</span>",
+ "title_fs": 92,
+ "pill": "BRENDA KOJE VEĆ ZNAŠ",
+ "flag_html": "<span id=\"zastava\" style=\"background:#002395;position:relative\"><b style=\"position:absolute;left:28px;top:0;width:46px;height:58px;background:#fecb00;clip-path:polygon(0 0,100% 0,100% 100%)\"></b><b style=\"position:absolute;left:16px;top:-2px;color:#fff;font:14px FreeSerif\">★</b><b style=\"position:absolute;left:25px;top:9px;color:#fff;font:14px FreeSerif\">★</b><b style=\"position:absolute;left:34px;top:20px;color:#fff;font:14px FreeSerif\">★</b><b style=\"position:absolute;left:43px;top:31px;color:#fff;font:14px FreeSerif\">★</b><b style=\"position:absolute;left:52px;top:42px;color:#fff;font:14px FreeSerif\">★</b><b style=\"position:absolute;left:61px;top:53px;color:#fff;font:14px FreeSerif\">★</b></span>",
+ "voice": "bs-BA-GoranNeural",
+ "intro_say": "Napravljeno u Bosni i Hercegovini!"
+}
