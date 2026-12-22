@@ -2,7 +2,7 @@
 import json, numpy as np, soundfile as sf, subprocess, os
 from scipy.signal import resample_poly
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H)
-V = json.load(open("video/vreme.json")); DUR = V["DUR"]; R = 44100; n = int(DUR * R)
+V = json.load(open("video/vreme.json")); GLD = os.path.basename(V["GL"]); DUR = V["DUR"]; R = 44100; n = int(DUR * R)
 def rd(p):
     if not p.endswith(".wav"):
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", p, "-ar", str(R), "-ac", "2", "/tmp/_s.wav"], check=True); p = "/tmp/_s.wav"
@@ -34,13 +34,13 @@ tt = np.arange(int(2.4 * R)) / R; f = 70 + 260 * (tt / 2.4) ** 2; ph = 2 * np.pi
 eng = (np.sign(np.sin(ph)) * 0.3 + np.sin(ph * 2) * 0.5) * np.minimum(1, tt * 3) * (0.4 + 0.6 * tt / 2.4)
 eng = np.repeat(eng.astype(np.float32)[:, None], 2, 1)
 put(boom, 0.0, 0.8); put(eng, 0.3, 0.12); put(boom, V["T_OVDJE"], 0.7)
-put(norm(trim(rd("glas/hook.wav"))), V["V_HOOK"] + 0.09, 1.0)
+put(norm(trim(rd(GLD + "/hook.wav"))), V["V_HOOK"] + 0.09, 1.0)
 put(wh, V["V_NIJE"] - 0.25, 0.4); put(boom, V["V_NIJE"], 0.6)
-put(norm(trim(rd("glas/nije.wav"))), V["V_NIJE"] + 0.09, 1.0)
-put(wh, V["V_NASLOV"] - 0.2, 0.25); put(norm(trim(rd("glas/naslov.wav"))), V["V_NASLOV"] + 0.09, 0.95)
+put(norm(trim(rd(GLD + "/nije.wav"))), V["V_NIJE"] + 0.09, 1.0)
+put(wh, V["V_NASLOV"] - 0.2, 0.25); put(norm(trim(rd(GLD + "/naslov.wav"))), V["V_NASLOV"] + 0.09, 0.95)
 for i, b in enumerate(V["B"][1:]):
-    put(norm(trim(rd(f"glas/g{i + 1:02d}.wav"))), b["t"] + 0.04, 0.9); put(pop, b["t"], 0.3); put(wh, max(0, b["t"] - 0.3), 0.12)
+    put(norm(trim(rd(f"{GLD}/g{i + 1:02d}.wav"))), b["t"] + 0.04, 0.9); put(pop, b["t"], 0.3); put(wh, max(0, b["t"] - 0.3), 0.12)
 put(pop, V["T_OVDJE"], 0.35)
-put(wh, V["T_END"] + 0.2, 0.35); put(norm(trim(rd("glas/kraj.wav"))), V["V_KRAJ"] + 0.09, 1.0)
+put(wh, V["T_END"] + 0.2, 0.35); put(norm(trim(rd(GLD + "/kraj.wav"))), V["V_KRAJ"] + 0.09, 1.0)
 pk = np.abs(out).max(); out = np.tanh(out / max(pk, 1e-6) * 1.4) * 0.92
 sf.write("video/assets/zvuk/final.wav", out, R); print("ok", len(out) / R)

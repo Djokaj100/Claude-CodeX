@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts/fonts.css">
+<style>html,body{margin:0;background:transparent}#c{display:block}</style></head><body>
+<canvas id="c" width="2048" height="2048"></canvas>
+<script>
+const BG = new URLSearchParams(location.search).get("bg") !== "0";
+(async () => {
+  await document.fonts.load("400 200px Anton"); await document.fonts.load("800 100px Montserrat");
+  const G = await (await fetch("geo.json")).json(); const im = new Image(); im.src = "sat.jpg"; await im.decode();
+  const c = document.getElementById("c"), x = c.getContext("2d"), S = 2048, CX = 1024, CY = 1024, R = 960;
+  // pozadina
+  if (BG) { const g = x.createRadialGradient(CX, CY * 0.8, 100, CX, CY, S * 0.75); g.addColorStop(0, "#14304d"); g.addColorStop(1, "#060d18"); x.fillStyle = g; x.fillRect(0, 0, S, S); }
+  // granice zemalja (px mozaika -> px slike /4)
+  let mnx = 1e9, mny = 1e9, mxx = -1e9, mxy = -1e9;
+  for (const k in G.countries) for (const r of G.countries[k]) for (const [a, b] of r) { mnx = Math.min(mnx, a); mxx = Math.max(mxx, a); mny = Math.min(mny, b); mxy = Math.max(mxy, b); }
+  const cx = (mnx + mxx) / 2, cy = (mny + mxy) / 2, span = Math.max(mxx - mnx, mxy - mny) * 1.08;
+  const MR = 640, MCY = 800, sc = (2 * MR) / span;            // krug sa mapom
+  const tx = (a) => CX + (a - cx) * sc, ty = (b) => MCY + (b - cy) * sc;
+  x.save(); x.beginPath(); x.arc(CX, MCY, MR, 0, 7); x.clip();
+  x.fillStyle = "#0b1a2a"; x.fillRect(0, 0, S, S);
+  x.save(); x.filter = "blur(30px) brightness(0.55)"; x.drawImage(im, tx(0) - 300, ty(0) - 300, im.width * 4 * sc + 600, im.height * 4 * sc + 600); x.restore();
+  { const oc = document.createElement("canvas"); oc.width = im.width; oc.height = im.height; const o = oc.getContext("2d"); o.drawImage(im, 0, 0); o.globalCompositeOperation = "destination-in"; const f = 0.08;
+    for (const [a0, b0, a1, b1] of [[0, 0, oc.width * f, 0], [oc.width, 0, oc.width * (1 - f), 0], [0, 0, 0, oc.height * f], [0, oc.height, 0, oc.height * (1 - f)]]) { const g = o.createLinearGradient(a0, b0, a1, b1); g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "#000"); o.fillStyle = g; o.fillRect(0, 0, oc.width, oc.height); }
+    x.drawImage(oc, tx(0), ty(0), im.width * 4 * sc, im.height * 4 * sc); }
+  const sh = x.createRadialGradient(CX, MCY, MR * 0.55, CX, MCY, MR); sh.addColorStop(0, "rgba(0,0,0,0)"); sh.addColorStop(1, "rgba(0,0,0,.6)"); x.fillStyle = sh; x.fillRect(0, 0, S, S);
+  const P = new Path2D(); for (const k in G.countries) for (const r of G.countries[k]) { P.moveTo(tx(r[0][0]), ty(r[0][1])); for (const [a, b] of r) P.lineTo(tx(a), ty(b)); P.closePath(); }
+  x.lineJoin = "round"; x.fillStyle = "rgba(255,210,31,.10)"; x.fill(P);
+  x.strokeStyle = "rgba(0,0,0,.45)"; x.lineWidth = 12; x.stroke(P); x.strokeStyle = "#fff"; x.lineWidth = 5; x.stroke(P);
+  // meridijani (globus)
+  x.strokeStyle = "rgba(255,255,255,.16)"; x.lineWidth = 3;
+  for (let i = -2; i <= 2; i++) { x.beginPath(); x.ellipse(CX, MCY, Math.abs(i) * MR * 0.42 || 1, MR, 0, 0, 7); x.stroke(); x.beginPath(); x.ellipse(CX, MCY + i * MR * 0.38, MR * Math.sqrt(1 - Math.pow(i * 0.38, 2)), 1, 0, 0, 7); x.stroke(); }
+  x.restore();
+  // prsten
+  x.beginPath(); x.arc(CX, MCY, MR + 14, 0, 7); x.lineWidth = 28; x.strokeStyle = "#ffd21f"; x.stroke();
+  x.beginPath(); x.arc(CX, MCY, MR + 34, 0, 7); x.lineWidth = 8; x.strokeStyle = "rgba(255,255,255,.9)"; x.stroke();
+  // pin
+  const px = CX + 30, py = MCY - 60;
+  x.save(); x.shadowColor = "rgba(0,0,0,.6)"; x.shadowBlur = 30; x.shadowOffsetY = 12;
+  x.beginPath(); x.moveTo(px, py + 150); x.bezierCurveTo(px - 40, py + 70, px - 110, py + 10, px - 110, py - 70); x.arc(px, py - 70, 110, Math.PI, 0); x.bezierCurveTo(px + 110, py + 10, px + 40, py + 70, px, py + 150);
+  x.fillStyle = "#ffd21f"; x.fill(); x.restore(); x.lineWidth = 10; x.strokeStyle = "#fff"; x.stroke();
+  x.beginPath(); x.arc(px, py - 70, 44, 0, 7); x.fillStyle = "#0b1a2a"; x.fill();
+  // natpis na traci
+  const by = 1420, bh = 290; x.save(); x.shadowColor = "rgba(0,0,0,.55)"; x.shadowBlur = 40; x.shadowOffsetY = 14;
+  x.beginPath(); x.roundRect(330, by, S - 660, bh, 60); x.fillStyle = "#0b1a2a"; x.fill(); x.restore();
+  x.lineWidth = 12; x.strokeStyle = "#ffd21f"; x.beginPath(); x.roundRect(330, by, S - 660, bh, 60); x.stroke();
+  x.textAlign = "center"; x.textBaseline = "middle"; x.font = "400 215px Anton";
+  const t1 = "GEO ", t2 = "BALKAN", w1 = x.measureText(t1).width, w2 = x.measureText(t2).width, sx = CX - (w1 + w2) / 2;
+  x.textAlign = "left"; x.fillStyle = "#ffd21f"; x.fillText(t1, sx, by + bh / 2 + 8); x.fillStyle = "#fff"; x.fillText(t2, sx + w1, by + bh / 2 + 8);
+  document.title = "ok";
+})();
+</script></body></html>
