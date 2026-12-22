@@ -1,0 +1,604 @@
+{
+ "intro": "Od Alpa do Ohrida, Balkan je napravio brendove koje znaju milioni ljudi. Neke koristiš svaki dan, a da ni ne znaš odakle dolaze. Krećemo na put kroz šest zemalja i trideset pet brendova. Prvo, Slovenija.",
+ "outro": "I to je to. Šest zemalja, trideset pet brendova, jedna mapa. Mali region, a napravio je stvari koje se kupuju širom sveta. Koji brend smo zaboravili? Napiši u komentarima.",
+ "zemlje": [
+  {
+   "id": "SVN",
+   "naziv": "Slovenija",
+   "intro": "Slovenija. Mala zemlja između Alpa i mora, ali sa ozbiljnom industrijom.",
+   "zastava": [
+    "#ffffff",
+    "#0b4ea2",
+    "#ed1c24"
+   ],
+   "brendovi": [
+    {
+     "name": "Elan",
+     "city": "Begunje",
+     "lat": 46.383,
+     "lon": 14.2,
+     "god": "1945",
+     "tekst": "Elan iz Begunja pravi skije od 1945. godine. Devedesetih je izbacio karving skiju koja je promenila način na koji se skija, a danas na Elanovim skijama voze i šampioni Svetskog kupa.",
+     "logo": "<span style=\"font:900 92px Montserrat;color:#e30613;-webkit-text-stroke:3px #fff;letter-spacing:4px\">elan</span>",
+     "px": [
+      2449.0,
+      2002.7
+     ],
+     "district": "SVN|Žirovnica"
+    },
+    {
+     "name": "Pipistrel",
+     "city": "Ajdovščina",
+     "lat": 45.888,
+     "lon": 13.905,
+     "god": "1989",
+     "tekst": "Pipistrel iz Ajdovščine pravi lake avione. Njihov Velis Electro je postao prvi električni avion na svetu koji je dobio punu sertifikaciju za letenje.",
+     "logo": "<span style=\"font:800 70px Montserrat;color:#00a0e3;-webkit-text-stroke:2.5px #fff;letter-spacing:3px\">PIPISTREL</span>",
+     "px": [
+      1792.2,
+      3593.1
+     ],
+     "district": "SVN|Ajdovščina"
+    },
+    {
+     "name": "Argeta",
+     "city": "Izola",
+     "lat": 45.537,
+     "lon": 13.66,
+     "god": "1984",
+     "tekst": "Argeta je pašteta iz Izole na obali Jadrana. Ona mala konzerva koju svi znaju iz školskog doručka i sa izleta danas se prodaje u desetinama zemalja.",
+     "logo": "<span style=\"font:900 84px Nunito;color:#fff;background:#0b6db7;padding:0 30px 8px;border-radius:44px;border:4px solid #f5c400\">Argeta</span>",
+     "px": [
+      1246.8,
+      4712.3
+     ],
+     "district": "SVN|Izola"
+    },
+    {
+     "name": "Akrapovič",
+     "city": "Ivančna Gorica",
+     "lat": 45.938,
+     "lon": 14.804,
+     "god": "1990",
+     "tekst": "Akrapovič je počeo 1990. godine u maloj radionici. Danas njihovi titanijumski auspusi stoje na trkačkim motorima i najskupljim sportskim automobilima na svetu.",
+     "logo": "<span style=\"font:84px Anton;color:#111;-webkit-text-stroke:2.5px #fff;letter-spacing:5px\">AKRAPOVIČ</span>",
+     "px": [
+      3793.8,
+      3433.1
+     ],
+     "district": "SVN|Ivancna Gorica"
+    },
+    {
+     "name": "Krka",
+     "city": "Novo Mesto",
+     "lat": 45.803,
+     "lon": 15.169,
+     "god": "1954",
+     "tekst": "Krka iz Novog Mesta je farmaceutska kuća osnovana 1954. godine. Njeni lekovi se prodaju u više od sedamdeset zemalja, i to je jedna od najvećih firmi u Sloveniji.",
+     "logo": "<span style=\"font:900 100px Inter;color:#00843d;-webkit-text-stroke:3px #fff\">KRKA</span>",
+     "px": [
+      4606.4,
+      3864.8
+     ],
+     "district": "SVN|Novo Mesto"
+    },
+    {
+     "name": "Gorenje",
+     "city": "Velenje",
+     "lat": 46.36,
+     "lon": 15.112,
+     "god": "1950",
+     "tekst": "Gorenje je nastalo 1950. godine u istoimenom selu pored Velenja. Šporeti, frižideri i veš mašine iz Velenja stigli su u domove širom Evrope, a od 2018. firma je deo kineskog Hisensa.",
+     "logo": "<span style=\"font:800 80px Montserrat;color:#fff;background:#1d1d1b;padding:2px 30px 8px;border-radius:10px;border:3px solid #fff;letter-spacing:2px\">gorenje</span>",
+     "px": [
+      4479.5,
+      2076.9
+     ],
+     "district": "SVN|Velenje"
+    },
+    {
+     "name": "Radenska",
+     "city": "Radenci",
+     "lat": 46.643,
+     "lon": 16.039,
+     "god": "1869",
+     "tekst": "Radenska je mineralna voda iz Radenaca, sa poznata tri crvena srca na etiketi. Voda se ovde flašira još od devetnaestog veka.",
+     "logo": "<span style=\"font:56px FreeSerif;color:#e30613\">♥♥♥</span><div style=\"font:900 66px Montserrat;color:#0a3d8f;-webkit-text-stroke:2px #fff\">RADENSKA</div>",
+     "px": [
+      6543.4,
+      1161.6
+     ],
+     "district": "SVN|Radenci"
+    }
+   ]
+  },
+  {
+   "id": "HRV",
+   "naziv": "Hrvatska",
+   "intro": "Hrvatska. Od Zagreba do Dalmacije, brendovi koje ceo region ima u kuhinji.",
+   "zastava": [
+    "#ff0000",
+    "#ffffff",
+    "#171796"
+   ],
+   "brendovi": [
+    {
+     "name": "Vegeta",
+     "city": "Koprivnica",
+     "lat": 46.163,
+     "lon": 16.833,
+     "god": "1959",
+     "tekst": "Vegeta je nastala 1959. godine u Podravki u Koprivnici, a recept je smislila Zlata Bartl. Danas se ovaj začin prodaje u više od četrdeset zemalja i skoro svaka kuhinja na Balkanu ga ima.",
+     "logo": "<div style=\"font:900 84px Montserrat;color:#fff;background:#0060aa;padding:2px 34px 8px;border-radius:50%;border:5px solid #fff\">Vegeta</div>",
+     "px": [
+      8311.1,
+      2711.3
+     ],
+     "district": "HRV|Koprivničko-Križevačka"
+    },
+    {
+     "name": "Rimac",
+     "city": "Sveta Nedelja",
+     "lat": 45.795,
+     "lon": 15.78,
+     "god": "2009",
+     "tekst": "Mate Rimac je 2009. godine u garaži počeo da pravi električni automobil. Danas njegova Nevera spada među najbrže automobile na svetu, a Rimac je postao partner čuvenog Bugatija.",
+     "logo": "<span style=\"font:300 84px Montserrat;color:#fff;letter-spacing:22px;-webkit-text-stroke:1px #111\">RIMAC</span>",
+     "px": [
+      5966.7,
+      3890.3
+     ],
+     "district": "HRV|Zagrebacka"
+    },
+    {
+     "name": "Kraš",
+     "city": "Zagreb",
+     "lat": 45.815,
+     "lon": 15.985,
+     "god": "1911",
+     "off": [
+      0,
+      -330
+     ],
+     "tekst": "Kraš iz Zagreba pravi slatkiše više od sto godina. Najpoznatija je Bajadera, nugat praline koje se nose u goste i daruju za praznike.",
+     "logo": "<span style=\"font:900 96px 'Playfair Display';color:#d2232a;-webkit-text-stroke:3px #fff\">Kraš</span>",
+     "px": [
+      6423.1,
+      3826.4
+     ],
+     "district": "HRV|Grad Zagreb"
+    },
+    {
+     "name": "Cedevita",
+     "city": "Zagreb",
+     "lat": 45.8,
+     "lon": 15.96,
+     "god": "1969",
+     "off": [
+      -420,
+      60
+     ],
+     "tekst": "Cedevita postoji od 1969. godine. Narandžasti vitaminski napitak u prahu je obeležio detinjstvo nekoliko generacija, a danas ime nosi i košarkaški klub.",
+     "logo": "<span style=\"font:900 80px Nunito;color:#f68b1f;-webkit-text-stroke:3px #fff\">Cedevita</span>",
+     "px": [
+      6367.5,
+      3874.3
+     ],
+     "district": "HRV|Grad Zagreb"
+    },
+    {
+     "name": "Pliva",
+     "city": "Zagreb",
+     "lat": 45.81,
+     "lon": 16.0,
+     "god": "1921",
+     "off": [
+      400,
+      80
+     ],
+     "tekst": "Pliva je farmaceutska firma iz Zagreba. Njeni naučnici su 1980. godine otkrili azitromicin, antibiotik koji se pod imenom Sumamed koristi u celom svetu.",
+     "logo": "<span style=\"font:900 86px Inter;color:#fff;background:#0089cf;padding:0 30px 8px;border-radius:16px;border:4px solid #fff\">PLIVA</span>",
+     "px": [
+      6456.5,
+      3842.4
+     ],
+     "district": "HRV|Grad Zagreb"
+    },
+    {
+     "name": "Maraska",
+     "city": "Zadar",
+     "lat": 44.117,
+     "lon": 15.233,
+     "god": "",
+     "tekst": "Zadar je poznat po maraskinu, likeru od višnje maraske. Maraska ga pravi po receptu starom vekovima, a nekada se služio na evropskim dvorovima.",
+     "logo": "<span style=\"font:italic 900 80px 'Playfair Display';color:#8b0d1e;-webkit-text-stroke:2.5px #f1d38a\">Maraska</span>",
+     "px": [
+      4748.9,
+      9170.2
+     ],
+     "district": "HRV|Zadarska"
+    }
+   ]
+  },
+  {
+   "id": "BIH",
+   "naziv": "Bosna i Hercegovina",
+   "intro": "Bosna i Hercegovina. Fabrike koje su preživele svašta, i brendovi koji se i dalje kupuju.",
+   "zastava": [
+    "#002395",
+    "#fecb00",
+    "#ffffff"
+   ],
+   "brendovi": [
+    {
+     "name": "Mira",
+     "city": "Prijedor",
+     "lat": 44.98,
+     "lon": 16.71,
+     "god": "",
+     "tekst": "Mira iz Prijedora pravi keks i slatkiše. Kutije Mirinih keksa se mogu naći u prodavnicama širom regiona.",
+     "logo": "<span style=\"font:96px Pacifico;color:#e2001a;-webkit-text-stroke:3px #fff\">Mira</span>",
+     "px": [
+      8037.3,
+      6474.0
+     ],
+     "district": "BIH|Banja Luka"
+    },
+    {
+     "name": "Vitaminka",
+     "city": "Banja Luka",
+     "lat": 44.772,
+     "lon": 17.19,
+     "god": "",
+     "tekst": "Vitaminka iz Banjaluke pravi sokove, džemove i kečap. Za mnoge porodice u Bosni to je ukus iz detinjstva.",
+     "logo": "<span style=\"font:84px Lobster;color:#f57c00;-webkit-text-stroke:3px #fff\">Vitaminka</span>",
+     "px": [
+      9105.9,
+      7127.5
+     ],
+     "district": "BIH|Banja Luka"
+    },
+    {
+     "name": "Dita",
+     "city": "Tuzla",
+     "lat": 44.538,
+     "lon": 18.676,
+     "god": "",
+     "tekst": "Dita iz Tuzle ima jednu od najlepših priča u regionu. Kada je fabrika deterdženta stala, radnici je nisu napustili. Čuvali su mašine, i Dita je ponovo pokrenuta i opet pravi deterdžent.",
+     "logo": "<span style=\"display:inline-block;font:900 84px Montserrat;color:#fff;background:#0072ce;padding:0 34px 8px;border-radius:44px;border:4px solid #fff;letter-spacing:4px\">DITA</span>",
+     "px": [
+      12414.3,
+      7859.9
+     ],
+     "district": "BIH|Tuzla"
+    },
+    {
+     "name": "Sarajevsko pivo",
+     "city": "Sarajevo",
+     "lat": 43.857,
+     "lon": 18.42,
+     "god": "1864",
+     "off": [
+      0,
+      -300
+     ],
+     "tekst": "Sarajevska pivara je osnovana 1864. godine. Pivo se i danas pravi na istom mestu, od vode sa izvora ispod same pivare.",
+     "logo": "<div style=\"font:italic 900 70px 'Playfair Display';color:#0b5d33;-webkit-text-stroke:2.5px #e9c46a\">Sarajevsko</div><div style=\"display:inline-block;font:700 28px Oswald;color:#0b5d33;background:#e9c46a;letter-spacing:12px;padding:1px 8px 1px 20px;border-radius:4px\">PIVO</div>",
+     "px": [
+      11844.4,
+      9974.7
+     ],
+     "district": "BIH|Sarajevo"
+    },
+    {
+     "name": "Bosnalijek",
+     "city": "Sarajevo",
+     "lat": 43.85,
+     "lon": 18.35,
+     "god": "1951",
+     "off": [
+      -380,
+      120
+     ],
+     "tekst": "Bosnalijek je farmaceutska firma iz Sarajeva, osnovana 1951. godine. Lekovi iz Sarajeva izvoze se u desetine zemalja.",
+     "logo": "<span style=\"font:900 66px Montserrat;color:#00964b;-webkit-text-stroke:2.5px #fff\">BOSNALIJEK</span>",
+     "px": [
+      11688.5,
+      9996.3
+     ],
+     "district": "BIH|Sarajevo"
+    },
+    {
+     "name": "Violeta",
+     "city": "Grude",
+     "lat": 43.37,
+     "lon": 17.41,
+     "god": "",
+     "tekst": "Violeta iz Gruda, malog mesta u Hercegovini, pravi maramice, toalet papir i pelene. Iz male fabrike je izrasla u jednog od najvećih proizvođača u regionu.",
+     "logo": "<span style=\"font:92px Pacifico;color:#7b2fa8;-webkit-text-stroke:3px #fff\">Violeta</span>",
+     "px": [
+      9595.7,
+      11472.3
+     ],
+     "district": "BIH|West Herzegovina"
+    }
+   ]
+  },
+  {
+   "id": "SRB",
+   "naziv": "Srbija",
+   "intro": "Srbija. Od Vojvodine do juga, brendovi za koje znaju i oni koji nikad nisu bili ovde.",
+   "zastava": [
+    "#c6363c",
+    "#0c4076",
+    "#ffffff"
+   ],
+   "brendovi": [
+    {
+     "name": "Jelen Pivo",
+     "city": "Apatin",
+     "lat": 45.672,
+     "lon": 18.98,
+     "god": "1756",
+     "tekst": "Pivara u Apatinu radi od 1756. godine. Njeno najpoznatije pivo je Jelen, jedno od najprodavanijih piva u Srbiji.",
+     "logo": "<div style=\"font:italic 900 84px 'Playfair Display';color:#0d7a40;-webkit-text-stroke:2.5px #f0cc63;line-height:.95\">Jelen</div><div style=\"display:inline-block;font:700 28px Oswald;color:#0d5a30;letter-spacing:12px;background:#f0cc63;padding:1px 6px 1px 18px;border-radius:4px\">PIVO</div>",
+     "px": [
+      13091.2,
+      4282.6
+     ],
+     "district": "SRB|Zapadno-Backi"
+    },
+    {
+     "name": "Hemofarm",
+     "city": "Vršac",
+     "lat": 45.12,
+     "lon": 21.3,
+     "god": "1960",
+     "tekst": "Hemofarm je osnovan 1960. godine u Vršcu, kao mala laboratorija. Danas je jedna od najvećih farmaceutskih kuća u regionu i deo nemačke grupe Štada.",
+     "logo": "<span style=\"font:70px 'Alfa Slab One';color:#0057a8;-webkit-text-stroke:2px #fff\">HEMOFARM</span>",
+     "px": [
+      18256.4,
+      6032.8
+     ],
+     "district": "SRB|Južno-Banatski"
+    },
+    {
+     "name": "Štark",
+     "city": "Beograd",
+     "lat": 44.79,
+     "lon": 20.49,
+     "god": "1922",
+     "off": [
+      0,
+      -300
+     ],
+     "tekst": "Štark iz Beograda radi od 1922. godine. Iz njegove fabrike dolaze Smoki, Bananica i Najlepše želje, slatkiši koje ceo region zna napamet.",
+     "logo": "<span style=\"font:92px Anton;color:#e2001a;-webkit-text-stroke:2px #fff;text-shadow:5px 5px 0 #ffd200\">ŠTARK</span>",
+     "px": [
+      16453.0,
+      7071.0
+     ],
+     "district": "SRB|Grad Beograd"
+    },
+    {
+     "name": "Nordeus",
+     "city": "Beograd",
+     "lat": 44.81,
+     "lon": 20.44,
+     "god": "2010",
+     "off": [
+      -380,
+      130
+     ],
+     "tekst": "Nordeus je osnovan 2010. godine u Beogradu. Njihova igra Top Eleven postala je jedna od najigranijih fudbalskih menadžer igara na svetu, sa više od dvesta miliona igrača.",
+     "logo": "<span style=\"font:800 66px Montserrat;color:#141414;-webkit-text-stroke:1.5px #fff;letter-spacing:6px\">NORDEUS</span>",
+     "px": [
+      16341.7,
+      7008.3
+     ],
+     "district": "SRB|Grad Beograd"
+    },
+    {
+     "name": "Bambi",
+     "city": "Požarevac",
+     "lat": 44.62,
+     "lon": 21.185,
+     "god": "1967",
+     "tekst": "Bambi iz Požarevca radi od 1967. godine. Plazma keks je postao legenda, mrvi se u mleko, pravi se od njega torta, i nosi se u kofere kada se ide u inostranstvo.",
+     "logo": "<span style=\"font:96px Pacifico;color:#e30613;-webkit-text-stroke:3px #fff\">Bambi</span>",
+     "px": [
+      18000.4,
+      7603.6
+     ],
+     "district": "SRB|Branicevski"
+    },
+    {
+     "name": "Knjaz Miloš",
+     "city": "Aranđelovac",
+     "lat": 44.307,
+     "lon": 20.56,
+     "god": "",
+     "tekst": "Knjaz Miloš je mineralna voda iz Aranđelovca, sa izvora u Bukovičkoj banji. Ime nosi po knezu Milošu Obrenoviću, a flaša sa krunom stoji na skoro svakom stolu u Srbiji.",
+     "logo": "<div style=\"font:36px FreeSerif;color:#d2232a;line-height:.8\">♛</div><div style=\"font:800 66px 'Playfair Display';color:#003f86;-webkit-text-stroke:2px #fff\">Knjaz Miloš</div>",
+     "px": [
+      16608.9,
+      8580.0
+     ],
+     "district": "SRB|Šumadijski"
+    },
+    {
+     "name": "Zastava",
+     "city": "Kragujevac",
+     "lat": 44.01,
+     "lon": 20.91,
+     "god": "1853",
+     "tekst": "Zastava je počela 1853. godine kao livnica topova u Kragujevcu. Kasnije je pravila automobile, Fiću, Stojadina i Jugo, koji se osamdesetih prodavao čak i u Americi.",
+     "logo": "<div style=\"font:72px 'Alfa Slab One';color:#c8102e;-webkit-text-stroke:2px #fff\">ZASTAVA</div><div style=\"height:9px;background:#0c3d91;border-radius:4px;margin:0 30px\"></div>",
+     "px": [
+      17388.1,
+      9501.7
+     ],
+     "district": "SRB|Šumadijski"
+    },
+    {
+     "name": "Tigar",
+     "city": "Pirot",
+     "lat": 43.155,
+     "lon": 22.59,
+     "god": "1935",
+     "tekst": "Tigar iz Pirota pravi gume od 1935. godine. Danas je fabrika deo grupe Mišlen, i gume iz Pirota idu na automobile širom Evrope.",
+     "logo": "<span style=\"font:92px Anton;color:#ff7a00;-webkit-text-stroke:3px #111;letter-spacing:3px\">TIGAR</span>",
+     "px": [
+      21128.4,
+      12129.6
+     ],
+     "district": "SRB|Pirotski"
+    }
+   ]
+  },
+  {
+   "id": "MNE",
+   "naziv": "Crna Gora",
+   "intro": "Crna Gora. Planine, more, i ukusi koji se ne zaboravljaju.",
+   "zastava": [
+    "#c40308",
+    "#d3ae3b",
+    "#c40308"
+   ],
+   "brendovi": [
+    {
+     "name": "Franca",
+     "city": "Bijelo Polje",
+     "lat": 43.04,
+     "lon": 19.75,
+     "god": "",
+     "tekst": "Mesopromet Franca iz Bijelog Polja pravi suhomesnate proizvode. Kobasice i pršuta sa severa Crne Gore poznati su u celoj zemlji.",
+     "logo": "<div style=\"font:700 26px Oswald;color:#fff;letter-spacing:8px\">MESOPROMET</div><div style=\"font:900 80px Montserrat;color:#d71920;-webkit-text-stroke:2.5px #fff\">FRANCA</div>",
+     "px": [
+      14805.5,
+      12480.2
+     ],
+     "district": "MNE|Bijelo Polje"
+    },
+    {
+     "name": "Nikšićko Pivo",
+     "city": "Nikšić",
+     "lat": 42.775,
+     "lon": 18.955,
+     "god": "1896",
+     "tekst": "Pivara Trebjesa u Nikšiću radi od 1896. godine. Nikšićko pivo je postalo simbol Crne Gore, i teško je naći kafanu u zemlji bez njega.",
+     "logo": "<div style=\"font:italic 900 80px 'Playfair Display';color:#fff;-webkit-text-stroke:2.5px #c8102e;line-height:1\">Nikšićko</div><div style=\"display:inline-block;font:700 28px Oswald;color:#fff;background:#c8102e;letter-spacing:12px;padding:1px 8px 1px 20px;border-radius:4px\">PIVO</div>",
+     "px": [
+      13035.5,
+      13285.7
+     ],
+     "district": "MNE|Nikšic"
+    },
+    {
+     "name": "Njeguški pršut",
+     "city": "Njeguši",
+     "lat": 42.43,
+     "lon": 18.81,
+     "god": "",
+     "tekst": "Njeguški pršut se suši u selu Njeguši, ispod Lovćena. Tajna je u vetru, ovde se mešaju morski i planinski vazduh, i to pršuti daje ukus koji se ne može napraviti nigde drugde.",
+     "logo": "<span style=\"font:italic 900 72px 'Playfair Display';color:#7a2e12;-webkit-text-stroke:2px #f3d39a\">Njeguški pršut</span>",
+     "px": [
+      12712.7,
+      14329.3
+     ],
+     "district": "MNE|Cetinje"
+    },
+    {
+     "name": "Plantaže",
+     "city": "Podgorica",
+     "lat": 42.385,
+     "lon": 19.25,
+     "god": "",
+     "tekst": "Plantaže iz Podgorice imaju jedan od najvećih vinograda u Evropi na jednom mestu, na Ćemovskom polju. Njihov Vranac je najpoznatije crnogorsko vino.",
+     "logo": "<div style=\"font:italic 900 80px 'Playfair Display';color:#6d0f2a;-webkit-text-stroke:2px #f1d38a\">Plantaže</div><div style=\"font:700 26px Oswald;color:#f1d38a;letter-spacing:10px\">VRANAC</div>",
+     "px": [
+      13692.3,
+      14465.0
+     ],
+     "district": "MNE|Podgorica"
+    }
+   ]
+  },
+  {
+   "id": "MKD",
+   "naziv": "Severna Makedonija",
+   "intro": "I na kraju, Severna Makedonija. Vino, pivo i biseri iz Ohrida.",
+   "zastava": [
+    "#d20000",
+    "#ffe600",
+    "#d20000"
+   ],
+   "brendovi": [
+    {
+     "name": "Skopsko",
+     "city": "Skoplje",
+     "lat": 42.0,
+     "lon": 21.43,
+     "god": "1922",
+     "off": [
+      0,
+      -280
+     ],
+     "tekst": "Pivara Skoplje radi od 1922. godine. Skopsko pivo je najpoznatije makedonsko pivo, i pije se u celoj zemlji.",
+     "logo": "<span style=\"font:900 84px Montserrat;color:#d71920;-webkit-text-stroke:3px #fff\">Skopsko</span>",
+     "px": [
+      18545.8,
+      15621.9
+     ],
+     "district": "MKD|Karpoš"
+    },
+    {
+     "name": "Alkaloid",
+     "city": "Skoplje",
+     "lat": 41.99,
+     "lon": 21.45,
+     "god": "1936",
+     "off": [
+      0,
+      220
+     ],
+     "tekst": "Alkaloid je farmaceutska firma iz Skoplja, osnovana 1936. godine. Pored lekova, pravi i kozmetiku i čajeve.",
+     "logo": "<span style=\"font:900 72px Inter;color:#005baa;-webkit-text-stroke:2.5px #fff;letter-spacing:2px\">ALKALOID</span>",
+     "px": [
+      18590.4,
+      15651.8
+     ],
+     "district": "MKD|Butel"
+    },
+    {
+     "name": "Tikveš",
+     "city": "Kavadarci",
+     "lat": 41.43,
+     "lon": 22.01,
+     "god": "1885",
+     "tekst": "Vinarija Tikveš iz Kavadaraca radi od 1885. godine. Tikveški kraj je srce makedonskog vinogradarstva, a vina odavde osvajaju medalje u svetu.",
+     "logo": "<span style=\"font:italic 900 84px 'Playfair Display';color:#5b0e2d;-webkit-text-stroke:2.5px #e9c46a\">Tikveš</span>",
+     "px": [
+      19837.1,
+      17322.0
+     ],
+     "district": "MKD|Kavadartsi"
+    },
+    {
+     "name": "Ohridski biser",
+     "city": "Ohrid",
+     "lat": 41.117,
+     "lon": 20.8,
+     "god": "",
+     "tekst": "Ohridski biser se pravi ručno, po tajnoj tehnici koju nekoliko porodica u Ohridu čuva i prenosi s kolena na koleno. Ovi biseri su poznati širom sveta.",
+     "logo": "<span style=\"font:72px Lobster;color:#ffffff;-webkit-text-stroke:2px #2a6f97\">Ohridski biser</span><span style=\"display:inline-block;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#d9d4cc 60%,#a9a39a);margin-left:10px;vertical-align:4px\"></span>",
+     "px": [
+      17143.2,
+      18249.2
+     ],
+     "district": "MKD|Ohrid"
+    }
+   ]
+  }
+ ]
+}

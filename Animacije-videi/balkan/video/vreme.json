@@ -1,0 +1,460 @@
+{
+ "DUR": 528.352,
+ "segs": [
+  {
+   "kind": "intro",
+   "key": "intro",
+   "start": 0.0,
+   "vo": 1.4,
+   "vo_dur": 14.952,
+   "dur": 17.152
+  },
+  {
+   "kind": "zemlja",
+   "key": "z_SVN",
+   "start": 17.152,
+   "vo": 18.752,
+   "vo_dur": 6.216,
+   "dur": 8.316,
+   "z": "SVN"
+  },
+  {
+   "kind": "brend",
+   "key": "b_SVN_0",
+   "start": 25.468,
+   "vo": 26.718,
+   "vo_dur": 12.576,
+   "dur": 14.576,
+   "z": "SVN",
+   "i": 0,
+   "n": 1
+  },
+  {
+   "kind": "brend",
+   "key": "b_SVN_1",
+   "start": 40.044,
+   "vo": 41.294,
+   "vo_dur": 10.08,
+   "dur": 12.08,
+   "z": "SVN",
+   "i": 1,
+   "n": 2
+  },
+  {
+   "kind": "brend",
+   "key": "b_SVN_2",
+   "start": 52.124,
+   "vo": 53.374,
+   "vo_dur": 9.84,
+   "dur": 11.84,
+   "z": "SVN",
+   "i": 2,
+   "n": 3
+  },
+  {
+   "kind": "brend",
+   "key": "b_SVN_3",
+   "start": 63.964,
+   "vo": 65.214,
+   "vo_dur": 11.592,
+   "dur": 13.592,
+   "z": "SVN",
+   "i": 3,
+   "n": 4
+  },
+  {
+   "kind": "brend",
+   "key": "b_SVN_4",
+   "start": 77.556,
+   "vo": 78.806,
+   "vo_dur": 11.784,
+   "dur": 13.784,
+   "z": "SVN",
+   "i": 4,
+   "n": 5
+  },
+  {
+   "kind": "brend",
+   "key": "b_SVN_5",
+   "start": 91.34,
+   "vo": 92.59,
+   "vo_dur": 13.92,
+   "dur": 15.92,
+   "z": "SVN",
+   "i": 5,
+   "n": 6
+  },
+  {
+   "kind": "brend",
+   "key": "b_SVN_6",
+   "start": 107.26,
+   "vo": 108.51,
+   "vo_dur": 8.664,
+   "dur": 10.664,
+   "z": "SVN",
+   "i": 6,
+   "n": 7
+  },
+  {
+   "kind": "zemlja",
+   "key": "z_HRV",
+   "start": 117.924,
+   "vo": 119.524,
+   "vo_dur": 5.976,
+   "dur": 8.076,
+   "z": "HRV"
+  },
+  {
+   "kind": "brend",
+   "key": "b_HRV_0",
+   "start": 126.0,
+   "vo": 127.25,
+   "vo_dur": 13.152,
+   "dur": 15.152,
+   "z": "HRV",
+   "i": 0,
+   "n": 8
+  },
+  {
+   "kind": "brend",
+   "key": "b_HRV_1",
+   "start": 141.152,
+   "vo": 142.402,
+   "vo_dur": 12.168,
+   "dur": 14.168,
+   "z": "HRV",
+   "i": 1,
+   "n": 9
+  },
+  {
+   "kind": "brend",
+   "key": "b_HRV_2",
+   "start": 155.32,
+   "vo": 156.57,
+   "vo_dur": 8.832,
+   "dur": 10.832,
+   "z": "HRV",
+   "i": 2,
+   "n": 10
+  },
+  {
+   "kind": "brend",
+   "key": "b_HRV_3",
+   "start": 166.152,
+   "vo": 167.402,
+   "vo_dur": 11.52,
+   "dur": 13.52,
+   "z": "HRV",
+   "i": 3,
+   "n": 11
+  },
+  {
+   "kind": "brend",
+   "key": "b_HRV_4",
+   "start": 179.672,
+   "vo": 180.922,
+   "vo_dur": 11.352,
+   "dur": 13.352,
+   "z": "HRV",
+   "i": 4,
+   "n": 12
+  },
+  {
+   "kind": "brend",
+   "key": "b_HRV_5",
+   "start": 193.024,
+   "vo": 194.274,
+   "vo_dur": 9.432,
+   "dur": 11.432,
+   "z": "HRV",
+   "i": 5,
+   "n": 13
+  },
+  {
+   "kind": "zemlja",
+   "key": "z_BIH",
+   "start": 204.456,
+   "vo": 206.056,
+   "vo_dur": 6.84,
+   "dur": 8.94,
+   "z": "BIH"
+  },
+  {
+   "kind": "brend",
+   "key": "b_BIH_0",
+   "start": 213.396,
+   "vo": 214.646,
+   "vo_dur": 7.584,
+   "dur": 9.584,
+   "z": "BIH",
+   "i": 0,
+   "n": 14
+  },
+  {
+   "kind": "brend",
+   "key": "b_BIH_1",
+   "start": 222.98,
+   "vo": 224.23,
+   "vo_dur": 7.968,
+   "dur": 9.968,
+   "z": "BIH",
+   "i": 1,
+   "n": 15
+  },
+  {
+   "kind": "brend",
+   "key": "b_BIH_2",
+   "start": 232.948,
+   "vo": 234.198,
+   "vo_dur": 13.056,
+   "dur": 15.056,
+   "z": "BIH",
+   "i": 2,
+   "n": 16
+  },
+  {
+   "kind": "brend",
+   "key": "b_BIH_3",
+   "start": 248.004,
+   "vo": 249.254,
+   "vo_dur": 9.84,
+   "dur": 11.84,
+   "z": "BIH",
+   "i": 3,
+   "n": 17
+  },
+  {
+   "kind": "brend",
+   "key": "b_BIH_4",
+   "start": 259.844,
+   "vo": 261.094,
+   "vo_dur": 9.792,
+   "dur": 11.792,
+   "z": "BIH",
+   "i": 4,
+   "n": 18
+  },
+  {
+   "kind": "brend",
+   "key": "b_BIH_5",
+   "start": 271.636,
+   "vo": 272.886,
+   "vo_dur": 10.776,
+   "dur": 12.776,
+   "z": "BIH",
+   "i": 5,
+   "n": 19
+  },
+  {
+   "kind": "zemlja",
+   "key": "z_SRB",
+   "start": 284.412,
+   "vo": 286.012,
+   "vo_dur": 6.576,
+   "dur": 8.676,
+   "z": "SRB"
+  },
+  {
+   "kind": "brend",
+   "key": "b_SRB_0",
+   "start": 293.088,
+   "vo": 294.338,
+   "vo_dur": 9.288,
+   "dur": 11.288,
+   "z": "SRB",
+   "i": 0,
+   "n": 20
+  },
+  {
+   "kind": "brend",
+   "key": "b_SRB_1",
+   "start": 304.376,
+   "vo": 305.626,
+   "vo_dur": 11.256,
+   "dur": 13.256,
+   "z": "SRB",
+   "i": 1,
+   "n": 21
+  },
+  {
+   "kind": "brend",
+   "key": "b_SRB_2",
+   "start": 317.632,
+   "vo": 318.882,
+   "vo_dur": 10.896,
+   "dur": 12.896,
+   "z": "SRB",
+   "i": 2,
+   "n": 22
+  },
+  {
+   "kind": "brend",
+   "key": "b_SRB_3",
+   "start": 330.528,
+   "vo": 331.778,
+   "vo_dur": 11.784,
+   "dur": 13.784,
+   "z": "SRB",
+   "i": 3,
+   "n": 23
+  },
+  {
+   "kind": "brend",
+   "key": "b_SRB_4",
+   "start": 344.312,
+   "vo": 345.562,
+   "vo_dur": 12.072,
+   "dur": 14.072,
+   "z": "SRB",
+   "i": 4,
+   "n": 24
+  },
+  {
+   "kind": "brend",
+   "key": "b_SRB_5",
+   "start": 358.384,
+   "vo": 359.634,
+   "vo_dur": 10.68,
+   "dur": 12.68,
+   "z": "SRB",
+   "i": 5,
+   "n": 25
+  },
+  {
+   "kind": "brend",
+   "key": "b_SRB_6",
+   "start": 371.064,
+   "vo": 372.314,
+   "vo_dur": 12.552,
+   "dur": 14.552,
+   "z": "SRB",
+   "i": 6,
+   "n": 26
+  },
+  {
+   "kind": "brend",
+   "key": "b_SRB_7",
+   "start": 385.616,
+   "vo": 386.866,
+   "vo_dur": 10.296,
+   "dur": 12.296,
+   "z": "SRB",
+   "i": 7,
+   "n": 27
+  },
+  {
+   "kind": "zemlja",
+   "key": "z_MNE",
+   "start": 397.912,
+   "vo": 399.512,
+   "vo_dur": 5.376,
+   "dur": 7.476,
+   "z": "MNE"
+  },
+  {
+   "kind": "brend",
+   "key": "b_MNE_0",
+   "start": 405.388,
+   "vo": 406.638,
+   "vo_dur": 8.736,
+   "dur": 10.736,
+   "z": "MNE",
+   "i": 0,
+   "n": 28
+  },
+  {
+   "kind": "brend",
+   "key": "b_MNE_1",
+   "start": 416.124,
+   "vo": 417.374,
+   "vo_dur": 10.632,
+   "dur": 12.632,
+   "z": "MNE",
+   "i": 1,
+   "n": 29
+  },
+  {
+   "kind": "brend",
+   "key": "b_MNE_2",
+   "start": 428.756,
+   "vo": 430.006,
+   "vo_dur": 11.256,
+   "dur": 13.256,
+   "z": "MNE",
+   "i": 2,
+   "n": 30
+  },
+  {
+   "kind": "brend",
+   "key": "b_MNE_3",
+   "start": 442.012,
+   "vo": 443.262,
+   "vo_dur": 9.624,
+   "dur": 11.624,
+   "z": "MNE",
+   "i": 3,
+   "n": 31
+  },
+  {
+   "kind": "zemlja",
+   "key": "z_MKD",
+   "start": 453.636,
+   "vo": 455.236,
+   "vo_dur": 5.928,
+   "dur": 8.028,
+   "z": "MKD"
+  },
+  {
+   "kind": "brend",
+   "key": "b_MKD_0",
+   "start": 461.664,
+   "vo": 462.914,
+   "vo_dur": 8.856,
+   "dur": 10.856,
+   "z": "MKD",
+   "i": 0,
+   "n": 32
+  },
+  {
+   "kind": "brend",
+   "key": "b_MKD_1",
+   "start": 472.52,
+   "vo": 473.77,
+   "vo_dur": 9.408,
+   "dur": 11.408,
+   "z": "MKD",
+   "i": 1,
+   "n": 33
+  },
+  {
+   "kind": "brend",
+   "key": "b_MKD_2",
+   "start": 483.928,
+   "vo": 485.178,
+   "vo_dur": 11.184,
+   "dur": 13.184,
+   "z": "MKD",
+   "i": 2,
+   "n": 34
+  },
+  {
+   "kind": "brend",
+   "key": "b_MKD_3",
+   "start": 497.112,
+   "vo": 498.362,
+   "vo_dur": 10.056,
+   "dur": 12.056,
+   "z": "MKD",
+   "i": 3,
+   "n": 35
+  },
+  {
+   "kind": "outro",
+   "key": "outro",
+   "start": 509.168,
+   "vo": 510.968,
+   "vo_dur": 14.184,
+   "dur": 19.184
+  }
+ ]
+}
