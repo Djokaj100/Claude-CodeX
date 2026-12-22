@@ -1,0 +1,164 @@
+[
+ {
+  "name": "Rimac",
+  "lat": 45.795,
+  "lon": 15.78,
+  "logo": "<span style=\"font:300 84px Montserrat;color:#fff;letter-spacing:22px;-webkit-text-stroke:1px #111\">RIMAC</span>"
+ },
+ {
+  "name": "Kraš",
+  "lat": 45.815,
+  "lon": 15.985,
+  "logo": "<span style=\"font:900 96px 'Playfair Display';color:#d2232a;-webkit-text-stroke:3px #fff\">Kraš</span>",
+  "off": [
+   0,
+   -300
+  ],
+  "view": 1300,
+  "sz": 0.8
+ },
+ {
+  "name": "Cedevita",
+  "lat": 45.8,
+  "lon": 15.96,
+  "logo": "<span style=\"font:900 80px Nunito;color:#f68b1f;-webkit-text-stroke:3px #fff\">Cedevita</span>",
+  "off": [
+   -330,
+   -110
+  ],
+  "view": 1300,
+  "sz": 0.8
+ },
+ {
+  "name": "Pliva",
+  "lat": 45.81,
+  "lon": 16.0,
+  "logo": "<span style=\"font:900 86px Montserrat;color:#fff;background:#0089cf;padding:0 30px 8px;border-radius:16px;border:4px solid #fff\">PLIVA</span>",
+  "off": [
+   330,
+   -110
+  ],
+  "view": 1300,
+  "sz": 0.8
+ },
+ {
+  "name": "Franck",
+  "lat": 45.79,
+  "lon": 15.95,
+  "logo": "<span style=\"font:italic 900 88px 'Playfair Display';color:#fff;background:#7a1416;padding:0 30px 10px;border-radius:10px;border:3px solid #e7c27a\">Franck</span>",
+  "off": [
+   -330,
+   140
+  ],
+  "view": 1300,
+  "sz": 0.8
+ },
+ {
+  "name": "Ledo",
+  "lat": 45.79,
+  "lon": 16.03,
+  "logo": "<span style=\"font:900 92px Nunito;color:#fff;background:#d8232a;padding:0 34px 8px;border-radius:50%;border:5px solid #fff\">Ledo</span>",
+  "off": [
+   330,
+   140
+  ],
+  "view": 1300,
+  "sz": 0.8
+ },
+ {
+  "name": "Ožujsko",
+  "lat": 45.8,
+  "lon": 15.99,
+  "logo": "<span style=\"font:900 86px 'Alfa Slab One';color:#e30613;-webkit-text-stroke:3px #fff\">Ožujsko</span>",
+  "off": [
+   0,
+   340
+  ],
+  "view": 1300,
+  "sz": 0.8
+ },
+ {
+  "name": "Jamnica",
+  "lat": 45.585,
+  "lon": 15.87,
+  "logo": "<span style=\"font:800 82px Montserrat;color:#fff;background:#0b8a3e;padding:2px 30px 8px;border-radius:14px;border:4px solid #fff\">Jamnica</span>"
+ },
+ {
+  "name": "Karlovačko",
+  "lat": 45.487,
+  "lon": 15.55,
+  "logo": "<span style=\"font:900 78px Oswald;color:#fff;background:#0d6a37;padding:2px 26px 6px;border-radius:8px;border:4px solid #e9c46a;letter-spacing:2px\">KARLOVAČKO</span>"
+ },
+ {
+  "name": "Gavrilović",
+  "lat": 45.437,
+  "lon": 16.276,
+  "logo": "<span style=\"font:italic 900 78px 'Playfair Display';color:#c8102e;-webkit-text-stroke:2.5px #fff\">Gavrilović</span>"
+ },
+ {
+  "name": "Vindija",
+  "lat": 46.305,
+  "lon": 16.336,
+  "logo": "<span style=\"font:900 84px Nunito;color:#fff;background:#0057a8;padding:0 30px 8px;border-radius:40px;border:4px solid #fff\">Vindija</span>"
+ },
+ {
+  "name": "Vegeta",
+  "lat": 46.163,
+  "lon": 16.833,
+  "logo": "<div style=\"font:900 84px Montserrat;color:#fff;background:#0060aa;padding:2px 34px 8px;border-radius:50%;border:5px solid #fff\">Vegeta</div>"
+ },
+ {
+  "name": "Zvečevo",
+  "lat": 45.34,
+  "lon": 17.68,
+  "logo": "<span style=\"font:900 84px Lobster;color:#ffd21f;-webkit-text-stroke:3px #6b2a10\">Zvečevo</span>"
+ },
+ {
+  "name": "Belje",
+  "lat": 45.66,
+  "lon": 18.69,
+  "logo": "<span style=\"font:900 86px Montserrat;color:#fff;background:#00843d;padding:0 30px 8px;border-radius:12px;border:4px solid #ffd21f\">BELJE</span>",
+  "off": [
+   0,
+   -90
+  ],
+  "view": 1300,
+  "sz": 0.85
+ },
+ {
+  "name": "Kandit",
+  "lat": 45.555,
+  "lon": 18.69,
+  "logo": "<span style=\"font:900 88px Pacifico;color:#e4007c;-webkit-text-stroke:3px #fff\">Kandit</span>",
+  "off": [
+   0,
+   110
+  ],
+  "view": 1300,
+  "sz": 0.85
+ },
+ {
+  "name": "Dalmacijavino",
+  "lat": 43.51,
+  "lon": 16.44,
+  "logo": "<span style=\"font:900 66px 'Playfair Display';color:#fff;background:#5b0f2e;padding:4px 26px 10px;border-radius:8px;border:3px solid #e2c178\">Dalmacijavino</span>"
+ },
+ {
+  "name": "Maraska",
+  "lat": 44.117,
+  "lon": 15.233,
+  "logo": "<span style=\"font:italic 900 80px 'Playfair Display';color:#8b0d1e;-webkit-text-stroke:2.5px #f1d38a\">Maraska</span>"
+ },
+ {
+  "name": "Paški sir",
+  "lat": 44.445,
+  "lon": 15.06,
+  "logo": "<span style=\"font:900 78px Righteous;color:#f6c343;-webkit-text-stroke:3px #3a2a10\">Paški sir</span>"
+ },
+ {
+  "name": "Infobip",
+  "lat": 44.96,
+  "lon": 13.85,
+  "logo": "<span style=\"font:800 84px Montserrat;color:#fff;background:#fc6423;padding:0 30px 8px;border-radius:44px;border:4px solid #fff\">infobip</span>"
+ }
+]

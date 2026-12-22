@@ -1,0 +1,88 @@
+{
+ "DUR": 32.054,
+ "B": [
+  {
+   "name": "Rimac",
+   "t": 2.696
+  },
+  {
+   "name": "Kraš",
+   "t": 5.728
+  },
+  {
+   "name": "Cedevita",
+   "t": 6.878
+  },
+  {
+   "name": "Pliva",
+   "t": 8.028
+  },
+  {
+   "name": "Franck",
+   "t": 9.178
+  },
+  {
+   "name": "Ledo",
+   "t": 10.328
+  },
+  {
+   "name": "Ožujsko",
+   "t": 11.478
+  },
+  {
+   "name": "Jamnica",
+   "t": 12.628
+  },
+  {
+   "name": "Karlovačko",
+   "t": 13.778
+  },
+  {
+   "name": "Gavrilović",
+   "t": 14.928
+  },
+  {
+   "name": "Vindija",
+   "t": 16.078
+  },
+  {
+   "name": "Vegeta",
+   "t": 17.228
+  },
+  {
+   "name": "Zvečevo",
+   "t": 18.378
+  },
+  {
+   "name": "Belje",
+   "t": 19.528
+  },
+  {
+   "name": "Kandit",
+   "t": 20.678
+  },
+  {
+   "name": "Dalmacijavino",
+   "t": 21.828
+  },
+  {
+   "name": "Maraska",
+   "t": 22.978
+  },
+  {
+   "name": "Paški sir",
+   "t": 24.128
+  },
+  {
+   "name": "Infobip",
+   "t": 25.278
+  }
+ ],
+ "T_END": 26.428,
+ "V_HOOK": 0.25,
+ "V_NIJE": 3.378,
+ "V_NASLOV": 4.228,
+ "V_KRAJ": 26.978,
+ "T_OVDJE": 2.695833,
+ "T_OUT": 3.3280000000000003
+}

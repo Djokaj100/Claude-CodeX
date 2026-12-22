@@ -1,0 +1,15 @@
+{
+ "codes": [
+  "HRV"
+ ],
+ "tol": 5,
+ "view": 2400,
+ "slot": 1.15,
+ "fit": 0.8,
+ "title_html": "Napravljeno u <span class=\"y\">Hrvatskoj</span>",
+ "title_fs": 70,
+ "pill": "BRENDOVA KOJE VEĆ ZNAŠ",
+ "flag_html": "<span id=\"zastava\" style=\"position:relative\"><i style=\"background:#ff0000\"></i><i style=\"background:#fff\"></i><i style=\"background:#171796\"></i><b style=\"position:absolute;left:34px;top:14px;width:26px;height:30px;border-radius:0 0 12px 12px;background:repeating-conic-gradient(#f00 0 25%,#fff 0 50%) 0 0/10px 10px;border:2px solid #f00\"></b></span>",
+ "voice": "hr-HR-SreckoNeural",
+ "intro_say": "Napravljeno u Hrvatskoj!"
+}
