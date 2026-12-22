@@ -1,0 +1,362 @@
+[
+ {
+  "name": "Pionir",
+  "city": "Subotica",
+  "lat": 46.1,
+  "lon": 19.665,
+  "say": "Pionir",
+  "px": [
+   3595.6,
+   4389.0
+  ],
+  "district": "Severno-Backi"
+ },
+ {
+  "name": "Jelen Pivo",
+  "city": "Apatin",
+  "lat": 45.672,
+  "lon": 18.98,
+  "say": "Yelen Pivo",
+  "px": [
+   2070.5,
+   5757.9
+  ],
+  "district": "Zapadno-Backi"
+ },
+ {
+  "name": "Carnex",
+  "city": "Vrbas",
+  "lat": 45.571,
+  "lon": 19.64,
+  "say": "Carnex",
+  "px": [
+   3540.0,
+   6079.4
+  ],
+  "district": "Južno-Backi"
+ },
+ {
+  "name": "Nectar",
+  "city": "Bačka Palanka",
+  "lat": 45.25,
+  "lon": 19.39,
+  "say": "Nectar",
+  "px": [
+   2983.4,
+   7097.4
+  ],
+  "district": "Južno-Backi"
+ },
+ {
+  "name": "Lav Pivo",
+  "city": "Čelarevo",
+  "lat": 45.27,
+  "lon": 19.525,
+  "say": "Lav Pivo",
+  "px": [
+   3283.9,
+   7034.2
+  ],
+  "district": "Južno-Backi"
+ },
+ {
+  "name": "NIS",
+  "city": "Novi Sad",
+  "lat": 45.255,
+  "lon": 19.845,
+  "say": "N.I.S.",
+  "px": [
+   3996.4,
+   7081.6
+  ],
+  "district": "Južno-Backi"
+ },
+ {
+  "name": "Dijamant",
+  "city": "Zrenjanin",
+  "lat": 45.38,
+  "lon": 20.39,
+  "say": "Diyamant",
+  "px": [
+   5209.8,
+   6685.9
+  ],
+  "district": "Srednje-Banatski"
+ },
+ {
+  "name": "Hemofarm",
+  "city": "Vršac",
+  "lat": 45.12,
+  "lon": 21.3,
+  "say": "Hemofarm",
+  "px": [
+   7235.8,
+   7508.1
+  ],
+  "district": "Južno-Banatski"
+ },
+ {
+  "name": "Bambi",
+  "city": "Požarevac",
+  "lat": 44.62,
+  "lon": 21.185,
+  "say": "Bambi",
+  "px": [
+   6979.7,
+   9078.8
+  ],
+  "district": "Branicevski"
+ },
+ {
+  "name": "Imlek",
+  "city": "Padinska Skela",
+  "lat": 44.95,
+  "lon": 20.42,
+  "say": "Imlek",
+  "px": [
+   5276.5,
+   8043.7
+  ],
+  "district": "Grad Beograd"
+ },
+ {
+  "name": "Frikom",
+  "city": "Beograd",
+  "lat": 44.85,
+  "lon": 20.52,
+  "say": "Frikom",
+  "px": [
+   5499.2,
+   8358.0
+  ],
+  "district": "Grad Beograd"
+ },
+ {
+  "name": "Štark",
+  "city": "Beograd",
+  "lat": 44.79,
+  "lon": 20.49,
+  "say": "Shtark",
+  "px": [
+   5432.4,
+   8546.3
+  ],
+  "district": "Grad Beograd"
+ },
+ {
+  "name": "mts",
+  "city": "Beograd",
+  "lat": 44.81,
+  "lon": 20.44,
+  "say": "M T S",
+  "px": [
+   5321.1,
+   8483.6
+  ],
+  "district": "Grad Beograd"
+ },
+ {
+  "name": "Nordeus",
+  "city": "Beograd",
+  "lat": 44.78,
+  "lon": 20.42,
+  "say": "Nordeus",
+  "px": [
+   5276.5,
+   8577.7
+  ],
+  "district": "Grad Beograd"
+ },
+ {
+  "name": "Galenika",
+  "city": "Zemun",
+  "lat": 44.86,
+  "lon": 20.36,
+  "say": "Galenika",
+  "px": [
+   5143.0,
+   8326.6
+  ],
+  "district": "Grad Beograd"
+ },
+ {
+  "name": "Air Serbia",
+  "city": "Beograd",
+  "lat": 44.82,
+  "lon": 20.29,
+  "say": "Air Serbia",
+  "px": [
+   4987.1,
+   8452.2
+  ],
+  "district": "Grad Beograd"
+ },
+ {
+  "name": "Krušik",
+  "city": "Valjevo",
+  "lat": 44.27,
+  "lon": 19.89,
+  "say": "Krushik",
+  "px": [
+   4096.6,
+   10170.3
+  ],
+  "district": "Kolubarski"
+ },
+ {
+  "name": "Knjaz Miloš",
+  "city": "Aranđelovac",
+  "lat": 44.307,
+  "lon": 20.56,
+  "say": "Knyaz Milosh",
+  "px": [
+   5588.2,
+   10055.3
+  ],
+  "district": "Šumadijski"
+ },
+ {
+  "name": "Takovo",
+  "city": "Gornji Milanovac",
+  "lat": 44.025,
+  "lon": 20.46,
+  "say": "Takovo",
+  "px": [
+   5365.6,
+   10930.5
+  ],
+  "district": "Moravicki"
+ },
+ {
+  "name": "Zastava",
+  "city": "Kragujevac",
+  "lat": 44.01,
+  "lon": 20.91,
+  "say": "Zastava",
+  "px": [
+   6367.5,
+   10977.0
+  ],
+  "district": "Šumadijski"
+ },
+ {
+  "name": "Zlatiborac",
+  "city": "Mačkat",
+  "lat": 43.76,
+  "lon": 19.8,
+  "say": "Zlatiborats",
+  "px": [
+   3896.2,
+   11749.2
+  ],
+  "district": "Zlatiborski"
+ },
+ {
+  "name": "FAP",
+  "city": "Priboj",
+  "lat": 43.58,
+  "lon": 19.53,
+  "say": "F.A.P.",
+  "px": [
+   3295.1,
+   12303.3
+  ],
+  "district": "Zlatiborski"
+ },
+ {
+  "name": "Zlatar",
+  "city": "Nova Varoš",
+  "lat": 43.46,
+  "lon": 19.81,
+  "say": "Zlatar",
+  "px": [
+   3918.4,
+   12671.7
+  ],
+  "district": "Zlatiborski"
+ },
+ {
+  "name": "Rubin",
+  "city": "Kruševac",
+  "lat": 43.58,
+  "lon": 21.33,
+  "say": "Rubin",
+  "px": [
+   7302.6,
+   12303.3
+  ],
+  "district": "Pomoravski"
+ },
+ {
+  "name": "Jaffa",
+  "city": "Ćuprija",
+  "lat": 43.93,
+  "lon": 21.37,
+  "say": "Yaffa",
+  "px": [
+   7391.6,
+   11224.4
+  ],
+  "district": "Pomoravski"
+ },
+ {
+  "name": "Zaječarsko",
+  "city": "Zaječar",
+  "lat": 43.9,
+  "lon": 22.28,
+  "say": "Zayechar-sko",
+  "px": [
+   9417.6,
+   11317.1
+  ],
+  "district": "Zajecarski"
+ },
+ {
+  "name": "Ei Niš",
+  "city": "Niš",
+  "lat": 43.32,
+  "lon": 21.9,
+  "say": "E.I. Nish",
+  "px": [
+   8571.6,
+   13100.6
+  ],
+  "district": "Nišavski"
+ },
+ {
+  "name": "Tigar",
+  "city": "Pirot",
+  "lat": 43.155,
+  "lon": 22.59,
+  "say": "Tigar",
+  "px": [
+   10107.8,
+   13604.9
+  ],
+  "district": "Pirotski"
+ },
+ {
+  "name": "Rosa",
+  "city": "Vlasina",
+  "lat": 42.73,
+  "lon": 22.33,
+  "say": "Rosa",
+  "px": [
+   9528.9,
+   14897.4
+  ],
+  "district": "Pcinjski"
+ },
+ {
+  "name": "Simpo",
+  "city": "Vranje",
+  "lat": 42.55,
+  "lon": 21.9,
+  "say": "Simpo",
+  "px": [
+   8571.6,
+   15442.2
+  ],
+  "district": "Pcinjski"
+ }
+]
