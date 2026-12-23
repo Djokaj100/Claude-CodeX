@@ -35,9 +35,9 @@ eng = (np.sign(np.sin(ph)) * 0.3 + np.sin(ph * 2) * 0.5) * np.minimum(1, tt * 3)
 eng = np.repeat(eng.astype(np.float32)[:, None], 2, 1)
 # brojač: brzi "tikovi" koji ubrzavaju
 tk = np.zeros((int(0.02 * R), 2), np.float32); tk[:, :] = (np.random.RandomState(3).randn(len(tk)) * np.exp(-np.arange(len(tk)) / 90))[:, None]
-tt = 0.08
+tt = V.get("C0", 0) + 0.08
 TC = V.get("T_CNT", 1.5)
-while tt < TC - 0.05: put(tk, tt, 0.25); tt += max(0.035, 0.11 - (tt - 0.3) * 0.07 * 1.45 / (TC - 0.35))
+while tt < TC - 0.05: put(tk, tt, 0.25); tt += max(0.035, 0.11 - (tt - V.get("C0", 0) - 0.3) * 0.07 * 1.45 / max(0.3, TC - V.get("C0", 0) - 0.35))
 put(boom, 0.0, 0.8); put(boom, TC, 0.45)
 put(wh, V["T_ZOOM"] - 0.3, 0.45); put(boom, V["T_ZOOM"] + 0.1, 0.5); put(boom, V["T_OVDJE"], 0.75)
 put(norm(trim(rd(GLD + "/h1.wav"))), V["V_HOOK"] + 0.09, 1.0); put(norm(trim(rd(GLD + "/h2.wav"))), V["V_H2"] + 0.09, 1.0)

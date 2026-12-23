@@ -26,6 +26,7 @@ data = {"B": [{k: b[k] for k in ("name", "px", "district", "t", "off", "view", "
         "T_END": T_END, "VBASE": CFG["view"], "FIT": CFG["fit"], "T_OUT": T_OUT, "T_FULL": T_FULL, "T_WAVE": T_WAVE, "T_ZOOM": T_ZOOM, "V_HOOK": V_HOOK, "V_H2": V_H2, "NH": NH, "HC": CFG.get("hook_c"), "HV": CFG.get("hook_view")}
 # hook reči: kinetička tipografija sinhronizovana sa glasom
 NA = len(aw)
+C0 = aw[CFG["cnt_from"]][0] - 0.1 if "cnt_from" in CFG else 0.0
 if SR and "sp" in CFG:
     SP = [tuple(x[:2]) + (x[2],) for x in CFG["sp"]]; BRA = tuple(CFG["bra"]); SPB = [(t, c, NA + j) for t, c, j in CFG["spb"]]; BRB = tuple(CFG["brb"])
     NIJE_HTML, TITLE, PIT, PPL, LOC = CFG["nije_html"], CFG["title"], CFG["pit"], CFG["ppl"], "de-DE"
@@ -82,7 +83,7 @@ page = f'''<!doctype html>
             text-shadow: 0 6px 22px rgba(0,0,0,.8), 0 0 4px rgba(0,0,0,.7); }}
   .hw {{ display: inline-block; font-size: 112px; line-height: 1.0; margin: 0 12px; opacity: 0; }}
   .hw.y {{ color: #ffd21f; }}
-  #hk-top .hw {{ font-size: 165px; }}
+  #hk-top .hw {{ font-size: {CFG.get("hk_fs", 165)}px; }}
   #brz {{ position: absolute; left: 0; top: 1220px; width: 1080px; text-align: center; font-family: Anton; color: #ffd21f; opacity: 0;
          text-shadow: 0 8px 30px rgba(0,0,0,.85), 0 0 5px rgba(0,0,0,.8); }}
   #hk-b {{ position: absolute; left: 0; top: 150px; width: 1080px; text-align: center; color: #fff; font-family: Anton; text-transform: uppercase;
@@ -132,11 +133,11 @@ page = f'''<!doctype html>
   {"".join(f'tl.fromTo("#w{i}", {{ opacity: 0, scale: 1.9, y: 20 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.2, ease: "power4.out", immediateRender: false }}, {hw[j][0] - 0.04:.3f});' for i, j in enumerate(SPI))}
   tl.to(["#hk-top", "#brz", "#brzbar"], {{ opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }}, {V_H2 - 0.2:.3f});
   tl.fromTo("#blic", {{ opacity: 0.5 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, {T_ZOOM:.3f});
-  tl.fromTo("#brz", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }}, 0.0);
-  tl.fromTo("#brzbar", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.15, immediateRender: false }}, 0.05);
+  tl.fromTo("#brz", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }}, {C0:.3f});
+  tl.fromTo("#brzbar", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.15, immediateRender: false }}, {C0 + 0.05:.3f});
   const sp = {{ v: 0 }}, spEl = document.getElementById("brzn");
-  tl.fromTo(sp, {{ v: 0 }}, {{ v: {CFG.get('cnt', 2100000)}, duration: {aw[SPI[len(SP) - 1]][1] - 0.06:.3f}, ease: "power2.out", immediateRender: false, onUpdate: () => {{ spEl.textContent = Math.round(sp.v).toLocaleString("{LOC}"); }} }}, 0.06);
-  tl.fromTo("#brzfill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {aw[SPI[len(SP) - 1]][1] - 0.06:.3f}, ease: "power2.out", immediateRender: false }}, 0.06);
+  tl.fromTo(sp, {{ v: 0 }}, {{ v: {CFG.get('cnt', 2100000)}, duration: {aw[SPI[len(SP) - 1]][1] - C0 - 0.06:.3f}, ease: "power2.out", immediateRender: false, onUpdate: () => {{ spEl.textContent = Math.round(sp.v).toLocaleString("{LOC}"); }} }}, {C0 + 0.06:.3f});
+  tl.fromTo("#brzfill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {aw[SPI[len(SP) - 1]][1] - C0 - 0.06:.3f}, ease: "power2.out", immediateRender: false }}, {C0 + 0.06:.3f});
   tl.fromTo("#mapa", {{ scale: 1.18 }}, {{ scale: 1, duration: 0.6, ease: "power3.out", immediateRender: false }}, 0);
   tl.fromTo("#hook", {{ x: -14, y: 8 }}, {{ x: 0, y: 0, duration: 0.25, ease: "elastic.out(1,0.3)", immediateRender: false }}, 0.02);
   tl.fromTo("#hook", {{ x: 12, y: -8 }}, {{ x: 0, y: 0, duration: 0.25, ease: "elastic.out(1,0.3)", immediateRender: false }}, {aw[SPI[len(SP) - 1]][1]:.3f});
@@ -160,5 +161,5 @@ page = f'''<!doctype html>
 '''
 open("index.html", "w").write(page)
 json.dump({"T_CNT": round(aw[SPI[len(SP) - 1]][1], 3), "GL": GL, "V_H2": V_H2, "T_ZOOM": T_ZOOM, "DUR": DUR, "B": [{"name": b["name"], "t": b["t"]} for b in B], "T_END": T_END, "V_HOOK": V_HOOK, "V_NIJE": V_NIJE, "V_NASLOV": V_NASLOV, "V_KRAJ": V_KRAJ,
-           "T_OVDJE": T_OVDJE, "T_OUT": T_OUT, "NH": NH}, open("vreme.json", "w"), ensure_ascii=False, indent=1)
+           "T_OVDJE": T_OVDJE, "T_OUT": T_OUT, "NH": NH, "C0": C0}, open("vreme.json", "w"), ensure_ascii=False, indent=1)
 print("trajanje", DUR, "brendova", N, "intro", T_INTRO)

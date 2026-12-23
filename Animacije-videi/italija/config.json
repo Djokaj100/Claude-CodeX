@@ -15,7 +15,7 @@
   1,
   2,
   3,
-  5
+  7
  ],
  "hook_c": [
   6330,
@@ -25,23 +25,35 @@
  "ppl": "KM",
  "sp": [
   [
-   "5 legendi",
-   "y",
+   "Najpoznatiji",
+   "",
    0
   ],
   [
-   "Samo",
+   "automobili",
+   "y",
+   1
+  ],
+  [
+   "na svetu",
    "",
    2
   ],
   [
+   "prave se na samo",
+   "",
+   4
+  ],
+  [
    "35 kilometara",
    "y",
-   3
+   8
   ]
  ],
  "bra": [
-  0
+  0,
+  2,
+  3
  ],
  "spb": [
   [
@@ -65,14 +77,14 @@
    3
   ],
   [
-   "i Ducati",
+   "pa čak i Ducati",
    "",
    4
   ],
   [
    "Svi su ovde!",
    "y",
-   6
+   8
   ]
  ],
  "brb": [
@@ -83,5 +95,7 @@
  "nije_html": "I TO <span class=\"y\">NIJE</span><br>SVE...",
  "title": "Napravljeno u <span class=\"y\">Italiji</span>",
  "pit": "Koji brend smo<br><span class=\"y\">zaboravili?</span>",
- "zoom_from_h1": true
+ "zoom_from_h1": true,
+ "hk_fs": 112,
+ "cnt_from": 4
 }

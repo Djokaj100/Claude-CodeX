@@ -1,11 +1,11 @@
 # ElevenLabs (eleven_v4, srpski, glas Adam): rečenice + imena brendova -> glas_st/adam/*.wav. Ključ dodaje proksi okruženja.
 import json, os, ssl, subprocess, urllib.request, time
-H = os.path.dirname(os.path.abspath(__file__)); OUT = f"{H}/glas_st/adam3"; os.makedirs(OUT, exist_ok=True)
+H = os.path.dirname(os.path.abspath(__file__)); OUT = f"{H}/glas_st/adam4"; os.makedirs(OUT, exist_ok=True)
 VID = "pNInz6obpgDQGcFmaJgB"; CA = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
 B = json.load(open(f"{H}/brendovi.json"))
 # ćirilica: srpski model je tada izgovara prirodnije (bez engleskog naglaska na imenima)
 IM = [b["cir"] for b in B]
-T = [("h1", "Пет легенди. Само тридесет пет километара."), ("h2", "Ферари, Ламборгини, Мазерати, Пагани и Дукати. Сви су овде!"),
+T = [("h1", "Најпознатији аутомобили на свету праве се на само тридесет пет километара."), ("h2", "Ферари, Ламборгини, Мазерати, Пагани, па чак и Дукати. Сви су овде!"),
      ("nije", "И то није све!"), ("naslov", "Направљено у Италији!"), ("kraj", "Који бренд смо заборавили? Напиши у коментарима!")]
 T += [(f"g{i:02d}", IM[i] + "!") for i in range(len(B))]
 for k, t in T:
