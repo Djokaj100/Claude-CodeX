@@ -22,7 +22,7 @@ def put(buf, sig, t, g):
     a = int(t * R); b = min(n, a + len(sig))
     if a < n: buf[a:b] += sig[:b - a] * g
 for s in V["segs"]:
-    v = rd(f"glas/{s['key']}.wav"); v = v / (np.abs(v).max() + 1e-6); put(vo, v, s["vo"], 0.85)
+    v = rd(f"glas3/{s['key']}.wav"); v = v / (np.abs(v).max() + 1e-6); put(vo, v, s["vo"], 0.85)
 # muzika se utiša ispod glasa (glatko)
 env = (np.abs(vo).max(1) > 0.01).astype(np.float32); env = uniform_filter1d(uniform_filter1d(env, int(0.25 * R)), int(0.6 * R))
 duck = 1.0 - 0.55 * np.clip(env * 1.6, 0, 1)
