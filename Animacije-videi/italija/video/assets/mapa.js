@@ -20,7 +20,7 @@
   // kamera: ključne tačke [t, cx, cy, vw]
   const HC = D.HC || [B[0].px[0], B[0].px[1] + 60], HV = D.HV || 760;
   const K = [[0, FULL[0], FULL[1], FVW * 1.06], [D.T_ZOOM - 0.05, FULL[0], FULL[1], FVW * 0.95], [D.T_ZOOM + 0.75, HC[0], HC[1], HV], [D.T_OUT, HC[0], HC[1], HV * 0.86], [D.T_FULL, FULL[0], FULL[1], FVW * 1.04], [D.T_INTRO - 0.5, FULL[0], FULL[1] - 0.03 * FVH, FVW * 0.97]];
-  for (const b of B.slice(D.NH || 1)) { const X = b.px[0] + b.off[0] * 0.45, Y = b.px[1] + b.off[1] * 0.45 + 120; K.push([b.t + 0.12, X, Y, b.view]); K.push([b.t + D.SLOT - 0.34, X, Y, b.view * 0.94]); }
+  for (const b of B.slice(D.NH || 1)) { const X = b.px[0] + b.off[0] * 0.45, Y = b.px[1] + b.off[1] * 0.45 + 120; K.push([b.t + 0.12, X, Y, b.view]); K.push([b.t + D.SLOT - 0.4, X, Y, b.view * 0.94]); }
   K.push([D.T_END + 0.25, K[K.length - 1][1], K[K.length - 1][2], K[K.length - 1][3]]);
   K.push([D.T_END + 1.6, FULL[0], FULL[1], FVW * 1.02]); K.push([D.DUR, FULL[0], FULL[1], FVW * 0.98]);
   function cam(t) {

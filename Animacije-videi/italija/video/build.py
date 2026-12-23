@@ -9,14 +9,14 @@ import soundfile as sf
 dur = lambda k: (lambda d: len(d[0]) / d[1])(sf.read(f"{GL}/{k}.wav"))
 W = {k: json.load(open(f"{GL}/{k}.json")) for k in ("h1", "h2", "nije", "naslov", "kraj")}
 V_HOOK = 0.05; aw = [[V_HOOK + a, V_HOOK + b, t] for a, b, t in W["h1"]]
-V_H2 = round(aw[-1][1] + 0.2, 3); bw = [[V_H2 + a, V_H2 + b, t] for a, b, t in W["h2"]]
+V_H2 = round(aw[-1][1] + 0.3, 3); bw = [[V_H2 + a, V_H2 + b, t] for a, b, t in W["h2"]]
 hw = aw + bw
-T_ZOOM = bw[1 if SR else 2][0]                          # "built": kamera uleće na Ajdovščinu
+T_ZOOM = aw[-1][0] if CFG.get("zoom_from_h1") else bw[1 if SR else 2][0]                          # "built": kamera uleće na Ajdovščinu
 for i in range(NH): B[i]["t"] = round(bw[CFG["hook_idx"][i]][0], 3)
 T_OVDJE = B[0]["t"]
-V_NIJE = round(bw[-1][1] + 0.25, 3); T_OUT = V_NIJE - 0.05; T_FULL = V_NIJE + 1.05
+V_NIJE = round(bw[-1][1] + 0.35, 3); T_OUT = V_NIJE - 0.05; T_FULL = V_NIJE + 1.05
 V_NASLOV = round(T_FULL - 0.2, 3); T_WAVE = 0.45
-SLOT = CFG["slot"]; T_INTRO = round(V_NASLOV + 1.15, 3)
+SLOT = CFG["slot"]; T_INTRO = round(V_NASLOV + 1.3, 3)
 for i, b in enumerate(B[NH:]): b["t"] = round(T_INTRO + i * SLOT, 3)
 T_END = round(T_INTRO + (N - NH) * SLOT, 3); V_KRAJ = T_END + 0.55; DUR = round(V_KRAJ + dur("kraj") + 0.9, 3)
 for b in B: b["off"] = b.get("off", (0, 0)); b["view"] = b.get("view", CFG["view"]); b["sz"] = b.get("sz", 1.0)
