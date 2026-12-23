@@ -1,0 +1,80 @@
+{
+ "T_CNT": 2.55,
+ "GL": "/root/Animacije-videi/slovenija/glas_sr",
+ "V_H2": 2.9,
+ "T_ZOOM": 3.306583,
+ "DUR": 33.296,
+ "B": [
+  {
+   "name": "Pipistrel",
+   "t": 5.7
+  },
+  {
+   "name": "Fructal",
+   "t": 9.238
+  },
+  {
+   "name": "Argeta",
+   "t": 10.438
+  },
+  {
+   "name": "Kolektor",
+   "t": 11.638
+  },
+  {
+   "name": "Alpina",
+   "t": 12.838
+  },
+  {
+   "name": "Elan",
+   "t": 14.038
+  },
+  {
+   "name": "Lek",
+   "t": 15.238
+  },
+  {
+   "name": "Cockta",
+   "t": 16.438
+  },
+  {
+   "name": "Union",
+   "t": 17.638
+  },
+  {
+   "name": "Talking Tom",
+   "t": 18.838
+  },
+  {
+   "name": "Akrapovič",
+   "t": 20.038
+  },
+  {
+   "name": "Krka",
+   "t": 21.238
+  },
+  {
+   "name": "Adria Mobil",
+   "t": 22.438
+  },
+  {
+   "name": "Laško",
+   "t": 23.638
+  },
+  {
+   "name": "Gorenje",
+   "t": 24.838
+  },
+  {
+   "name": "Radenska",
+   "t": 26.038
+  }
+ ],
+ "T_END": 27.238,
+ "V_HOOK": 0.25,
+ "V_NIJE": 6.888,
+ "V_NASLOV": 7.738,
+ "V_KRAJ": 27.788,
+ "T_OVDJE": 5.700457999999999,
+ "T_OUT": 6.838
+}

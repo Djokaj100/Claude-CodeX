@@ -1,0 +1,12 @@
+{
+ "codes": [
+  "SVN"
+ ],
+ "tol": 3,
+ "view": 2000,
+ "slot": 1.2,
+ "fit": 0.8,
+ "title_html": "Made in <span class=\"y\">Slovenia</span>",
+ "title_fs": 76,
+ "flag_html": "<span id=\"zastava\" style=\"position:relative\"><i style=\"background:#fff\"></i><i style=\"background:#0047ab\"></i><i style=\"background:#ed1c24\"></i><b style=\"position:absolute;left:20px;top:8px;width:22px;height:26px;border-radius:0 0 11px 11px;background:#0047ab;border:2px solid #ed1c24;overflow:hidden\"><b style=\"position:absolute;left:3px;top:9px;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:11px solid #fff\"></b></b></span>"
+}

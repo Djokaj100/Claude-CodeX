@@ -1,0 +1,249 @@
+[
+ {
+  "name": "Pipistrel",
+  "lat": 45.888,
+  "lon": 13.905,
+  "logo": "<span style=\"font:800 70px Montserrat;color:#00a0e3;-webkit-text-stroke:2.5px #fff;letter-spacing:3px\">PIPISTREL</span>",
+  "say": "Pee-pee-strel",
+  "sz": 0.65,
+  "px": [
+   1792.2,
+   3593.1
+  ],
+  "district": "Ajdovščina"
+ },
+ {
+  "name": "Fructal",
+  "lat": 45.89,
+  "lon": 13.92,
+  "logo": "<span style=\"font:900 88px Pacifico;color:#f39200;-webkit-text-stroke:3px #fff\">Fructal</span>",
+  "say": "Frook-tahl",
+  "off": [
+   0,
+   170
+  ],
+  "view": 1300,
+  "sz": 0.7,
+  "px": [
+   1825.6,
+   3586.7
+  ],
+  "district": "Ajdovščina"
+ },
+ {
+  "name": "Argeta",
+  "lat": 45.537,
+  "lon": 13.66,
+  "logo": "<span style=\"font:900 84px Nunito;color:#fff;background:#0b6db7;padding:0 30px 8px;border-radius:44px;border:4px solid #f5c400\">Argeta</span>",
+  "say": "Ar-geh-tah",
+  "px": [
+   1246.8,
+   4712.3
+  ],
+  "district": "Izola"
+ },
+ {
+  "name": "Kolektor",
+  "lat": 46.0,
+  "lon": 14.03,
+  "logo": "<span style=\"font:900 78px Montserrat;color:#003a70;background:#fff;padding:2px 28px 6px;border-radius:8px;border:4px solid #003a70\">KOLEKTOR</span>",
+  "say": "Koh-lek-tor",
+  "px": [
+   2070.5,
+   3234.5
+  ],
+  "district": "Idrija",
+  "off": [
+   -140,
+   -170
+  ],
+  "view": 1400,
+  "sz": 0.8
+ },
+ {
+  "name": "Alpina",
+  "lat": 46.05,
+  "lon": 14.11,
+  "logo": "<span style=\"font:700 86px Oswald;color:#fff;background:#d7141a;padding:0 30px 4px;border-radius:6px;border:4px solid #fff;letter-spacing:4px\">ALPINA</span>",
+  "say": "Al-pee-nah",
+  "px": [
+   2248.7,
+   3074.2
+  ],
+  "district": "Žiri",
+  "off": [
+   140,
+   170
+  ],
+  "view": 1400,
+  "sz": 0.8
+ },
+ {
+  "name": "Elan",
+  "lat": 46.383,
+  "lon": 14.2,
+  "logo": "<span style=\"font:900 92px Montserrat;color:#e30613;-webkit-text-stroke:3px #fff;letter-spacing:4px\">elan</span>",
+  "say": "Eh-lahn",
+  "px": [
+   2449.0,
+   2002.7
+  ],
+  "district": "Žirovnica"
+ },
+ {
+  "name": "Lek",
+  "lat": 46.06,
+  "lon": 14.51,
+  "logo": "<span style=\"font:900 96px Montserrat;color:#fff;background:#0067b1;padding:0 36px 8px;border-radius:18px;border:4px solid #fff\">Lek</span>",
+  "say": "Lek",
+  "off": [
+   -300,
+   -140
+  ],
+  "view": 1300,
+  "sz": 0.8,
+  "px": [
+   3139.2,
+   3042.1
+  ],
+  "district": "Ljubljana"
+ },
+ {
+  "name": "Cockta",
+  "lat": 46.06,
+  "lon": 14.51,
+  "logo": "<span style=\"font:92px Lobster;color:#fff;background:#d71920;padding:0 30px 10px;border-radius:50%;border:5px solid #fff\">Cockta</span>",
+  "say": "Kok-tah",
+  "off": [
+   300,
+   -140
+  ],
+  "view": 1300,
+  "sz": 0.8,
+  "px": [
+   3139.2,
+   3042.1
+  ],
+  "district": "Ljubljana"
+ },
+ {
+  "name": "Union",
+  "lat": 46.05,
+  "lon": 14.5,
+  "logo": "<span style=\"font:700 88px Oswald;color:#c8102e;background:#fff;padding:0 28px 4px;border-radius:8px;border:4px solid #c8102e;letter-spacing:8px\">UNION</span>",
+  "say": "Oo-nee-on",
+  "off": [
+   -300,
+   150
+  ],
+  "view": 1300,
+  "sz": 0.8,
+  "px": [
+   3116.9,
+   3074.2
+  ],
+  "district": "Ljubljana"
+ },
+ {
+  "name": "Talking Tom",
+  "lat": 46.05,
+  "lon": 14.52,
+  "logo": "<span style=\"font:84px Righteous;color:#fff;-webkit-text-stroke:3px #2b5fb3\">Talking Tom</span>",
+  "say": "Talking Tom",
+  "off": [
+   300,
+   150
+  ],
+  "view": 1300,
+  "sz": 0.8,
+  "px": [
+   3161.5,
+   3074.2
+  ],
+  "district": "Ljubljana"
+ },
+ {
+  "name": "Akrapovič",
+  "lat": 45.938,
+  "lon": 14.804,
+  "logo": "<span style=\"font:84px Anton;color:#111;-webkit-text-stroke:2.5px #fff;letter-spacing:5px\">AKRAPOVIČ</span>",
+  "say": "Ah-krah-poh-vich",
+  "px": [
+   3793.8,
+   3433.1
+  ],
+  "district": "Ivancna Gorica"
+ },
+ {
+  "name": "Krka",
+  "lat": 45.803,
+  "lon": 15.169,
+  "logo": "<span style=\"font:900 100px Montserrat;color:#00843d;-webkit-text-stroke:3px #fff\">KRKA</span>",
+  "say": "Ker-kah",
+  "off": [
+   0,
+   -110
+  ],
+  "view": 1300,
+  "sz": 0.8,
+  "px": [
+   4606.4,
+   3864.8
+  ],
+  "district": "Novo Mesto"
+ },
+ {
+  "name": "Adria Mobil",
+  "lat": 45.8,
+  "lon": 15.17,
+  "logo": "<span style=\"font:italic 800 70px Montserrat;color:#fff;background:#00539f;padding:2px 28px 8px;border-radius:10px;border:4px solid #fff\">ADRIA</span>",
+  "say": "Ah-dree-ah Moh-beel",
+  "off": [
+   0,
+   120
+  ],
+  "view": 1300,
+  "sz": 0.8,
+  "px": [
+   4608.6,
+   3874.3
+  ],
+  "district": "Novo Mesto"
+ },
+ {
+  "name": "Laško",
+  "lat": 46.155,
+  "lon": 15.236,
+  "logo": "<span style=\"font:italic 900 88px 'Playfair Display';color:#00703c;-webkit-text-stroke:2.5px #f1d38a\">Laško</span>",
+  "say": "Lahsh-ko",
+  "px": [
+   4755.6,
+   2737.0
+  ],
+  "district": "Laško"
+ },
+ {
+  "name": "Gorenje",
+  "lat": 46.36,
+  "lon": 15.112,
+  "logo": "<span style=\"font:800 80px Montserrat;color:#fff;background:#1d1d1b;padding:2px 30px 8px;border-radius:10px;border:3px solid #fff;letter-spacing:2px\">gorenje</span>",
+  "say": "Goh-ren-yeh",
+  "px": [
+   4479.5,
+   2076.9
+  ],
+  "district": "Velenje"
+ },
+ {
+  "name": "Radenska",
+  "lat": 46.643,
+  "lon": 16.039,
+  "logo": "<span style=\"font:56px FreeSerif;color:#e30613\">♥♥♥</span><div style=\"font:900 66px Montserrat;color:#0a3d8f;-webkit-text-stroke:2px #fff\">RADENSKA</div>",
+  "say": "Rah-den-skah",
+  "px": [
+   6543.4,
+   1161.6
+  ],
+  "district": "Radenci"
+ }
+]
