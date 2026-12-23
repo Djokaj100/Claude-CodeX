@@ -9,13 +9,13 @@ import soundfile as sf
 dur = lambda k: (lambda d: len(d[0]) / d[1])(sf.read(f"{GL}/{k}.wav"))
 W = {k: json.load(open(f"{GL}/{k}.json")) for k in ("h1", "h2", "nije", "naslov", "kraj")}
 V_HOOK = 0.25; aw = [[V_HOOK + a, V_HOOK + b, t] for a, b, t in W["h1"]]
-V_H2 = round(aw[-1][1] + 0.35, 3); bw = [[V_H2 + a, V_H2 + b, t] for a, b, t in W["h2"]]
+V_H2 = round(aw[-1][1] + 0.2, 3); bw = [[V_H2 + a, V_H2 + b, t] for a, b, t in W["h2"]]
 hw = aw + bw
 T_ZOOM = bw[1 if SR else 2][0]                          # "built": kamera uleće na Ajdovščinu
 T_OVDJE = bw[6 if SR else -1][0]                        # "airplane": Pipistrel iskače
-V_NIJE = round(bw[-1][1] + 0.35, 3); T_OUT = V_NIJE - 0.05; T_FULL = V_NIJE + 1.05
+V_NIJE = round(bw[-1][1] + 0.25, 3); T_OUT = V_NIJE - 0.05; T_FULL = V_NIJE + 1.05
 V_NASLOV = round(T_FULL - 0.2, 3); T_WAVE = 0.45
-SLOT = CFG["slot"]; T_INTRO = round(V_NASLOV + 1.5, 3)
+SLOT = CFG["slot"]; T_INTRO = round(V_NASLOV + 1.15, 3)
 B[0]["t"] = round(T_OVDJE, 3)
 for i, b in enumerate(B[1:]): b["t"] = round(T_INTRO + i * SLOT, 3)
 T_END = round(T_INTRO + (N - 1) * SLOT, 3); V_KRAJ = T_END + 0.55; DUR = round(V_KRAJ + dur("kraj") + 0.9, 3)
@@ -23,7 +23,7 @@ for b in B: b["off"] = b.get("off", (0, 0)); b["view"] = b.get("view", CFG["view
 SH = "filter:drop-shadow(0 4px 6px rgba(0,0,0,.55)) drop-shadow(0 0 2px rgba(0,0,0,.4));"
 logos = "\n".join(f'<div class="logo" id="L{i}"><div class="li" style="{SH}">{b["logo"]}</div></div>' for i, b in enumerate(B))
 data = {"B": [{k: b[k] for k in ("name", "px", "district", "t", "off", "view", "sz")} for b in B], "G": G, "DUR": DUR, "T_INTRO": T_INTRO, "SLOT": SLOT,
-        "T_END": T_END, "VBASE": CFG["view"], "FIT": CFG["fit"], "T_OUT": T_OUT, "T_FULL": T_FULL, "T_WAVE": T_WAVE, "T_ZOOM": T_ZOOM}
+        "T_END": T_END, "VBASE": CFG["view"], "FIT": CFG["fit"], "T_OUT": T_OUT, "T_FULL": T_FULL, "T_WAVE": T_WAVE, "T_ZOOM": T_ZOOM, "V_HOOK": V_HOOK, "V_H2": V_H2}
 # hook reči: kinetička tipografija sinhronizovana sa glasom
 NA = len(aw)
 if SR:

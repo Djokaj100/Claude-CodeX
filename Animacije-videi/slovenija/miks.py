@@ -45,8 +45,24 @@ put(wh, V["V_NIJE"] - 0.25, 0.4); put(boom, V["V_NIJE"], 0.6)
 put(norm(trim(rd(GLD + "/nije.wav"))), V["V_NIJE"] + 0.09, 1.0)
 put(wh, V["V_NASLOV"] - 0.2, 0.25); put(norm(trim(rd(GLD + "/naslov.wav"))), V["V_NASLOV"] + 0.09, 0.95)
 for i, b in enumerate(V["B"][1:]):
-    put(norm(trim(rd(f"{GLD}/g{i + 1:02d}.wav"))), b["t"] + 0.04, 0.9); put(pop, b["t"], 0.3); put(wh, max(0, b["t"] - 0.3), 0.12)
+    put(norm(trim(rd(f"{GLD}/g{i + 1:02d}.wav"))), b["t"] + 0.04, 0.9); pass
 put(pop, V["T_OVDJE"], 0.35)
 put(wh, V["T_END"] + 0.2, 0.35); put(norm(trim(rd(GLD + "/kraj.wav"))), V["V_KRAJ"] + 0.09, 1.0)
+# ---- dodatni efekti (brži tempo, više zvuka) ----
+L = lambda f: norm(trim(rd(SFX + f)))
+wc, whl, rise, imp, clk, clks = L("whoosh-cinematic.mp3"), L("whoosh.mp3"), L("riser.mp3"), L("impact-bass-1.mp3"), L("click.mp3"), L("click-soft.mp3")
+pan = lambda x, p: x * np.array([[1 - max(0, p), 1 + min(0, p)]], np.float32)
+for k, t0 in (("h1", V["V_HOOK"]), ("h2", V["V_H2"])):            # klik na svaku reč u hooku
+    for a_, b_, w_ in json.load(open(f"{GLD}/{k}.json")): put(clks, t0 + a_ + 0.06, 0.22)
+put(wc, V["T_ZOOM"] - 0.45, 0.4); put(imp, V["T_OVDJE"], 0.55)
+r0 = rise[-int(min(len(rise) / R, 1.6) * R):]; put(r0 * np.linspace(0.2, 1, len(r0))[:, None], V["V_NIJE"] - len(r0) / R, 0.35)
+put(imp, V["V_NIJE"], 0.6); put(whl, V["V_NIJE"] + 0.15, 0.35)
+put(imp, V["V_NASLOV"] + 0.05, 0.45); put(wc, V["V_NASLOV"] - 0.35, 0.3)
+for i, b in enumerate(V["B"][1:]):
+    w_ = whl if i % 2 else wh; put(pan(w_, 0.5 if i % 2 else -0.5), max(0, b["t"] - 0.33), 0.38)
+    put(clk, b["t"] - 0.02, 0.3); put(pop, b["t"] + 0.02, 0.25)
+    if i % 4 == 3: put(boom, b["t"], 0.35)
+r1 = rise[-int(min(len(rise) / R, 1.2) * R):]; put(r1 * np.linspace(0.2, 1, len(r1))[:, None], V["T_END"] - len(r1) / R + 0.2, 0.3)
+put(imp, V["T_END"] + 0.2, 0.6); put(wc, V["T_END"], 0.3)
 pk = np.abs(out).max(); out = np.tanh(out / max(pk, 1e-6) * 1.4) * 0.92
 sf.write("video/assets/zvuk/final.wav", out, R); print("ok", len(out) / R)
