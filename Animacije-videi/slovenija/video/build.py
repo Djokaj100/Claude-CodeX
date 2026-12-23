@@ -8,7 +8,7 @@ B = json.load(open("assets/brendovi.json")); G = json.load(open("assets/geo.json
 import soundfile as sf
 dur = lambda k: (lambda d: len(d[0]) / d[1])(sf.read(f"{GL}/{k}.wav"))
 W = {k: json.load(open(f"{GL}/{k}.json")) for k in ("h1", "h2", "nije", "naslov", "kraj")}
-V_HOOK = 0.25; aw = [[V_HOOK + a, V_HOOK + b, t] for a, b, t in W["h1"]]
+V_HOOK = 0.05; aw = [[V_HOOK + a, V_HOOK + b, t] for a, b, t in W["h1"]]
 V_H2 = round(aw[-1][1] + 0.2, 3); bw = [[V_H2 + a, V_H2 + b, t] for a, b, t in W["h2"]]
 hw = aw + bw
 T_ZOOM = bw[1 if SR else 2][0]                          # "built": kamera uleće na Ajdovščinu
@@ -27,8 +27,8 @@ data = {"B": [{k: b[k] for k in ("name", "px", "district", "t", "off", "view", "
 # hook reči: kinetička tipografija sinhronizovana sa glasom
 NA = len(aw)
 if SR:
-    SP = [("U ovoj zemlji", "", 0), ("živi samo", "", 3), ("2 miliona", "y", 5), ("ljudi", "", 7)]; BRA = (0, 1, 2)
-    SPB = [("Ali napravili su", "", NA + 0), ("prvi", "y", NA + 3), ("sertifikovani", "", NA + 4), ("električni", "y", NA + 5), ("avion", "y", NA + 6), ("na svetu", "", NA + 7)]; BRB = (0, 2, 4)
+    SP = [("Samo", "", 0), ("2 miliona", "y", 1), ("ljudi", "", 3)]; BRA = (0, 1)
+    SPB = [("I napravili su", "", NA + 0), ("prvi", "y", NA + 3), ("odobreni", "", NA + 4), ("električni", "y", NA + 5), ("avion", "y", NA + 6), ("na svetu", "", NA + 7)]; BRB = (0, 2, 4)
     NIJE_HTML = 'I TO <span class="y">NIJE</span><br>SVE...'; TITLE = 'Napravljeno u <span class="y">Sloveniji</span>'; PIT = 'Koji brend smo<br><span class="y">zaboravili?</span>'
     PPL, LOC = "LJUDI", "de-DE"
 else:
@@ -79,6 +79,7 @@ page = f'''<!doctype html>
             text-shadow: 0 6px 22px rgba(0,0,0,.8), 0 0 4px rgba(0,0,0,.7); }}
   .hw {{ display: inline-block; font-size: 112px; line-height: 1.0; margin: 0 12px; opacity: 0; }}
   .hw.y {{ color: #ffd21f; }}
+  #hk-top .hw {{ font-size: 165px; }}
   #brz {{ position: absolute; left: 0; top: 1220px; width: 1080px; text-align: center; font-family: Anton; color: #ffd21f; opacity: 0;
          text-shadow: 0 8px 30px rgba(0,0,0,.85), 0 0 5px rgba(0,0,0,.8); }}
   #hk-b {{ position: absolute; left: 0; top: 150px; width: 1080px; text-align: center; color: #fff; font-family: Anton; text-transform: uppercase;
@@ -122,18 +123,21 @@ page = f'''<!doctype html>
   const tl = gsap.timeline({{ paused: true }});
   tl.to({{ v: 0 }}, {{ v: 1, duration: {DUR}, ease: "none", onUpdate: function () {{ window.__mapDraw && window.__mapDraw(tl.time()); }} }}, 0);
   // HOOK
-  tl.fromTo("#blic", {{ opacity: 0.9 }}, {{ opacity: 0, duration: 0.35, immediateRender: false }}, 0);
+  tl.fromTo("#blic", {{ opacity: 0.45 }}, {{ opacity: 0, duration: 0.18, immediateRender: false }}, 0);
   tl.fromTo("#brzine", {{ opacity: 0, rotation: 0 }}, {{ opacity: 1, rotation: 8, duration: 0.6, ease: "power2.out", immediateRender: false }}, 0.05);
   tl.to("#brzine", {{ rotation: 30, duration: {T_OUT:.3f}, ease: "none" }}, 0.65); tl.to("#brzine", {{ opacity: 0, duration: 0.4 }}, {T_OUT:.3f});
   {"".join(f'tl.fromTo("#w{i}", {{ opacity: 0, scale: 1.9, y: 20 }}, {{ opacity: 1, scale: 1, y: 0, duration: 0.2, ease: "power4.out", immediateRender: false }}, {hw[j][0] - 0.04:.3f});' for i, j in enumerate(SPI))}
   tl.to(["#hk-top", "#brz", "#brzbar"], {{ opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }}, {V_H2 - 0.2:.3f});
   tl.fromTo("#blic", {{ opacity: 0.5 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, {T_ZOOM:.3f});
-  tl.fromTo("#brz", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: false }}, 0.2);
-  tl.fromTo("#brzbar", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.25, immediateRender: false }}, 0.25);
+  tl.fromTo("#brz", {{ opacity: 0, scale: 0.6 }}, {{ opacity: 1, scale: 1, duration: 0.18, ease: "back.out(2)", immediateRender: false }}, 0.0);
+  tl.fromTo("#brzbar", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.15, immediateRender: false }}, 0.05);
   const sp = {{ v: 0 }}, spEl = document.getElementById("brzn");
-  tl.fromTo(sp, {{ v: 0 }}, {{ v: 2100000, duration: {aw[SPI[len(SP) - 1]][1] - 0.3:.3f}, ease: "power3.out", immediateRender: false, onUpdate: () => {{ spEl.textContent = Math.round(sp.v / 1000) * 1000 > 0 ? Math.round(sp.v).toLocaleString("{LOC}") : "0"; }} }}, 0.3);
-  tl.fromTo("#brzfill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {aw[SPI[len(SP) - 1]][1] - 0.3:.3f}, ease: "power3.out", immediateRender: false }}, 0.3);
-  tl.fromTo("#brz b", {{ scale: 1 }}, {{ scale: 1.1, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {aw[SPI[len(SP) - 1]][1]:.3f});
+  tl.fromTo(sp, {{ v: 0 }}, {{ v: 2100000, duration: {aw[SPI[len(SP) - 1]][1] - 0.06:.3f}, ease: "power2.out", immediateRender: false, onUpdate: () => {{ spEl.textContent = Math.round(sp.v / 1000) * 1000 > 0 ? Math.round(sp.v).toLocaleString("{LOC}") : "0"; }} }}, 0.06);
+  tl.fromTo("#brzfill", {{ scaleX: 0 }}, {{ scaleX: 1, duration: {aw[SPI[len(SP) - 1]][1] - 0.06:.3f}, ease: "power2.out", immediateRender: false }}, 0.06);
+  tl.fromTo("#mapa", {{ scale: 1.18 }}, {{ scale: 1, duration: 0.6, ease: "power3.out", immediateRender: false }}, 0);
+  tl.fromTo("#hook", {{ x: -14, y: 8 }}, {{ x: 0, y: 0, duration: 0.25, ease: "elastic.out(1,0.3)", immediateRender: false }}, 0.02);
+  tl.fromTo("#hook", {{ x: 12, y: -8 }}, {{ x: 0, y: 0, duration: 0.25, ease: "elastic.out(1,0.3)", immediateRender: false }}, {aw[SPI[len(SP) - 1]][1]:.3f});
+  tl.fromTo("#brz b", {{ scale: 1 }}, {{ scale: 1.18, color: "#ff3b3b", duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }}, {aw[SPI[len(SP) - 1]][1]:.3f});
   tl.fromTo("#blic", {{ opacity: 0.45 }}, {{ opacity: 0, duration: 0.3, immediateRender: false }}, {T_OVDJE:.3f});
   tl.to("#hk-b", {{ opacity: 0, y: -40, duration: 0.25, ease: "power2.in" }}, {T_OUT - 0.25:.3f});
   tl.fromTo("#nije", {{ opacity: 0, scale: 1.6 }}, {{ opacity: 1, scale: 1, duration: 0.25, ease: "power4.out", immediateRender: false }}, {V_NIJE + 0.05:.3f});

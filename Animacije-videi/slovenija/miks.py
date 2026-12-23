@@ -19,7 +19,7 @@ while len(body) < n + R:
 mus = norm(body[:n]) * 0.4
 env = np.ones(n, np.float32); fo = int(2.0 * R); env[-fo:] = np.linspace(1, 0, fo)
 # muzika u hooku tiše, pa "drop" na "I to nije sve"
-a, b = int(V["V_NIJE"] * R), int((V["V_NIJE"] + 0.25) * R); env[:a] *= 0.55; env[a:b] *= np.linspace(0.55, 1, b - a)
+a, b = int(V["V_NIJE"] * R), int((V["V_NIJE"] + 0.25) * R); env[:a] *= 0.7; env[a:b] *= np.linspace(0.7, 1, b - a)
 mus *= env[:, None]; out = mus.copy()
 def put(sig, t, g):
     a = int(t * R); b = min(n, a + len(sig))
@@ -35,7 +35,7 @@ eng = (np.sign(np.sin(ph)) * 0.3 + np.sin(ph * 2) * 0.5) * np.minimum(1, tt * 3)
 eng = np.repeat(eng.astype(np.float32)[:, None], 2, 1)
 # brojač: brzi "tikovi" koji ubrzavaju
 tk = np.zeros((int(0.02 * R), 2), np.float32); tk[:, :] = (np.random.RandomState(3).randn(len(tk)) * np.exp(-np.arange(len(tk)) / 90))[:, None]
-tt = 0.3
+tt = 0.08
 TC = V.get("T_CNT", 1.5)
 while tt < TC - 0.05: put(tk, tt, 0.25); tt += max(0.035, 0.11 - (tt - 0.3) * 0.07 * 1.45 / (TC - 0.35))
 put(boom, 0.0, 0.8); put(boom, TC, 0.45)

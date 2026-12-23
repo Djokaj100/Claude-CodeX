@@ -2,9 +2,9 @@
 import json, os, sys, re, subprocess, glob
 from faster_whisper import WhisperModel
 V = sys.argv[1]; H = os.path.dirname(os.path.abspath(__file__)); SRC = f"{H}/glas_st/{V}"; OUT = f"{H}/glas_st_{V}"; os.makedirs(OUT, exist_ok=True)
-TX = {"h1": "U ovoj zemlji živi samo dva miliona ljudi.", "h2": "Ali napravili su prvi sertifikovani električni avion na svetu.",
+TX = {"h1": "Samo dva miliona ljudi.", "h2": "I napravili su prvi odobreni električni avion na svetu!",
       "nije": "I to nije sve!", "naslov": "Napravljeno u Sloveniji!", "kraj": "Koji brend smo zaboravili? Napiši u komentarima!"}
-FX = ("atempo=1.0," if V in ("fish", "adam") else "atempo=1.12,") + "highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=150:makeup=1.5"
+FX = ("atempo=1.0," if V in ("fish", "adam", "adam2") else "atempo=1.12,") + "highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=150:makeup=1.5"
 for f in sorted(glob.glob(f"{SRC}/*.wav")):
     k = os.path.basename(f)[:-4]
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af", FX, "-ar", "44100", "-ac", "1", f"{OUT}/{k}.wav"], check=True)
