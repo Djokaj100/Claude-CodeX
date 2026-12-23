@@ -1,0 +1,181 @@
+[
+ {
+  "name": "Ferrari",
+  "lat": 44.53,
+  "lon": 10.864,
+  "cir": "Ферари",
+  "off": [
+   18,
+   113
+  ],
+  "sz": 0.45,
+  "logo": "<span style=\"font:italic 900 86px Montserrat;color:#ffd21f;background:#d40000;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:2px\">Ferrari</span>"
+ },
+ {
+  "name": "Lamborghini",
+  "lat": 44.66,
+  "lon": 11.127,
+  "cir": "Ламборгини",
+  "off": [
+   92,
+   -33
+  ],
+  "sz": 0.45,
+  "logo": "<span style=\"font:800 66px Montserrat;color:#d4af37;background:#111;padding:6px 28px 10px;border-radius:12px;border:4px solid #d4af37;letter-spacing:6px\">LAMBORGHINI</span>"
+ },
+ {
+  "name": "Maserati",
+  "lat": 44.656,
+  "lon": 10.935,
+  "cir": "Мазерати",
+  "off": [
+   -31,
+   -161
+  ],
+  "sz": 0.45,
+  "logo": "<span style=\"font:600 70px 'Playfair Display';color:#fff;background:#0c2340;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:8px\">MASERATI</span>"
+ },
+ {
+  "name": "Pagani",
+  "lat": 44.563,
+  "lon": 11.035,
+  "cir": "Пагани",
+  "off": [
+   -120,
+   -72
+  ],
+  "sz": 0.45,
+  "logo": "<span style=\"font:700 74px Oswald;color:#111;background:#e8e8e8;padding:2px 30px 6px;border-radius:12px;border:4px solid #111;letter-spacing:10px\">PAGANI</span>"
+ },
+ {
+  "name": "Ducati",
+  "lat": 44.513,
+  "lon": 11.282,
+  "cir": "Дукати",
+  "off": [
+   -84,
+   -30
+  ],
+  "sz": 0.45,
+  "logo": "<span style=\"font:italic 900 80px Montserrat;color:#fff;background:#cc0000;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:3px\">DUCATI</span>"
+ },
+ {
+  "name": "Fiat",
+  "lat": 45.033,
+  "lon": 7.637,
+  "cir": "Фиат",
+  "off": [
+   -150,
+   170
+  ],
+  "view": 1500,
+  "sz": 0.9,
+  "logo": "<span style=\"font:800 92px Montserrat;color:#fff;background:#b3001b;padding:4px 40px 10px;border-radius:50%;border:5px solid #c0c0c0;letter-spacing:6px\">FIAT</span>"
+ },
+ {
+  "name": "Lancia",
+  "lat": 45.075,
+  "lon": 7.66,
+  "cir": "Лан-ча",
+  "off": [
+   160,
+   -160
+  ],
+  "view": 1500,
+  "sz": 0.9,
+  "logo": "<span style=\"font:700 80px 'Playfair Display';color:#fff;background:#003b80;padding:4px 32px 10px;border-radius:14px;border:4px solid #fff;letter-spacing:6px\">LANCIA</span>"
+ },
+ {
+  "name": "Pininfarina",
+  "lat": 44.97,
+  "lon": 7.771,
+  "cir": "Пинин фарина",
+  "off": [
+   120,
+   180
+  ],
+  "view": 1500,
+  "sz": 0.85,
+  "logo": "<span style=\"font:600 66px 'Playfair Display';color:#111;background:#fff;padding:4px 30px 10px;border-radius:12px;border:4px solid #111;letter-spacing:4px\">Pininfarina</span>"
+ },
+ {
+  "name": "Alfa Romeo",
+  "lat": 45.553,
+  "lon": 9.045,
+  "cir": "Алфа Ромео",
+  "off": [
+   -160,
+   -150
+  ],
+  "view": 1400,
+  "sz": 0.85,
+  "logo": "<span style=\"font:800 70px Montserrat;color:#fff;background:#8b0000;padding:4px 30px 10px;border-radius:40px;border:4px solid #1b5e20;letter-spacing:3px\">ALFA ROMEO</span>"
+ },
+ {
+  "name": "Pirelli",
+  "lat": 45.518,
+  "lon": 9.211,
+  "cir": "Пирели",
+  "off": [
+   150,
+   150
+  ],
+  "view": 1400,
+  "sz": 0.9,
+  "logo": "<span style=\"font:italic 900 84px Montserrat;color:#ffd700;background:#111;padding:2px 30px 8px;border-radius:10px;border:4px solid #ffd700\">PIRELLI</span>"
+ },
+ {
+  "name": "MV Agusta",
+  "lat": 45.812,
+  "lon": 8.852,
+  "cir": "Ем Ве Агуста",
+  "view": 1600,
+  "sz": 0.9,
+  "logo": "<span style=\"font:800 74px Oswald;color:#fff;background:#1a3a8f;padding:2px 30px 8px;border-radius:10px;border:4px solid #c8102e;letter-spacing:4px\">MV AGUSTA</span>"
+ },
+ {
+  "name": "Moto Guzzi",
+  "lat": 45.913,
+  "lon": 9.318,
+  "cir": "Мото Гуцци",
+  "view": 1600,
+  "sz": 0.9,
+  "logo": "<span style=\"font:900 72px 'Alfa Slab One';color:#fff;background:#8a1c1c;padding:2px 30px 8px;border-radius:10px;border:4px solid #e0c060;letter-spacing:2px\">MOTO GUZZI</span>"
+ },
+ {
+  "name": "Brembo",
+  "lat": 45.663,
+  "lon": 9.64,
+  "cir": "Брембо",
+  "view": 1600,
+  "sz": 0.9,
+  "logo": "<span style=\"font:italic 900 88px Montserrat;color:#fff;background:#d50000;padding:2px 32px 8px;border-radius:10px;border:4px solid #fff\">brembo</span>"
+ },
+ {
+  "name": "Aprilia",
+  "lat": 45.551,
+  "lon": 12.069,
+  "cir": "Априлија",
+  "view": 1700,
+  "sz": 0.9,
+  "logo": "<span style=\"font:italic 900 86px Montserrat;color:#e30613;-webkit-text-stroke:3px #fff;letter-spacing:2px\">aprilia</span>"
+ },
+ {
+  "name": "Dallara",
+  "lat": 44.688,
+  "lon": 10.012,
+  "cir": "Далара",
+  "view": 1700,
+  "sz": 0.9,
+  "logo": "<span style=\"font:800 78px Montserrat;color:#fff;background:#0055a5;padding:2px 32px 8px;border-radius:10px;border:4px solid #fff;letter-spacing:6px\">DALLARA</span>"
+ },
+ {
+  "name": "Vespa",
+  "lat": 43.664,
+  "lon": 10.632,
+  "cir": "Веспа",
+  "view": 1800,
+  "sz": 0.95,
+  "logo": "<span style=\"font:96px Pacifico;color:#fff;-webkit-text-stroke:3px #2f8f6f\">Vespa</span>"
+ }
+]

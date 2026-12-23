@@ -1,0 +1,52 @@
+{
+ "codes": [
+  "ITA"
+ ],
+ "tol": 6,
+ "view": 2000,
+ "slot": 0.95,
+ "fit": 0.86,
+ "title_fs": 76,
+ "nh": 5,
+ "hook_view": 1150,
+ "flag_html": "<span id=\"zastava\" style=\"display:inline-flex\"><i style=\"flex:1;height:100%;background:#009246\"></i><i style=\"flex:1;height:100%;background:#fff\"></i><i style=\"flex:1;height:100%;background:#ce2b37\"></i></span>",
+ "hook_idx": [
+  4,
+  5,
+  6,
+  7,
+  9
+ ],
+ "hook_c": [
+  6330,
+  5130
+ ],
+ "cnt": 35,
+ "ppl": "KM",
+ "sp": [
+  [
+   "Samo",
+   "",
+   0
+  ],
+  [
+   "35 kilometara",
+   "y",
+   1
+  ]
+ ],
+ "bra": [
+  0
+ ],
+ "spb": [
+  [
+   "I ovde se prave:",
+   "",
+   0
+  ]
+ ],
+ "brb": [],
+ "nije_html": "I TO <span class=\"y\">NIJE</span><br>SVE...",
+ "title": "Napravljeno u <span class=\"y\">Italiji</span>",
+ "pit": "Koji brend smo<br><span class=\"y\">zaboravili?</span>"
+}
