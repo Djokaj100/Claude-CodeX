@@ -2,6 +2,8 @@
 import json, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(H); os.chdir(H)
 CFG = json.load(open(os.path.join(P, "config.json"))); SR = "sr" in sys.argv[1:]; EN = not SR; GL = os.path.join(P, "glas_sr" if SR else "glas_en")
+ST = next((x[3:] for x in sys.argv[1:] if x.startswith("st=")), None)
+if ST: SR, EN, GL = True, False, os.path.join(P, f"glas_st_{ST}")
 B = json.load(open("assets/brendovi.json")); G = json.load(open("assets/geo.json")); N = len(B)
 import soundfile as sf
 dur = lambda k: (lambda d: len(d[0]) / d[1])(sf.read(f"{GL}/{k}.wav"))
@@ -26,7 +28,7 @@ data = {"B": [{k: b[k] for k in ("name", "px", "district", "t", "off", "view", "
 NA = len(aw)
 if SR:
     SP = [("U ovoj zemlji", "", 0), ("živi samo", "", 3), ("2 miliona", "y", 5), ("ljudi", "", 7)]; BRA = (0, 1, 2)
-    SPB = [("Prvi", "y", NA + 3), ("sertifikovani", "", NA + 4), ("električni", "y", NA + 5), ("avion", "y", NA + 6), ("na svetu", "", NA + 7)]; BRB = (1, 3)
+    SPB = [("Ali napravili su", "", NA + 0), ("prvi", "y", NA + 3), ("sertifikovani", "", NA + 4), ("električni", "y", NA + 5), ("avion", "y", NA + 6), ("na svetu", "", NA + 7)]; BRB = (0, 2, 4)
     NIJE_HTML = 'I TO <span class="y">NIJE</span><br>SVE...'; TITLE = 'Napravljeno u <span class="y">Sloveniji</span>'; PIT = 'Koji brend smo<br><span class="y">zaboravili?</span>'
     PPL, LOC = "LJUDI", "de-DE"
 else:
