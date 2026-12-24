@@ -166,3 +166,6 @@ P = {
  ("MKD", 2): [("Vinarija", "wine", ("#3b0d18", "#f2e9d8"), "Tikveš")],
  ("MKD", 3): [("biser.", "pearls", "#fff", "Ohridski biser")],
 }
+
+# Prave slike koje je poslao korisnik (isečene): (zemlja, brend, redni broj proizvoda) -> fajl u assets/proizvodi
+FOTO = {("SVN", 0, 0): "elan.png", ("SVN", 1, 0): "velis.png", ("SVN", 2, 0): "argeta.png", ("SVN", 3, 0): "akrapovic.png", ("SVN", 4, 0): "krka.png"}
