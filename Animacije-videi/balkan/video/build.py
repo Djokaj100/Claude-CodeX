@@ -91,7 +91,7 @@ for s in segs:
             return t_card
         a1, a2, a3 = at("stari"), at("električni"), at("Nevera")
         old = produkti.svg("car_e30", "#888", "", "r1")[0]; nev = produkti.svg("car_nevera", "#888", "", "r2")[0]
-        prod_html.append(f'<div class="pt" id="p{s["n"]}"><div class="rim"><div class="rl" id="rA">{old}</div><div class="rl" id="rB">{old}<div class="zap"></div></div><div class="rl" id="rC">{nev}<div class="brz"></div></div>'
+        prod_html.append(f'<div class="pt" id="p{s["n"]}" data-seg="{s["start"]:.3f}"><div class="rim"><div class="rl" id="rA">{old}</div><div class="rl" id="rB">{old}<div class="zap"></div></div><div class="rl" id="rC">{nev}<div class="brz"></div></div>'
                          f'<div class="rt"><span id="rtA">STARI BMW</span><span id="rtB">⚡ ELEKTRIČNI</span><span id="rtC">RIMAC NEVERA · 412 km/h</span></div></div></div>')
         prod_js.append(f'rim({a1:.3f},{a2:.3f},{a3:.3f},{t_end:.3f});'); POPS += [a1, a2, a3]; continue
     if not it: continue
@@ -113,7 +113,7 @@ for s in segs:
         ex = ' style="margin-bottom:60px;margin-right:90px"' if fo == "velis.png" else ""
         parts.append(f'<div class="pi" id="p{s["n"]}_{k}"{ex}>{sv}</div>'); prod_js.append(f'pin("#p{s["n"]}_{k}",{tt:.3f});'); POPS.append(tt)
     if not parts: continue
-    prod_html.append(f'<div class="pt" id="p{s["n"]}">{"".join(parts)}</div>'); prod_js.append(f'pout("#p{s["n"]}",{t_end:.3f});')
+    prod_html.append(f'<div class="pt" id="p{s["n"]}" data-seg="{s["start"]:.3f}">{"".join(parts)}</div>'); prod_js.append(f'pout("#p{s["n"]}",{t_end:.3f});')
 # kartice brendova (levo) i naslovi zemalja
 cards = []; ttl = []; card_js = []; Z = {z["id"]: z for z in D["zemlje"]}
 for s in segs:
