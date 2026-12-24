@@ -1,5 +1,7 @@
 # "Brendovi Balkana" (1920x1080, dugi video): pravi index.html i vreme.json iz sadrzaj.json + glas/*.json
 import json, os, html, re, soundfile as sf, produkti
+LSC = {"Elan": 1.25, "Krka": 1.15, "Mira": 1.4, "Violeta": 1.4, "Vitaminka": 1.4, "Maraska": 1.4, "Kraš": 1.35, "Zastava": 1.35, "Jelen Pivo": 1.3, "Bambi": 1.3, "Knjaz Miloš": 1.3, "Sarajevsko pivo": 1.25, "Nikšićko Pivo": 1.25, "Plantaže": 1.25, "Njeguški pršut": 1.25}
+from PIL import Image as _Im
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H)
 D = json.load(open("assets/sadrzaj.json")); G = json.load(open("assets/geo.json"))
 GL = os.path.join(H, "..", "glas4")
@@ -40,7 +42,7 @@ for s in segs:
     if s["kind"] == "brend":
         z = next(x for x in D["zemlje"] if x["id"] == s["z"]); b = z["brendovi"][s["i"]]
         B.append({"name": b["name"], "px": b["px"], "district": b["district"], "t": round(s["start"] + 1.05, 3), "off": b.get("off", [0, 0]),
-                  "view": b.get("view", 1600 if b.get("off") else VBASE), "sz": b.get("sz", 0.8 if b.get("off") else 1.0), "z": s["z"], "seg": s["start"], "end": s["start"] + s["dur"]})
+                  "view": b.get("view", 1600 if b.get("off") else VBASE), "sz": b.get("sz", 0.8 if b.get("off") else 1.0) * LSC.get(b["name"], 1.15), "z": s["z"], "seg": s["start"], "end": s["start"] + s["dur"]})
 
 SH = "filter:drop-shadow(0 5px 8px rgba(0,0,0,.6)) drop-shadow(0 0 2px rgba(0,0,0,.45));"
 LG = [b["logo"] for z in D["zemlje"] for b in z["brendovi"]]
@@ -100,8 +102,16 @@ for s in segs:
         if tt is None: tt = t_card + 0.6 + 0.5 * k
         fo = produkti.FOTO.get((s["z"], s["i"], k))
         if not fo and produkti.SAMO_FOTO: continue
-        sv = f'<img class="fo" src="assets/proizvodi/{fo}" />' if fo else produkti.svg(kind, col, lab, f'{s["n"]}_{k}')[0]
-        parts.append(f'<div class="pi" id="p{s["n"]}_{k}">{sv}</div>'); prod_js.append(f'pin("#p{s["n"]}_{k}",{tt:.3f});'); POPS.append(tt)
+        if fo:
+            iw, ih = _Im.open(f"assets/proizvodi/{fo}").size; ar = ih / iw; nit = sum(1 for kk in range(len(it)) if produkti.FOTO.get((s["z"], s["i"], kk)))
+            A = {1: 165000, 2: 120000}.get(nit, 95000); hh = min(470 if nit == 1 else 400, (A * ar) ** 0.5); ww = hh / ar
+            wmax = {1: 600, 2: 440}.get(nit, 360)
+            if fo == "velis.png": wmax = 440
+            if ww > wmax: ww = wmax; hh = ww * ar
+            sv = f'<img class="fo" src="assets/proizvodi/{fo}" style="width:{ww:.0f}px;height:{hh:.0f}px" />'
+        else: sv = produkti.svg(kind, col, lab, f'{s["n"]}_{k}')[0]
+        ex = ' style="margin-bottom:60px;margin-right:90px"' if fo == "velis.png" else ""
+        parts.append(f'<div class="pi" id="p{s["n"]}_{k}"{ex}>{sv}</div>'); prod_js.append(f'pin("#p{s["n"]}_{k}",{tt:.3f});'); POPS.append(tt)
     if not parts: continue
     prod_html.append(f'<div class="pt" id="p{s["n"]}">{"".join(parts)}</div>'); prod_js.append(f'pout("#p{s["n"]}",{t_end:.3f});')
 # kartice brendova (levo) i naslovi zemalja
@@ -153,8 +163,8 @@ page = f'''<!doctype html>
   #vinjeta {{ position: absolute; inset: 0; background: radial-gradient(ellipse at 55% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,.5) 100%); }}
   #levo {{ position: absolute; left: 0; top: 0; width: 900px; height: 1080px; background: linear-gradient(90deg, rgba(5,12,20,.8), rgba(5,12,20,.35) 70%, rgba(5,12,20,0)); opacity: 0; }}
   #chip {{ position: absolute; left: 56px; top: 48px; display: flex; align-items: center; gap: 16px; background: rgba(12,14,18,.82); padding: 12px 22px 12px 14px; border-radius: 14px;
-          font-weight: 800; font-size: 36px; letter-spacing: 2px; opacity: 0; box-shadow: 0 6px 20px rgba(0,0,0,.4); }}
-  #zf {{ height: 50px; width: auto; border-radius: 5px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }}
+          font-weight: 800; font-size: 46px; letter-spacing: 2px; opacity: 0; box-shadow: 0 6px 20px rgba(0,0,0,.4); }}
+  #zf {{ height: 66px; width: auto; border-radius: 5px; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }}
   .card {{ position: absolute; left: 70px; top: 470px; width: 760px; opacity: 0; z-index: 3; }}
   .card::after {{ content: ""; position: absolute; left: -46px; top: -26px; right: -20px; bottom: -26px; border-radius: 22px; background: linear-gradient(90deg, rgba(8,12,18,.86), rgba(8,12,18,.55)); z-index: -1; }}
   .kn {{ font-weight: 800; font-size: 34px; color: #ffd21f; letter-spacing: 2px; }}
@@ -177,10 +187,10 @@ page = f'''<!doctype html>
   .ks b {{ font-weight: 800; font-size: 64px; color: #ffd21f; letter-spacing: 1px; font-variant-numeric: tabular-nums; }}
   .ks span {{ font-weight: 700; font-size: 30px; color: #fff; white-space: nowrap; }}
   .hl {{ position: absolute; left: 960px; top: 500px; width: 0; height: 0; opacity: 0; }}
-  .pt {{ position: absolute; right: 64px; bottom: 150px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; }}
+  .pt {{ position: absolute; right: 130px; bottom: 150px; display: flex; align-items: flex-end; gap: 22px; pointer-events: none; z-index: 6; }}
   .pi {{ opacity: 0; filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); }}
   .pi svg {{ width: auto; height: 255px; display: block; }}
-  .pi .fo {{ display: block; max-height: 290px; max-width: 400px; width: auto; height: auto; }}
+  .pi .fo {{ display: block; }}
   .rim {{ position: relative; width: 500px; height: 470px; }}
   .rl {{ position: absolute; left: 0; top: 0; width: 500px; height: 450px; opacity: 0; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); }}
   .rl svg {{ width: 500px; height: auto; display: block; }}

@@ -52,9 +52,11 @@
     return K[K.length - 1].slice(1);
   }
   function segAt(t) { let r = SEG[0]; for (const s of SEG) if (t >= s.start) r = s; return r; }
-  const logoEl = B.map((b, i) => document.getElementById("L" + i));
+  const logoEl = B.map((b, i) => document.getElementById("L" + i)); const LW = {};
+  function lw(i) { if (!LW[i]) { const c = logoEl[i].firstElementChild; LW[i] = [c.offsetWidth || 300, c.offsetHeight || 80]; } return LW[i]; }
   function draw(t) {
     let [cx, cy, vw] = cam(t);
+    { const kb = 0.045 * Math.sin(t * 2 * Math.PI / 11) + 0.02 * Math.sin(t * 2 * Math.PI / 4.7 + 1.3); vw *= 1 + kb; cx += vw * 0.012 * Math.sin(t * 2 * Math.PI / 13 + 0.7); cy += vw * 0.008 * Math.cos(t * 2 * Math.PI / 17); }
     for (const b of B) { const u = (t - b.t) / 0.7; if (u > 0 && u < 1) vw *= 1 - 0.028 * Math.sin(Math.PI * u); } const vh = vw * AS, s = W / vw, x0 = cx - vw / 2, y0 = cy - vh / 2;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = "#13202c"; ctx.fillRect(0, 0, W, Hh);
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
@@ -96,17 +98,20 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const act = B.find((b) => t >= b.seg && t < b.end), cardOn = !!act && t > act.t - 0.1;
     const aX = act ? (act.px[0] + act.off[0] - x0) * s : -1e4, aY = act ? (act.px[1] + act.off[1] - y0) * s : -1e4;
+    let aHW = 0, aHH = 0, aXs = aX, aYs = aY;
+    if (act) { const ia = B.indexOf(act); const ws = lw(ia); const sca = Math.pow(D.VBASE / vw, 0.72) * act.sz; aHW = ws[0] * sca / 2; aHH = ws[1] * sca / 2;
+      if (cardOn) { aYs = Math.min(aY, 390 - aHH); if (aYs + aHH > 440) aXs = Math.max(aX, 900 + aHW); aXs = Math.min(aXs, 1840 - aHW); } }
     ctx.textBaseline = "middle"; ctx.lineJoin = "round";
     for (const [nm, gx, gy, lv] of D.CITY) {
       const lim = lv === 1 ? 60000 : lv === 2 ? 13000 : 6500; let a = clamp01((lim - vw) / (lim * 0.25));
       if (a <= 0.01) continue; const X = (gx - x0) * s, Y = (gy - y0) * s;
       if (X < -100 || X > W + 100 || Y < -40 || Y > Hh + 40) continue;
-      if (X < 560 && Y < 150) a *= 0; if (cardOn && X < 900 && Y > 420 && Y < 820) a *= 0;
-      if (Math.hypot(X - aX, Y - aY) < 170) a *= 0.15;
+      if (X < 700 && Y < 170) a *= 0; if (cardOn && X < 900 && Y > 420 && Y < 820) a *= 0; if (act && Math.abs(X + 60 - aXs) < aHW + 90 && Math.abs(Y - aYs) < aHH + 30) a = 0;
+      if (Math.hypot(X - aX, Y - aY) < 220) a *= 0.1;
       if (a <= 0.01) continue;
-      const fs = lv === 1 ? 24 : lv === 2 ? 21 : 19; ctx.globalAlpha = a * (lv === 1 ? 0.95 : 0.85);
-      ctx.beginPath(); ctx.arc(X, Y, lv === 1 ? 4.5 : 3.5, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(0,0,0,.7)"; ctx.stroke();
-      ctx.font = `${lv === 1 ? 700 : 600} ${fs}px "Open Sans", sans-serif`; ctx.lineWidth = 4; ctx.strokeStyle = "rgba(0,0,0,.65)"; ctx.strokeText(nm, X + 9, Y - 1); ctx.fillStyle = "#f2f4f6"; ctx.fillText(nm, X + 9, Y - 1);
+      const fs = lv === 1 ? 34 : lv === 2 ? 30 : 27; ctx.globalAlpha = a * (lv === 1 ? 0.95 : 0.85);
+      ctx.beginPath(); ctx.arc(X, Y, lv === 1 ? 6 : 5, 0, 7); ctx.fillStyle = "#fff"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(0,0,0,.7)"; ctx.stroke();
+      ctx.font = `${lv === 1 ? 700 : 600} ${fs}px "Open Sans", sans-serif`; ctx.lineWidth = 5; ctx.strokeStyle = "rgba(0,0,0,.7)"; ctx.strokeText(nm, X + 12, Y - 1); ctx.fillStyle = "#f2f4f6"; ctx.fillText(nm, X + 12, Y - 1);
     }
     ctx.globalAlpha = 1;
     for (const b of B) {
@@ -118,7 +123,7 @@
     const outro = SEG[SEG.length - 1], inOut = t >= outro.start;
     for (let i = 0; i < B.length; i++) {
       const b = B[i], el = logoEl[i]; if (t < b.t) { el.style.opacity = "0"; continue; }
-      const X = (b.px[0] + b.off[0] - x0) * s, Y = (b.px[1] + b.off[1] - y0) * s; const pop = backOut((t - b.t) / 0.55);
+      let X = (b.px[0] + b.off[0] - x0) * s, Y = (b.px[1] + b.off[1] - y0) * s; if (b === act) { const u = sm((t - act.t + 0.1) / 0.5); X += (aXs - X) * u; Y += (aYs - Y) * u; } const pop = backOut((t - b.t) / 0.55);
       const k = sm((t - b.end) / 0.6), isAct = b === act;
       let sc = Math.pow(D.VBASE / vw, 0.72) * b.sz * pop * (1 - 0.35 * k);
       let op = clamp01((t - b.t) / 0.08) * (1 - 0.6 * k);

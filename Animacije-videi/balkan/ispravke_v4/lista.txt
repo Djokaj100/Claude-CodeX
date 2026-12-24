@@ -1,0 +1,26 @@
+1. Imena gradova krupnija (trenutno 24/21/19 px -> oko 34/30/27 px), čitljiva, ne prevelika.
+2. Gde kadar stoji mirno: stalni lagani zoom in / zoom out (ken burns), da slika nikad ne stoji.
+3. Gore levo čip (zastava + ime države) veći: zastava 50 -> ~66 px, font 36 -> ~46 px.
+4. (0:42) Logo 'elan' na mapi malo veći (~+25%).
+5. (1:05) Avion Velis +10% i bolje postavljen: podignut iznad titla, malo levlje, ne uz desnu ivicu.
+6. (1:54) Krka: slika leka (Robexera) +15% i logo KRKA na mapi +15%.
+7. (2:15) Radenska flaša mnogo veća (~2x, visina ~420 px) i pomerena od ivice. Isto važi za sve uske flaše (Knjaz, Jelen, Nikšićko, Skopsko, Sarajevsko, Vranac, Maraschino) da se lepo vide.
+8. (2:37) Vegeta kesica veća (~1.6x) i bolje postavljena. Opšte pravilo za SVE proizvode: veći i pomereni od desne ivice ka unutra (desno ~140 px, iznad titla), da ne vise u ćošku.
+9. (3:14) Logo 'Cedevita' na mapi NE SME da prelazi preko crne kartice levo -> opšte pravilo: svaki logo brenda se gura desno da ne dira karticu (min 40 px razmaka). Cedevita tegla veća i bolje postavljena (kao #8).
+10. (3:58) Mira: logo 'Mira' na mapi veći (~+40%) i slika Frondi veća. Opšte: svi tanki/kurzivni logoi (Mira, Violeta, Vitaminka, Maraska, Kraš) +30–40% da se čitaju.
+11. (4:04) Vitaminka: logo veći (~+40%), tri proizvoda (sok, ajvar, kečap) veća i pomerena od desne ivice.
+12. (4:16) Dita: Arix deterdžent veći (~1.6x) i bolje postavljen, dalje od desne ivice.
+13. (4:32) Sarajevsko pivo: flaša MNOGO veća (~2.2x) i bolje postavljena, dalje od ivice.
+14. (6:29) Zastava: proizvodi (Fića) idu IZNAD crne kartice (veći z-index, ista pozicija) — opšte pravilo za sve proizvode. Logo 'ZASTAVA' veći (~+35%).
+15. (4:45) Bosnalijek: logo prelazi karticu -> pomeri desno; kutija leka veća.
+16. (4:57) Violeta: logo veći (kurziv), pelene veće i dalje od ivice.
+17. (5:16) Jelen: logo veći, flaša mnogo veća.
+18. (5:26) Hemofarm: slika logoa veća i dalje od ivice (ne preko granice/titla).
+19. (5:46) Nordeus: logo prelazi karticu -> pomeri desno.
+20. (6:01) Bambi: logo veći, Plazma veća i dalje od ivice.
+21. (6:16) Knjaz Miloš: flaša mnogo veća; tačka grada (crvena/žuta) ne sme da stoji preko logoa -> sakrij tačke gradova blizu aktivnog logoa.
+22. (6:38) Tigar: guma veća i dalje od ivice.
+23. (7:09) Nikšićko: flaša mnogo veća.
+24. (7:16) Njeguški pršut: logo prelazi karticu -> pomeri desno; pakovanje mnogo veće.
+25. (7:36) Plantaže: Vranac flaša mnogo veća.
+26. (7:54) Skopsko: flaša mnogo veća.
