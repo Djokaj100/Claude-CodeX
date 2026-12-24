@@ -99,8 +99,10 @@ for s in segs:
             if toks[j].startswith(trg) or toks[j].rstrip(".,!?") == trg.rstrip(".,!?"): tt = s["vo"] + ws[j][0]; q = j + 1; break
         if tt is None: tt = t_card + 0.6 + 0.5 * k
         fo = produkti.FOTO.get((s["z"], s["i"], k))
+        if not fo and produkti.SAMO_FOTO: continue
         sv = f'<img class="fo" src="assets/proizvodi/{fo}" />' if fo else produkti.svg(kind, col, lab, f'{s["n"]}_{k}')[0]
         parts.append(f'<div class="pi" id="p{s["n"]}_{k}">{sv}</div>'); prod_js.append(f'pin("#p{s["n"]}_{k}",{tt:.3f});'); POPS.append(tt)
+    if not parts: continue
     prod_html.append(f'<div class="pt" id="p{s["n"]}">{"".join(parts)}</div>'); prod_js.append(f'pout("#p{s["n"]}",{t_end:.3f});')
 # kartice brendova (levo) i naslovi zemalja
 cards = []; ttl = []; card_js = []; Z = {z["id"]: z for z in D["zemlje"]}
@@ -178,7 +180,7 @@ page = f'''<!doctype html>
   .pt {{ position: absolute; right: 64px; bottom: 150px; display: flex; align-items: flex-end; gap: 14px; pointer-events: none; }}
   .pi {{ opacity: 0; filter: drop-shadow(0 12px 16px rgba(0,0,0,.55)); }}
   .pi svg {{ width: auto; height: 255px; display: block; }}
-  .pi .fo {{ display: block; max-height: 250px; max-width: 470px; width: auto; height: auto; }}
+  .pi .fo {{ display: block; max-height: 290px; max-width: 400px; width: auto; height: auto; }}
   .rim {{ position: relative; width: 500px; height: 470px; }}
   .rl {{ position: absolute; left: 0; top: 0; width: 500px; height: 450px; opacity: 0; filter: drop-shadow(0 14px 18px rgba(0,0,0,.6)); }}
   .rl svg {{ width: 500px; height: auto; display: block; }}

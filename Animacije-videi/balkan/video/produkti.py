@@ -168,4 +168,12 @@ P = {
 }
 
 # Prave slike koje je poslao korisnik (isečene): (zemlja, brend, redni broj proizvoda) -> fajl u assets/proizvodi
-FOTO = {("SVN", 0, 0): "elan.png", ("SVN", 1, 0): "velis.png", ("SVN", 2, 0): "argeta.png", ("SVN", 3, 0): "akrapovic.png", ("SVN", 4, 0): "krka.png"}
+FOTO = {("SVN", 0, 0): "elan.png", ("SVN", 1, 0): "velis.png", ("SVN", 2, 0): "argeta.png", ("SVN", 3, 0): "akrapovic.png", ("SVN", 4, 0): "krka.png",
+        ("HRV", 0, 0): "vegeta.png", ("HRV", 2, 0): "bajadera.png", ("HRV", 3, 0): "cedevita.png", ("HRV", 4, 0): "sumamed.png", ("HRV", 5, 0): "maraschino.png",
+        ("BIH", 0, 0): "mira.png", ("BIH", 1, 0): "sok.png", ("BIH", 1, 1): "ajvar.png", ("BIH", 1, 2): "kecap.png", ("BIH", 2, 0): "dita.png",
+        ("BIH", 3, 0): "sarajevsko.png", ("BIH", 4, 0): "bosnalijek.png", ("BIH", 5, 0): "violeta.png",
+        ("SRB", 0, 0): "jelen.png", ("SRB", 1, 0): "hemofarm.png", ("SRB", 2, 0): "smoki.png", ("SRB", 2, 1): "bananica.png", ("SRB", 2, 2): "najlepse.png",
+        ("SRB", 4, 0): "plazma.png", ("SRB", 5, 0): "knjaz.png", ("SRB", 6, 0): "fica.png", ("SRB", 6, 1): "stojadin.png", ("SRB", 6, 2): "jugo.png", ("SRB", 7, 0): "tigar.png",
+        ("SVN", 5, 0): "sporet.png", ("SVN", 5, 1): "frizider.png", ("SVN", 6, 0): "radenska.png",
+        ("MNE", 1, 0): "niksicko.png", ("MNE", 2, 0): "prsut.png", ("MNE", 3, 0): "vranac.png", ("MKD", 0, 0): "skopsko.png"}
+SAMO_FOTO = True  # korisnik: gde nema prave slike, nema ni proizvoda
