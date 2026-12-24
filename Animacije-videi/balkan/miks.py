@@ -22,7 +22,7 @@ def put(buf, sig, t, g):
     a = int(t * R); b = min(n, a + len(sig))
     if a < n: buf[a:b] += sig[:b - a] * g
 for s in V["segs"]:
-    v = rd(f"glas3/{s['key']}.wav"); v = v / (np.abs(v).max() + 1e-6); put(vo, v, s["vo"], 0.85)
+    v = rd(f"glas4/{s['key']}.wav"); v = v / (np.abs(v).max() + 1e-6); put(vo, v, s["vo"], 0.85)
 # muzika se utiša ispod glasa (glatko)
 env = (np.abs(vo).max(1) > 0.01).astype(np.float32); env = uniform_filter1d(uniform_filter1d(env, int(0.25 * R)), int(0.6 * R))
 duck = 1.0 - 0.55 * np.clip(env * 1.6, 0, 1)
@@ -32,6 +32,7 @@ wh, pop = rd(fx + "whoosh-short.mp3"), rd(fx + "pop.mp3"); wh /= np.abs(wh).max(
 for s in V["segs"]:
     if s["kind"] in ("zemlja", "brend", "outro"): put(out, wh, s["start"] + 0.1, 0.16 if s["kind"] == "brend" else 0.3)
     if s["kind"] == "brend": put(out, pop, s["start"] + 1.05, 0.22)
+for tp in V.get("pops", []): put(out, pop, tp, 0.12)
 fo = int(3 * R); out[-fo:] *= np.linspace(1, 0, fo)[:, None]; fi = int(1.5 * R); out[:fi] *= np.linspace(0, 1, fi)[:, None]
 pk = np.abs(out).max(); out = np.tanh(out / pk * 1.2) * 0.9 if pk > 0.95 else out
 sf.write("video/assets/zvuk/final.wav", out, R); print("ok", round(len(out) / R, 1), "peak", round(float(pk), 2))

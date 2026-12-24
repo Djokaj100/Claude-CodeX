@@ -11,7 +11,7 @@ for z in d["zemlje"]:
 P.append(("outro", d["outro"]))
 def wav(src, k):
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", src, "-ar", "44100", "-ac", "1", f"{OUT}/{k}.wav"], check=True)
-FIX = {"Electro": "Електро", "Hisense": "Хајсенс", "BMW": "Бе-ем-ве", "SCX": "Ес-це-икс", "Eleven": "Илевен", "Nordeus": "Нордеус", "Štada": "Штада", "Bartl": "Бартл"}
+FIX = {"Electro": "Електро", "Hisense": "Хајсенс", "BMW": "Бе-ем-ве", "SCX": "Ес-це-икс", "Eleven": "Илевен", "Nordeus": "Нордеус", "Štada": "Штада", "Bartl": "Бартл", "Hercegovina": "Хе́рцеговина", "Hercegovini": "Хе́рцеговини", "Požarevca": "По́жаревца", "mineralna": "ми́нерална", "Zastava": "За́става", "Kragujevcu": "Кра́гујевцу"}
 def srcir(t):
     sys.path.insert(0, H); from glas import cir
     out = []

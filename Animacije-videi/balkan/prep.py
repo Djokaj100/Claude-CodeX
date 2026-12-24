@@ -50,12 +50,17 @@ mask = Image.new("L", (w, h), 0); dr = ImageDraw.Draw(mask)
 for r in C: dr.polygon([tuple(p) for p in r], fill=255)
 mask = mask.filter(ImageFilter.GaussianBlur(6))
 out = np.zeros((h, w, 3), np.uint8); estA = np.asarray(estF); maskA = np.asarray(mask)
+OVJ = json.load(open("sat_siri/mozaik.json")); onx, ony = -OVJ["ox"] // 4, -OVJ["oy"] // 4; BIG = np.load("sat_siri/mozaik.npy", mmap_mode="r")
+def bigrows(r0, r1):
+    a = np.asarray(BIG[:, ony + r0 // 4: ony + (r1 + 3) // 4, onx: onx + (w + 3) // 4]).astype(np.float32) / 255.0
+    a = np.moveaxis(a, 0, -1); a = np.repeat(np.repeat(a, 4, 0), 4, 1)[: r1 - r0, : w]
+    return np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(2))).astype(np.float32) / 255.0
 for r0 in range(0, h, 1024):
     r1 = min(h, r0 + 1024); img = np.moveaxis(np.asarray(raw[:, r0:r1]), 0, -1).astype(np.float32) / 255.0
-    e = estA[r0:r1].astype(np.float32) / 255.0; v = (img.sum(2, keepdims=True) > 0.02); img = np.where(v, img, np.array([0.07, 0.11, 0.17], np.float32))
+    e = estA[r0:r1].astype(np.float32) / 255.0; v = (img.sum(2, keepdims=True) > 0.02); bg = bigrows(r0, r1); vb = bg.sum(2, keepdims=True) > 0.02; img = np.where(v, img, np.where(vb, bg, np.array([0.07, 0.11, 0.17], np.float32)))
     img = np.power(np.clip(img * 1.08, 0, 1), 0.82); g = img.mean(2, keepdims=True); img = np.clip(g + (img - g) * 1.32, 0, 1)
     mk = maskA[r0:r1, :, None].astype(np.float32) / 255.0; g = img.mean(2, keepdims=True)
-    nv = np.array([0.06, 0.09, 0.14], np.float32); o = img * mk + (nv * 0.72 + g * 0.3) * (1 - mk); out[r0:r1] = (np.clip(o, 0, 1) * 255).astype(np.uint8)
+    o = img * mk + (g * 0.4 + img * 0.6) * 0.55 * (1 - mk); out[r0:r1] = (np.clip(o, 0, 1) * 255).astype(np.uint8)
 del estA, estF
 T = CFG.get("tile", 2048); F = CFG.get("F", 1.0); os.makedirs("video/assets/tiles", exist_ok=True); tl = []
 for r in range(0, h, T):
