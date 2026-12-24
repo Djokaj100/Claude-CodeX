@@ -1,0 +1,87 @@
+{
+ "codes": [
+  "FRA"
+ ],
+ "tol": 6,
+ "view": 2000,
+ "slot": 0.85,
+ "fit": 0.86,
+ "title_fs": 70,
+ "nh": 1,
+ "hook_view": 950,
+ "flag_html": "<span id=\"zastava\" style=\"display:inline-flex\"><i style=\"flex:1;height:100%;background:#0055a4\"></i><i style=\"flex:1;height:100%;background:#fff\"></i><i style=\"flex:1;height:100%;background:#ef4135\"></i></span>",
+ "hook_idx": [
+  3
+ ],
+ "cnt": 490,
+ "ppl": "KM/H",
+ "sp": [
+  [
+   "Najbrži",
+   "y",
+   0
+  ],
+  [
+   "automobil",
+   "",
+   1
+  ],
+  [
+   "na svetu",
+   "",
+   2
+  ],
+  [
+   "ide",
+   "",
+   4
+  ],
+  [
+   "490 km/h",
+   "y",
+   5
+  ]
+ ],
+ "bra": [
+  0,
+  2
+ ],
+ "spb": [
+  [
+   "Ime mu je",
+   "",
+   0
+  ],
+  [
+   "Bugati",
+   "y",
+   3
+  ],
+  [
+   "i pravi se",
+   "",
+   4
+  ],
+  [
+   "ovde!",
+   "y",
+   7
+  ]
+ ],
+ "brb": [
+  0,
+  1
+ ],
+ "nije_html": "I TO <span class=\"y\">NIJE</span><br>SVE...",
+ "title": "Napravljeno u <span class=\"y\">Francuskoj</span>",
+ "pit": "Koji brend smo<br><span class=\"y\">zaboravili?</span>",
+ "zoom_from_h1": true,
+ "hk_fs": 112,
+ "cnt_from": 4,
+ "bbox": [
+  -6,
+  41,
+  10,
+  52
+ ]
+}

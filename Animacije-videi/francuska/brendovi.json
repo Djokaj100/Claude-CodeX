@@ -1,0 +1,86 @@
+[
+ {
+  "name": "Bugatti",
+  "lat": 48.5425,
+  "lon": 7.4917,
+  "cir": "Бугати",
+  "off": [
+   0,
+   110
+  ],
+  "sz": 0.6,
+  "logo": "<span style=\"font:800 74px Montserrat;color:#fff;background:#c8102e;padding:6px 40px 12px;border-radius:60px;border:5px solid #fff;letter-spacing:5px\">BUGATTI</span>"
+ },
+ {
+  "name": "Louis Vuitton",
+  "lat": 48.8566,
+  "lon": 2.3022,
+  "cir": "Луј Витон",
+  "off": [
+   -60,
+   -150
+  ],
+  "sz": 0.85,
+  "logo": "<span style=\"font:600 60px 'Playfair Display';color:#f1e2bf;background:#5a3b22;padding:6px 30px 12px;border-radius:12px;border:4px solid #f1e2bf;letter-spacing:5px\">LOUIS VUITTON</span>"
+ },
+ {
+  "name": "Chanel",
+  "lat": 48.8675,
+  "lon": 2.329,
+  "cir": "Шанел",
+  "off": [
+   60,
+   150
+  ],
+  "sz": 0.85,
+  "logo": "<span style=\"font:800 66px Montserrat;color:#fff;background:#000;padding:6px 34px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:14px\">CHANEL</span>"
+ },
+ {
+  "name": "Peugeot",
+  "lat": 47.5089,
+  "lon": 6.8283,
+  "cir": "Пежо",
+  "off": [
+   0,
+   -120
+  ],
+  "sz": 0.85,
+  "logo": "<span style=\"font:800 68px Montserrat;color:#fff;background:#14213d;padding:6px 32px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:6px\">PEUGEOT</span>"
+ },
+ {
+  "name": "Michelin",
+  "lat": 45.7797,
+  "lon": 3.0863,
+  "cir": "Мишлен",
+  "off": [
+   0,
+   -120
+  ],
+  "sz": 0.85,
+  "logo": "<span style=\"font:italic 900 70px Montserrat;color:#27509b;background:#fce500;padding:4px 32px 10px;border-radius:12px;border:4px solid #27509b;letter-spacing:2px\">MICHELIN</span>"
+ },
+ {
+  "name": "Airbus",
+  "lat": 43.6293,
+  "lon": 1.3638,
+  "cir": "Ербас",
+  "off": [
+   0,
+   -120
+  ],
+  "sz": 0.85,
+  "logo": "<span style=\"font:800 70px Montserrat;color:#fff;background:#00205b;padding:6px 34px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:6px\">AIRBUS</span>"
+ },
+ {
+  "name": "Hennessy",
+  "lat": 45.6953,
+  "lon": -0.3287,
+  "cir": "Хенеси",
+  "off": [
+   0,
+   -120
+  ],
+  "sz": 0.85,
+  "logo": "<span style=\"font:italic 700 70px 'Playfair Display';color:#f3d27a;background:#111;padding:2px 32px 12px;border-radius:12px;border:4px solid #f3d27a;letter-spacing:2px\">Hennessy</span>"
+ }
+]
