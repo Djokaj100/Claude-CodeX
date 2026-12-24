@@ -4,7 +4,7 @@ from faster_whisper import WhisperModel
 V = sys.argv[1]; H = os.path.dirname(os.path.abspath(__file__)); SRC = f"{H}/glas_st/{V}"; OUT = f"{H}/glas_st_{V}"; os.makedirs(OUT, exist_ok=True)
 TX = {"h1": "Najbrži automobil na svetu ide 490 km na sat.", "h2": "Ime mu je Bugati, i pravi se ovde!",
       "nije": "I to nije sve!", "naslov": "Napravljeno u Francuskoj!", "kraj": "Koji brend smo zaboravili?"}
-FX = ("atempo=1.0," if V in ("fish", "adam", "adam2", "adam3", "adam4") else "atempo=1.12,") + "highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=150:makeup=1.5"
+FX = ("atempo=1.0," if V in ("fish", "adam", "adam2", "adam3", "adam4", "adam5") else "atempo=1.12,") + "highpass=f=70,acompressor=threshold=-22dB:ratio=2.5:attack=10:release=150:makeup=1.5"
 for f in sorted(glob.glob(f"{SRC}/*.wav")):
     k = os.path.basename(f)[:-4]
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", f, "-af", FX, "-ar", "44100", "-ac", "1", f"{OUT}/{k}.wav"], check=True)

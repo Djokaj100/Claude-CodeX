@@ -1,16 +1,16 @@
 # ElevenLabs (eleven_v4, srpski, glas Adam): rečenice + imena brendova -> glas_st/adam/*.wav. Ključ dodaje proksi okruženja.
 import json, os, ssl, subprocess, urllib.request, time
-H = os.path.dirname(os.path.abspath(__file__)); OUT = f"{H}/glas_st/adam4"; os.makedirs(OUT, exist_ok=True)
+H = os.path.dirname(os.path.abspath(__file__)); OUT = f"{H}/glas_st/adam5"; os.makedirs(OUT, exist_ok=True)
 VID = "pNInz6obpgDQGcFmaJgB"; CA = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
 B = json.load(open(f"{H}/brendovi.json"))
 # ćirilica: srpski model je tada izgovara prirodnije (bez engleskog naglaska na imenima)
-IM = [b["cir"] for b in B]
-T = [("h1", "Најбржи аутомобил на свету иде четиристо деведесет километара на сат."), ("h2", "Име му је Бугати, и прави се овде!"),
-     ("nije", "И то није све!"), ("naslov", "Направљено у Француској!"), ("kraj", "Који бренд смо заборавили?")]
+IM = ["Bugati", "Luj Viton", "Šanel", "Pežo", "Mišlen", "Erbas", "Henesi"]
+T = [("h1", "Najbrži automobil na svetu ide četiristo devedeset kilometara na sat."), ("h2", "Ime mu je Bugati, i pravi se ovde!"),
+     ("nije", "I to nije sve!"), ("naslov", "Napravljeno u Francuskoj!"), ("kraj", "Koji brend smo zaboravili?")]
 T += [(f"g{i:02d}", IM[i] + "!") for i in range(len(B))]
 for k, t in T:
     if os.path.exists(f"{OUT}/{k}.wav"): continue
-    body = {"text": t, "model_id": "eleven_v4", "language_code": "sr", "voice_settings": {"stability": 0.6, "similarity_boost": 0.8, "style": 0.2, "speed": 1.12 if k[0] != "g" else 1.18}}
+    body = {"text": t, "model_id": "eleven_v3", "language_code": "sr", "voice_settings": {"stability": 0.6, "similarity_boost": 0.8, "style": 0.15, "speed": 1.05 if k[0] != "g" else 1.12}}
     rq = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VID}?output_format=mp3_44100_128", data=json.dumps(body).encode(),
                                 headers={"xi-api-key": "dummy", "Content-Type": "application/json"})
     for i in range(4):
