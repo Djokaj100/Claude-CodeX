@@ -77,3 +77,8 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   - „gubi kod Slivnice": tačka SLIVNICA + blesak/udarac; srpska strelica se lomi i bledi, debela zelena bugarska strelica gura nazad do Pirota. Strelice se ne preklapaju.
   - Kartica SRPSKO-BUGARSKI RAT · 1885. i polaroid bitke kod Slivnice (slika sa Commons).
   - Strelice i tačka nestanu pre sledeće rečenice (Krit 1898).
+20. Prvi balkanski rat 1912 (3:25–3:35) — isto kao 19, prava scena rata:
+  - Kamera dovoljno široka da su u kadru sve četiri saveznice i ceo osmanski Balkan (centar ~21.8°E 41.6°N, šira slika); kartica ne sme da pokrije Crnu Goru (kartica gde nema akcije ili kamera pomerena).
+  - Četiri debele strelice, svaka u boji svoje zastave, krenu jedna za drugom na reč te države (Crna Gora → Skadar, Srbija → Kosovo/Skoplje, Bugarska → Jedrene/Trakija, Grčka → Solun). Nijedna strelica ne izlazi iz kadra niti ide u zonu titlova; ukršteni mačevi na vrhu.
+  - Osmanska teritorija se posle toga smooth povlači (razlivanje) ka Istanbulu.
+  - ISTO PRAVILO ZA SVE RATOVE u videu: 1876 (Srbija i Crna Gora + Rusija), 1885 (vidi 19), 1912, 1913 (Drugi balkanski), 1915 (povlačenje preko Albanije), 1941 (Aprilski rat) — svaki rat dobija ovakvu scenu: široka kamera, debele strelice koje se vide cele, mačevi, kartica koja ništa ne pokriva.
