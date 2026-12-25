@@ -23,3 +23,32 @@
    - češće male promene kadra (zum/pomeranje) da slika stalno živi
    - muzika malo energičnija, efekti tačno na udarce
    Video će biti ~10–15 s kraći, bez gubitka teksta.
+8. CEO VIDEO ŽIV + GLATKO PREUZIMANJE TERITORIJA
+   Stil: kad neko uzme teritoriju, njegova zastava/boja se GLATKO „razliva“ preko osvojenog dela
+   (iz pravca odakle dolazi, ~1–2 s), a gubitnik se isto glatko povlači. Nema više skokova.
+   Ustanci: Srbija se širi iz Orašca (1804) korak po korak (Beograd, Šumadija, Smederevo...),
+   1813 se glatko povlači nazad i nestaje; 1815 iz Takova kreće ponovo. Isto za grčki ustanak
+   (Peloponez), hercegovački 1875, i ratove (Balkanski ratovi: strelice napada + razlivanje).
+   Mrtvi delovi pronađeni analizom (≥3 s bez promene slike, ukupno ~107 s od 8 min):
+   0:05–0:14 uvod „nestala dva carstva…“ (ispravka 6)
+   0:14–0:18 „svaku godinu od 1800 do danas“ → brzi time-lapse u malom + naslov
+   0:18–0:26 „ceo Balkan u rukama Osmanskog carstva“ → osmanska zastava se razliva od Bosne do Grčke, puls granica
+   1:03–1:07 „Miloš Obrenović diže drugi ustanak“ → razlivanje iz Takova
+   1:11–1:16 „Bečki kongres daje Habzburzima Dalmaciju…“ → habzburška zastava preuzima obalu jug-sever
+   1:23–1:26 grčki rat 10 godina → plamen/puls na Peloponezu, ikonice Britanija/Francuska/Rusija
+   2:25–2:29 „u Hercegovini izbija ustanak“ → crveni puls i širenje iz Nevesinja
+   2:42–2:45 „Crna Gora i Rumunija potpuno nezavisne“ → obe pulsiraju, zastave iskaču, kruna
+   3:06–3:13 ujedinjenje Bugarske, Slivnica → Rumelija se stapa sa Bugarskom, strelica srpskog napada i povlačenja
+   3:15–3:18 Krit autonomija → zum na Krit, nova zastava
+   3:31–3:36 Balkanski savez napada → 4 strelice napada, teritorije se razlivaju
+   3:47–3:54 2. balkanski rat → Bugarska strelice, pa gubi (povlačenje)
+   4:10–4:14 Sarajevo atentat → zum na Sarajevo, marker, „28.6.1914.“
+   4:18–4:21 povlačenje preko Albanije → animirana putanja preko Albanije do Krfa
+   4:44–4:49 nestaje Osmansko carstvo → osmanska zastava se raspada, Turska se pojavljuje
+   5:27–5:36 podela Jugoslavije 1941 → svaki okupator se razliva redom kako ga narator kaže
+   5:57–6:01 Istra, Zadar → razlivanje jugoslovenske zastave preko Istre
+   6:08–6:14 Trst se deli → animirana linija podele, dva dela se boje
+   7:04–7:08 Jugoslavija nestaje 2003 → stara zastava se menja u SCG
+   7:16–7:19 „Srbija je opet sama“ → Crna Gora se odvaja glatko, srpska zastava pulsira
+   7:44–7:54 outro → spor zum-out + time-lapse cele istorije u pozadini
+   Pravilo: nigde ≥3 s bez promene na ekranu.
