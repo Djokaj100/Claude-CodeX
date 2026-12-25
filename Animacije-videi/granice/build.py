@@ -125,8 +125,8 @@ def page(pi, T0, T1):
     ticks = "".join(f'<div class="tk" style="left:{(y - 1800) / 225 * 100:.2f}%">{y}</div>' for y in (1800, 1850, 1900, 1950, 2000))
     H_.append(f'<div id="god"><b id="god_n">1800</b><span>GODINA</span></div><div id="tr"><div id="tr_f"></div><div id="tr_m"></div>{ticks}</div>')
     for i, c in enumerate(CARDS):
-        if not inw(c["t"], c["t"] + 4): continue
         nx = next((q["t"] for q in CARDS[i + 1:]), DUR); b = min(c["t"] + (4.2 if c["big"] else 3.4), nx - 0.15)
+        if b <= T0 + 0.05 or c["t"] >= T1: continue
         H_.append(f'<div class="kt{" big" if c["big"] else ""}" id="k{i}"><div>{html.escape(c["a"])}<small>{html.escape(c["b"])}</small></div></div>')
         JS.append(f'tl.fromTo("#k{i}",{{opacity:0,x:{0 if c["big"] else -70},scale:{1.25 if c["big"] else 1}}},{{opacity:1,x:0,scale:1,duration:0.4,ease:"back.out(2)",immediateRender:false}},{L(c["t"] - 0.05)}); tl.to("#k{i}",{{opacity:0,x:{0 if c["big"] else -50},duration:0.3}},{L(b)});')
         if c["big"]: JS.append(f'tl.fromTo("#blic",{{opacity:0.35}},{{opacity:0,duration:0.3,immediateRender:false}},{L(c["t"] - 0.05)});')
