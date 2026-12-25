@@ -1,0 +1,24 @@
+html,body{margin:0;background:#0b1a2a}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0b1a2a;font-family:"Open Sans",sans-serif}
+#mapa{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#vin{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 58%,rgba(0,0,0,.55) 100%);pointer-events:none;z-index:3}
+#scn{position:absolute;inset:0;z-index:5}
+#god{position:absolute;left:44px;top:30px;z-index:30;background:rgba(10,14,20,.82);border-radius:18px;padding:6px 30px 10px;border-left:10px solid #ffd21f;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#god b{display:block;font:400 128px Anton;color:#ffd21f;line-height:1.02;letter-spacing:3px;font-variant-numeric:tabular-nums;text-shadow:0 6px 20px rgba(0,0,0,.6)}
+#god span{display:block;font:800 19px Montserrat;color:#dfe7ef;letter-spacing:6px;margin-top:-4px}
+#tr{position:absolute;left:400px;top:62px;width:1120px;height:10px;border-radius:5px;background:rgba(255,255,255,.18);z-index:30}
+#tr_f{position:absolute;left:0;top:0;width:100%;height:10px;border-radius:5px;background:linear-gradient(90deg,#ffd21f,#ff7a1f);transform-origin:0 50%;transform:scaleX(0)}
+#tr_m{position:absolute;top:-9px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(255,210,31,.35),0 4px 10px rgba(0,0,0,.5)}
+.tk{position:absolute;top:22px;transform:translateX(-50%);font:700 17px Montserrat;color:rgba(255,255,255,.75);text-shadow:0 2px 6px #000}
+.kt{position:absolute;left:44px;top:250px;opacity:0;z-index:25;max-width:760px}
+.kt div{display:inline-block;background:rgba(14,16,20,.9);color:#fff;font:900 50px Montserrat;letter-spacing:1px;padding:14px 30px 16px;border-radius:14px;border-left:10px solid #e3262f;box-shadow:0 14px 36px rgba(0,0,0,.55);line-height:1.08}
+.kt div small{display:block;font:800 22px Montserrat;color:#ffd21f;letter-spacing:4px;margin-top:6px}
+.kt.big{left:0;top:330px;width:1920px;max-width:none;text-align:center}
+.kt.big div{font-size:104px;border-left:none;border-bottom:10px solid #ffd21f;padding:22px 60px 26px}
+.kt.big div small{font-size:40px;letter-spacing:10px;color:#ffd21f}
+.cap{position:absolute;left:0;bottom:46px;width:1920px;text-align:center;font:800 44px "Open Sans";color:#fff;opacity:0;text-shadow:0 4px 14px rgba(0,0,0,.85),0 0 3px rgba(0,0,0,.8);z-index:60}
+.cap span.on{color:#ffd21f}
+#atr{position:absolute;right:22px;bottom:12px;font:600 14px "Open Sans";color:rgba(255,255,255,.6);z-index:65;text-shadow:0 1px 3px #000}
+#blic{position:absolute;inset:0;background:#fff;opacity:0;z-index:70}
+#kraj{position:absolute;left:0;top:300px;width:1920px;text-align:center;font:900 96px Montserrat;color:#fff;opacity:0;z-index:46;text-shadow:0 8px 30px rgba(0,0,0,.85)}
+#kraj b{color:#ffd21f} #kraj div{font:800 36px Montserrat;letter-spacing:10px;color:#dfe7ef;margin-top:14px}
