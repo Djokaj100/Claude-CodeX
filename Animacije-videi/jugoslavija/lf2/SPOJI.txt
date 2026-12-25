@@ -1,0 +1,2 @@
+Spajanje videa iz delova:
+  cat fabrike_jugoslavije_v2.mp4.part0* > fabrike_jugoslavije_v2.mp4
