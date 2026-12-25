@@ -22,3 +22,6 @@ html,body{margin:0;background:#0b1a2a}
 #blic{position:absolute;inset:0;background:#fff;opacity:0;z-index:70}
 #kraj{position:absolute;left:0;top:300px;width:1920px;text-align:center;font:900 96px Montserrat;color:#fff;opacity:0;z-index:46;text-shadow:0 8px 30px rgba(0,0,0,.85)}
 #kraj b{color:#ffd21f} #kraj div{font:800 36px Montserrat;letter-spacing:10px;color:#dfe7ef;margin-top:14px}
+#brn{position:absolute;right:44px;top:120px;z-index:30;background:rgba(10,14,20,.82);border-radius:18px;padding:6px 30px 10px;border-right:10px solid #ffd21f;text-align:right;opacity:0;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#brn b{display:block;font:400 110px Anton;color:#ffd21f;line-height:1.02}
+#brn span{display:block;font:800 19px Montserrat;color:#dfe7ef;letter-spacing:5px;margin-top:-2px}

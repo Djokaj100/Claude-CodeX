@@ -11,7 +11,7 @@ nm = lambda x: x / (np.abs(x).max() + 1e-6)
 J = "/root/Animacije-videi/jugoslavija"; M = [nm(rd(f"{J}/muz{i}.wav")) for i in (1, 2)]; xf = int(2.5 * R); body = M[0][:-int(0.5 * R)]; i = 1
 while len(body) < n + R:
     seg = M[i % 2][int(1.0 * R):-int(0.5 * R)]; f = np.linspace(0, 1, xf)[:, None]; body = np.concatenate([body[:-xf], body[-xf:] * (1 - f) + seg[:xf] * f, seg[xf:]]); i += 1
-mus = body[:n] * 0.30; vo = np.zeros((n, 2), np.float32); fx = np.zeros((n, 2), np.float32)
+mus = body[:n] * 0.34; vo = np.zeros((n, 2), np.float32); fx = np.zeros((n, 2), np.float32)
 def put(b, s, t, g):
     a = int(t * R); e = min(n, a + len(s))
     if 0 <= a < n: b[a:e] += s[:e - a] * g
@@ -23,6 +23,16 @@ wh, whc, imp, clk, rise = L("whoosh.mp3"), L("whoosh-cinematic.mp3"), L("impact-
 for c in V["CARDS"]:
     if c["big"]: put(fx, rise[-int(1.2 * R):], c["t"] - 1.2, 0.3); put(fx, imp, c["t"], 0.5)
     else: put(fx, whc, c["t"] - 0.25, 0.32); put(fx, imp, c["t"], 0.22)
+# prelazi, iskakanje, duhovi, strelice, isticanja
+pop, whs, crack = L("pop.mp3"), L("whoosh-short.mp3"), nm(rd(S + "crack.wav"))
+for t, d, md in V["EVS"]:
+    if d >= 1.0: put(fx, wh, t - 0.1, 0.16)
+for p in V["POPS"]:
+    n_ = len(p["k"]); sp = max(0.5, p["e"] - p["t"] - 0.35)
+    for i in range(n_): put(fx, pop, p["t"] + i * sp / n_, 0.30)
+for t, e in V["GH"]: put(fx, whc, t - 0.2, 0.3); put(fx, crack, e, 0.35); put(fx, imp, e, 0.35)
+for (t,) in V["ARS"]: put(fx, whs, t, 0.22)
+for (t,) in V["HLS"]: put(fx, rise[-int(0.6 * R):], t - 0.3, 0.12)
 # tik po godini (samo kad brojač ide sporije od ~8 godina u sekundi)
 last = -1
 for t, y in V["YEARS"]:

@@ -20,11 +20,11 @@ def lin(r):
     if n == "Condominium of Bosnia and Herzegovina" or n == "Austro-Hungarian occupation of Bosnia": return "hb"
     if n == "Kingdom of Hungary": return "hb" if s < "1900" else "hu"
     if "Hungar" in n: return "hu"
-    if n in ("Principality of Serbia", "Kingdom of Serbia", "Serbia", "Territory of the Military Commander in Serbia", "Serbia and Montenegro") or (n == "Yugoslavia" and s >= "1992-04-27"): return "rs"
+    if n in ("Revolutionary Serbia", "Principality of Serbia", "Kingdom of Serbia", "Serbia", "Territory of the Military Commander in Serbia", "Serbia and Montenegro") or (n == "Yugoslavia" and s >= "1992-04-27"): return "rs"
     if n == "Voivodeship of Serbia and Banat of Temes": return "vo"
     if "Montenegro" in n: return "me"
     if "Yugoslavia" in n or "Serbs, Croats" in n or "Slovenes, Croats" in n: return "yu"
-    if n in ("Kingdom of Greece", "Greece"): return "gr"
+    if n in ("Kingdom of Greece", "Greece", "Greek Revolution"): return "gr"
     if n == "Cretan State": return "kr"
     if "Bulgaria" in n: return "bg"
     if n == "Eastern Rumelia": return "er"
@@ -43,7 +43,7 @@ def lin(r):
     if any(k in n for k in ("German", "Bavaria", "Germany")): return "de"
     if any(k in n for k in ("Fiume", "Trieste", "Allied Military")): return "ft"
     return "xx"   # Italija, Češka, Poljska, Malta... (sivo, bez natpisa)
-LAB = {"Ottoman Empire": "OSMANSKO CARSTVO", "State of Turkey": "TURSKA", "Turkey": "TURSKA", "Türkiye": "TURSKA", "Austrian Empire": "AUSTRIJSKO CARSTVO",
+LAB = {"Revolutionary Serbia": "USTANIČKA SRBIJA", "Greek Revolution": "GRČKA · USTANAK", "Ottoman Empire": "OSMANSKO CARSTVO", "State of Turkey": "TURSKA", "Turkey": "TURSKA", "Türkiye": "TURSKA", "Austrian Empire": "AUSTRIJSKO CARSTVO",
  "Holy Roman Empire": "SVETO RIMSKO CARSTVO", "Kingdom of Slavonia": "SLAVONIJA", "Military Frontier": "VOJNA KRAJINA", "Transylvania": "TRANSILVANIJA",
  "Austria-Hungary": "AUSTROUGARSKA", "Austria": "AUSTRIJA", "Principality of Serbia": "KNEŽEVINA SRBIJA", "Kingdom of Serbia": "KRALJEVINA SRBIJA", "Serbia": "SRBIJA",
  "Territory of the Military Commander in Serbia": "SRBIJA · NEMAČKA UPRAVA", "Serbia and Montenegro": "SRBIJA I CRNA GORA", "Voivodeship of Serbia and Banat of Temes": "VOJVODSTVO SRBIJA",
@@ -79,6 +79,35 @@ ALL = json.load(open("geo.json")) + json.load(open("zakrpe.json"))
 NE = json.load(open("izvori/ne/land.geojson"))
 LAND = unary_union([shape(f["geometry"]).buffer(0) for f in NE["features"] if shape(f["geometry"]).intersects(box(7, 32.5, 35.5, 51))]).intersection(box(7, 32.5, 35.5, 51)).buffer(0.003)
 FOC2 = box(11.5, 39.2, 31.5, 46.4)
+# --- dodati zapisi: ustanička Srbija, Kneževina pre 1833, grčki ustanak; Kosovo u sastavu Srbije ---
+from shapely.geometry import Polygon as _P
+_byid = {str(r["id"]): r for r in ALL}
+P33 = shape(_byid["2952970"]["geom"]).buffer(0)
+PASA = P33.intersection(_P([(18.8, 45.3), (21.75, 45.3), (21.75, 43.95), (21.25, 43.55), (20.0, 43.55), (19.35, 44.0), (18.8, 44.4)])).buffer(0)
+GR32 = shape(_byid["2923268"]["geom"]).buffer(0)
+def _add(i, name, geom, s, e, lvl=3): ALL.append({"id": i, "name": name, "geom": mapping(geom), "start": s, "end": e, "lvl": lvl})
+_add("rv1", "Revolutionary Serbia", PASA, "1804-02-15", "1807-01-01"); _add("rv2", "Revolutionary Serbia", P33, "1807-01-01", "1813-10-01")
+_add("rv3", "Principality of Serbia", PASA, "1815-04-23", "1833-01-01")
+_add("gr0", "Greek Revolution", GR32, "1821-03-25", "1830-02-03"); _add("gr1", "Kingdom of Greece", GR32, "1830-02-03", "1832-05-07")
+_k = _byid["2692863"]; _s = _byid["2692860"]; _s["geom"] = mapping(unary_union([shape(_s["geom"]).buffer(0), shape(_k["geom"]).buffer(0)]).buffer(0.002).buffer(-0.002)); ALL.remove(_k)
+_byid["2692989"]["start"] = "2006-06-03"
+for _i, _k, _v in (("2746681", "start", "1913-05-30"), ("2692716", "end", "1913-05-30"), ("2692585", "start", "1913-05-30"), ("2692556", "end", "1913-05-30"),
+                   ("2747831", "end", "1941-04-18"), ("2692357", "start", "1941-04-18")): _byid[_i][_k] = _v
+BALK = _P([(13.25, 46.6), (14.6, 46.42), (16.1, 46.86), (16.6, 47.5), (17.1, 48.05), (18.8, 48.1), (20.5, 48.55), (22.9, 48.65), (24.9, 48.2), (26.6, 48.5), (27.7, 48.45),
+  (29.2, 47.5), (29.9, 46.6), (30.4, 45.9), (30.1, 45.0), (30.6, 41.6), (30.9, 39.0), (29.8, 35.6), (29.0, 33.0), (19.4, 33.0), (18.9, 39.3), (19.0, 40.6), (17.9, 41.9), (16.2, 42.9), (14.6, 43.9), (12.9, 45.3), (13.35, 45.75)])
+def fk(L, lb, s):
+    if L == "os": return "tr"
+    if L == "hb": return "at" if lb == "AUSTRIJA" and s >= "1918-11" else "hbk"
+    if L == "rs": return "srj" if lb in ("SR JUGOSLAVIJA", "SRBIJA I CRNA GORA") else ("rs" if s >= "2006" else "rs0")
+    if L == "vo": return "rs0"
+    if L == "me": return "me" if s >= "2006" else ("me0" if s < "1878" else "me1")
+    if L == "yu": return "yu2" if s >= "1944-10" else "yu1"
+    if L == "ro": return "wal" if lb == "VLAŠKA" else ("mol" if lb == "MOLDAVIJA" else "ro")
+    if L == "ru": return "su" if lb == "SSSR" else ("ua" if lb == "UKRAJINA" else "ru")
+    if L == "ft": return "fiu" if lb == "RIJEKA" else "tst"
+    if L in ("xx", "it"): return "it" if "ITALIJA" in lb or L == "it" else None
+    if L == "de": return None
+    return {"gr": "gr", "kr": "kr", "bg": "bg", "er": "er", "al": "al", "ndh": "ndh", "hr": "hr", "si": "si", "ba": "ba", "mk": "mk", "md": "md", "du": "du", "jo": "jo", "fr": "fr"}.get(L)
 for r in ALL:
     r["geom"] = mapping(shape(r["geom"]).buffer(0).intersection(LAND).simplify(0.004, preserve_topology=True))
 for r in ALL:
@@ -90,19 +119,22 @@ for r in ALL:
         if q.area < 0.0004: continue
         rings.append(ring(q.exterior.coords)); rings += [ring(h.coords) for h in q.interiors if len(h.coords) > 3]
     if not rings: continue
-    f = g.intersection(FOC2)
-    if f.is_empty or f.area < 0.25 * g.intersection(FOC).area: f = g.intersection(FOC)
-    an = None; ar = 0
+    gm = g.intersection(BALK)
+    f = gm.intersection(FOC2)
+    if f.is_empty or f.area < 0.25 * gm.intersection(FOC).area: f = gm.intersection(FOC)
+    an = None; ar = 0; fb = None
     if not f.is_empty:
         big = max([f] if f.geom_type == "Polygon" else [q for q in getattr(f, "geoms", []) if q.geom_type == "Polygon"], key=lambda q: q.area, default=None)
         if big is not None:
             # tačka natpisa: najdublja tačka (najdalje od ivice) na grubom uzorku
             from shapely.ops import polylabel
             pl = polylabel(big, tolerance=0.05); an = [round(v, 1) for v in px(pl.x, pl.y)]; ar = big.area
+            bx = big.bounds; p0, p1 = px(bx[0], bx[3]), px(bx[2], bx[1]); fb = [round(p0[0], 1), round(p0[1], 1), round(p1[0], 1), round(p1[1], 1)]
     s = r["start"]; e = r["end"]
     s = s + "-01-01" if len(s) == 4 else s + "-01" if len(s) == 7 else s
     e = "2100-01-01" if e == "9999" else (e + "-01-01" if len(e) == 4 else e + "-01" if len(e) == 7 else e)
-    OUT.append({"id": str(r["id"]), "lvl": r["lvl"], "L": L, "lab": lb, "s": s, "e": e, "R": rings, "an": an, "ar": round(ar, 3), "p": 1 if r.get("patch") else 0})
+    OUT.append({"id": str(r["id"]), "lvl": r["lvl"], "L": L, "lab": lb, "s": s, "e": e, "R": rings, "an": an, "ar": round(ar, 3), "p": 1 if r.get("patch") else 0, "fk": fk(L, lb, s), "fb": fb,
+                "gl": "HABZBURŠKA MONARHIJA" if L == "hb" and s < "1804-08-11" else lb})
 # republike SFRJ (današnje granice) za tanke unutrašnje linije 1945-1991
 REP = [o for o in OUT if o["L"] in ("si", "hr", "ba", "rs", "me", "mk", "xk") and o["e"] == "2100-01-01"]
 os.makedirs("data", exist_ok=True)
@@ -119,18 +151,9 @@ for z, n in ((8, 2), (9, 4)):
             T.append({"f": f"z{z}_{i}_{j}.jpg", "x": i * tw, "y": j * th})
     json.dump(T, open(f"data/sat/z{z}.json", "w"))
 print("pločice ok")
-# osvojena/nova teritorija: deo zapisa koji ista loza nije imala dan ranije (za žuti blesak)
-import datetime
-SH = {o["id"]: None for o in OUT}
-SRC = {str(r["id"]): r for r in ALL}
-def dminus(d): return (datetime.date.fromisoformat(d) - datetime.timedelta(days=1)).isoformat()
-alive = lambda o, d: o["s"] <= d < o["e"]
-GEOM = {o["id"]: shape(SRC[o["id"]]["geom"]).buffer(0) for o in OUT}
-for o in OUT:
-    if o["L"] in ("xx", "de", "ru", "it") or o["s"] < "1800-06-02": continue
-    d = dminus(o["s"]); before = unary_union([GEOM[q["id"]] for q in OUT if q["L"] == o["L"] and q["id"] != o["id"] and alive(q, d)] or [box(0, 0, 0, 0)])
-    gain = GEOM[o["id"]].difference(before.buffer(0.02)).intersection(FOC)
-    ps = [q for q in getattr(gain, "geoms", [gain]) if q.geom_type == "Polygon" and q.area > 0.03]
-    if ps: o["G"] = [ring(q.exterior.coords) for q in ps]
-json.dump({"F": OUT, "REP": [o["id"] for o in REP], "Z8": Z8, "Z9": Z9}, open("data/granice.json", "w"), separators=(",", ":"), ensure_ascii=False)
-print("bleskovi", sum(1 for o in OUT if "G" in o))
+# maska Balkana (meka ivica), z8 piksela / 4
+from PIL import ImageDraw, ImageFilter
+mk = Image.new("L", (Z8["w"] // 4, Z8["h"] // 4), 0); dm = ImageDraw.Draw(mk)
+dm.polygon([tuple(v / 4 for v in px(*p)) for p in BALK.exterior.coords], fill=255)
+mk = mk.filter(ImageFilter.GaussianBlur(9)); rgba = Image.new("RGBA", mk.size, (255, 255, 255, 0)); rgba.putalpha(mk); rgba.save("data/sat/maska.png")
+print("maska ok")
