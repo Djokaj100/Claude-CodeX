@@ -30,6 +30,8 @@ def lin(r):
     if n == "Eastern Rumelia": return "er"
     if any(k in n for k in ("Wallachia", "Moldavia", "Romania", "Rumania", "Romanian")): return "ro"
     if "Albania" in n: return "al"
+    if "Czechoslovak" in n: return "cz"
+    if n == "Italian Islands of the Aegean": return "it"
     if n == "Independent State of Croatia": return "ndh"
     if n == "Slovenia": return "si"
     if n == "Bosnia and Herzegovina": return "ba"
@@ -67,6 +69,13 @@ def label(r, L):
     n = r["name"]
     if r.get("patch"): return PLAB.get(L, "")
     if n == "Croatia": return "HRVATSKA"
+    if "Czechoslovak" in n: return "ČEHOSLOVAČKA"
+    if n == "Italian Islands of the Aegean": return "DODEKANEZ · ITALIJA"
+    if n == "Moldavian Democratic Republic": return "MOLDAVSKA REPUBLIKA"
+    if n == "German occupation of Montenegro": return "CRNA GORA · NEMAČKA"
+    if n == "Russian Republic": return "RUSIJA"
+    if n == "Russian Soviet Federative Socialist Republic": return "SOVJETSKA RUSIJA"
+    if L == "de" and not LAB.get(n): return "NEMAČKA · OKUPACIJA" if r["start"] >= "1941" else "NEMAČKA"
     if n == "Austro-Hungarian occupation of Bosnia": return "BIH · AUSTROUGARSKA OKUPACIJA"
     if n == "Condominium of Bosnia and Herzegovina": return "BOSNA I HERCEGOVINA"
     if n == "Kingdom of Hungary": return "UGARSKA" if r["start"] < "1900" else "MAĐARSKA"
@@ -95,6 +104,20 @@ for _i, _k, _v in (("2746681", "start", "1913-05-30"), ("2692716", "end", "1913-
                    ("2747831", "end", "1941-04-18"), ("2692357", "start", "1941-04-18")): _byid[_i][_k] = _v
 BALK = _P([(13.25, 46.6), (14.6, 46.42), (16.1, 46.86), (16.6, 47.5), (17.1, 48.05), (18.8, 48.1), (20.5, 48.55), (22.9, 48.65), (24.9, 48.2), (26.6, 48.5), (27.7, 48.45),
   (29.2, 47.5), (29.9, 46.6), (30.4, 45.9), (30.1, 45.0), (30.6, 41.6), (30.9, 39.0), (29.8, 35.6), (29.0, 33.0), (19.4, 33.0), (18.9, 39.3), (19.0, 40.6), (17.9, 41.9), (16.2, 42.9), (14.6, 43.9), (12.9, 45.3), (13.35, 45.75)])
+# 1913: okupacione zone izmedju mira u Londonu (30. 5.) i Bukurešta (10. 8.)
+_G = lambda i: shape(_byid[i]["geom"]).buffer(0)
+SDK = _P([(23.0, 41.45), (23.3, 41.55), (24.2, 41.55), (24.9, 41.4), (24.75, 40.85), (24.0, 40.7), (23.4, 40.6), (22.9, 40.8)])
+ENM = _P([(19.0, 46.0), (28.1, 46.0), (28.1, 41.62), (26.04, 40.72), (19.0, 38.0)])
+_bgz = (_G("2746682").union(_G("2849728")).intersection(ENM)).difference(unary_union([_G(i) for i in ("2746681", "2739656", "2807008", "2692585", "2742283")])).union(_G("2692585").intersection(SDK)).buffer(0.003).buffer(-0.003)
+_add("bz13", "Tsardom of Bulgaria", _bgz.union(_G("2742283")), "1913-05-30", "1913-08-10", 2)
+_add("gz13", "Kingdom of Greece", _G("2692585").difference(SDK), "1913-05-30", "1913-08-10", 2)
+_byid["2692585"]["start"] = "1913-08-10"; _byid["2742283"]["end"] = "1913-05-30"
+_add("oz13", "Ottoman Empire", _G("2849728").difference(ENM), "1913-05-30", "1913-08-10", 2); _byid["2849728"]["start"] = "1913-08-10"
+# Besarabija uz Rumuniju od 9. 4. 1918
+_bes = _G("2693464").intersection(box(26.6, 45.2, 30.6, 48.6)).difference(_G("2693260")).buffer(0)
+_add("bs18", "Kingdom of Romania", _G("2693260").union(_bes), "1918-04-09", _byid["2693464"]["start"] if len(_byid["2693464"]["start"]) == 10 else "1919-01-01", 2)
+_add("da00", "Austrian Empire", _G("2832296").intersection(box(13.0, 41.9, 19.6, 46.6)), "1800-01-01", "1805-12-26", 2)
+_add("md18", "Moldavian Democratic Republic", _bes, "1918-01-24", "1918-04-09", 2)
 def fk(L, lb, s):
     if L == "os": return "tr"
     if L == "hb": return "at" if lb == "AUSTRIJA" and s >= "1918-11" else "hbk"
@@ -103,13 +126,63 @@ def fk(L, lb, s):
     if L == "me": return "me" if s >= "2006" else ("me0" if s < "1878" else "me1")
     if L == "yu": return "yu2" if s >= "1944-10" else "yu1"
     if L == "ro": return "wal" if lb == "VLAŠKA" else ("mol" if lb == "MOLDAVIJA" else "ro")
-    if L == "ru": return "su" if lb == "SSSR" else ("ua" if lb == "UKRAJINA" else "ru")
+    if L == "ru": return "su" if lb in ("SSSR", "SOVJETSKA RUSIJA") else ("ua" if lb == "UKRAJINA" else "ru")
     if L == "ft": return "fiu" if lb == "RIJEKA" else "tst"
     if L in ("xx", "it"): return "it" if "ITALIJA" in lb or L == "it" else None
     if L == "de": return None
-    return {"gr": "gr", "kr": "kr", "bg": "bg", "er": "er", "al": "al", "ndh": "ndh", "hr": "hr", "si": "si", "ba": "ba", "mk": "mk", "md": "md", "du": "du", "jo": "jo", "fr": "fr"}.get(L)
+    return {"gr": "gr", "kr": "kr", "bg": "bg", "er": "er", "al": "al", "ndh": "ndh", "hr": "hr", "si": "si", "ba": "ba", "mk": "mk", "md": "md", "du": "du", "jo": "jo", "fr": "fr", "hu": "hu", "cz": "cz"}.get(L)
 for r in ALL:
     r["geom"] = mapping(shape(r["geom"]).buffer(0).intersection(LAND).simplify(0.004, preserve_topology=True))
+# preklapanja: kad dve razne države u isto vreme drže istu zemlju, noviji zapis ima prednost (stariji se seče na vremenske delove)
+def _d(x): x = str(x); return "2100-01-01" if x == "9999" else (x + "-01-01" if len(x) == 4 else x + "-01" if len(x) == 7 else x)
+for r in ALL: r["_s"], r["_e"] = _d(r["start"]), _d(r["end"]); r["_L"] = (lin(r), fk(lin(r), label(r, lin(r)), r["_s"])); r["_g"] = shape(r["geom"]); r["_b"] = r["_g"].bounds
+NOVI, nrep = [], 0
+ch = True
+while ch:
+    ch = False; ALL.sort(key=lambda r: r["_s"])
+    for i, A in enumerate(ALL):
+        if A["_e"] < "1800" or A["_g"].is_empty: continue
+        for B in ALL[i + 1:]:
+            if B["_s"] >= A["_e"]: break
+            if B["_L"] == A["_L"] or B["_e"] <= A["_s"] or B["_g"].is_empty: continue
+            a, b = A["_b"], B["_b"]
+            if a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1]: continue
+            x = A["_g"].intersection(B["_g"])
+            if x.area < 0.01: continue
+            if B["_s"] == A["_s"] and A["_g"].area < B["_g"].area: A, B = B, A   # isti početak: manja (nova) država pobeđuje
+            s0, e0 = B["_s"], min(A["_e"], B["_e"]); g2 = A["_g"].difference(B["_g"]).buffer(0)
+            parts = [(A["_s"], s0, A["_g"]), (s0, e0, g2)] + ([(e0, A["_e"], A["_g"])] if e0 < A["_e"] else [])
+            ALL.remove(A); nrep += 1
+            for k, (ps, pe, pg) in enumerate(parts):
+                if pe <= ps or pg.is_empty: continue
+                NOVI.append(1); n = dict(A); n.update(id=f"{A['id']}" if k == 0 else f"{A['id']}~{len(NOVI)}", start=ps, end=pe, _s=ps, _e=pe, _g=pg, _b=pg.bounds, geom=mapping(pg)); ALL.append(n)
+            ch = True; break
+        if ch: break
+print("preklapanja rešena:", nrep)
+for r in ALL: [r.pop(k) for k in ("_s", "_e", "_L", "_g", "_b")]
+# rupe: kopno bez ijedne države -> prethodna država ostaje dok je sledeća ne preuzme (ako prethodne nema, sledeća)
+from shapely.prepared import prep as _prep
+CORE = LAND.intersection(BALK.buffer(-0.25)).buffer(0)
+def _drawn(r): L = lin(r); return fk(L, label(r, L), _d(r["start"])) is not None or L == "de"
+RR = [r for r in ALL if _d(r["end"]) >= "1800-01-01" and _drawn(r)]
+for r in RR: r["_s"], r["_e"] = _d(r["start"]), _d(r["end"]); r["_g"] = shape(r["geom"]).buffer(0); r["_p"] = _prep(r["_g"]); r["_b"] = r["_g"].bounds
+DTS = sorted({"1800-01-01"} | {x for r in RR for x in (r["_s"], r["_e"]) if "1800-01-01" <= x < "2026-01-01"})
+FILL = 0
+for a, b in zip(DTS, DTS[1:] + ["2100-01-01"]):
+    act = unary_union([r["_g"] for r in RR if r["_s"] <= a < r["_e"]])
+    hole = CORE.difference(act.buffer(0.01))
+    for h in getattr(hole, "geoms", [hole]):
+        if h.geom_type != "Polygon" or h.area < 0.004: continue
+        pt = h.representative_point(); hb = h.bounds
+        cov = lambda r: r["_b"][0] <= pt.x <= r["_b"][2] and r["_b"][1] <= pt.y <= r["_b"][3] and r["_p"].contains(pt)
+        src = max((r for r in RR if r["_e"] <= a and cov(r)), key=lambda r: r["_e"], default=None) or min((r for r in RR if r["_s"] > a and cov(r)), key=lambda r: r["_s"], default=None)
+        if src is None: continue
+        g = h.buffer(0.011).difference(act).intersection(LAND).buffer(0)
+        if g.is_empty: continue
+        nm = "German occupation of Montenegro" if src["name"] == "Governorate of Montenegro" and a >= "1943-09-08" else src["name"]
+        FILL += 1; ALL.append({"id": f"{src['id']}+{FILL}", "name": nm, "geom": mapping(g), "start": a, "end": b, "lvl": src.get("lvl", 3), **({"patch": 1} if src.get("patch") else {})})
+print("rupe popunjene:", FILL)
+for r in RR: [r.pop(k) for k in ("_s", "_e", "_g", "_p", "_b")]
 for r in ALL:
     if r["end"] != "9999" and r["end"] < "1800": continue
     g = shape(r["geom"]); L = lin(r); lb = label(r, L)
@@ -129,7 +202,8 @@ for r in ALL:
             # tačka natpisa: najdublja tačka (najdalje od ivice) na grubom uzorku
             from shapely.ops import polylabel
             pl = polylabel(big, tolerance=0.05); an = [round(v, 1) for v in px(pl.x, pl.y)]; ar = big.area
-            bx = big.bounds; p0, p1 = px(bx[0], bx[3]), px(bx[2], bx[1]); fb = [round(p0[0], 1), round(p0[1], 1), round(p1[0], 1), round(p1[1], 1)]
+            gq = [q for q in ([gm] if gm.geom_type == "Polygon" else getattr(gm, "geoms", [])) if q.geom_type == "Polygon" and q.area >= 0.0004]
+            bx = unary_union(gq).bounds if gq else big.bounds; p0, p1 = px(bx[0], bx[3]), px(bx[2], bx[1]); fb = [round(p0[0], 1), round(p0[1], 1), round(p1[0], 1), round(p1[1], 1)]
     s = r["start"]; e = r["end"]
     s = s + "-01-01" if len(s) == 4 else s + "-01" if len(s) == 7 else s
     e = "2100-01-01" if e == "9999" else (e + "-01-01" if len(e) == 4 else e + "-01" if len(e) == 7 else e)

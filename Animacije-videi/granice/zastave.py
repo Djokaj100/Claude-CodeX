@@ -34,6 +34,7 @@ d.rectangle([180, 100, 300, 240], outline="#222", width=3); im.save(f"{OUT}/ndh.
 im = Image.new("RGB", (W, H), "#c8102e"); d = ImageDraw.Draw(im); star(d, 70, 70, 46, "#f2c400"); im.save(f"{OUT}/su.png")  # SSSR
 im, d = hz(["#8a1538", "#f2c400", "#1f4fa3"]); im.save(f"{OUT}/fiu.png")              # Rijeka
 im = Image.new("RGB", (W, H), "#c8102e"); d = ImageDraw.Draw(im); d.polygon([(240, 70), (290, 180), (240, 290), (190, 180)], fill=WHITE); im.save(f"{OUT}/tst.png")  # Trst
+im = new(); d = ImageDraw.Draw(im); d.rectangle([0, 180, W, H], fill="#d7141a"); d.polygon([(0, 0), (240, 180), (0, H)], fill="#11457e"); im.save(f"{OUT}/cz.png")  # Čehoslovačka
 print(len(os.listdir(OUT)))
 
 for k in ("me0", "me1"): Image.open(f"{OUT}/me.png").save(f"{OUT}/{k}.png")

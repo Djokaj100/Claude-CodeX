@@ -96,3 +96,9 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   b) RUSIJA/UKRAJINA gore desno bez boje: dva zapisa (Ukrajina 2694815 i bezimeni ruski 2959042) se preklapaju 1918 pa se boje ponište (kao 15). Popravka: noviji/manji ima prednost; 1918 prikazati Ukrajinu (zastava Ukrajinske Narodne Republike), od 1919/1922 SSSR.
   c) BESARABIJA (Kišinjev) okt.–nov. 1918 bez ikoga: rupa u podacima; Besarabija je uz Rumuniju od aprila 1918 → dodati je Rumuniji od 9. 4. 1918.
   d) Ulazi u opštu automatsku proveru (17e, 23): nijedno kopno na Balkanu i oko njega ne sme da ostane bez države u bilo kom trenutku; nijedan zapis bez zastave.
+25. CELA MAPA — automatska provera i popravka (urađeno u podacima, prep.py + provera/rupe.py):
+  a) Rupe: proverio sam svaki trenutak 1800–danas. Bilo je 52 perioda sa kopnom bez države (Dalmacija/Istra/Boka 1800–1805, Parga/Preveza, Jonska ostrva 1815, Dodekanez 1912–1947, Besarabija 1917–1918, Mađarska 1918, Zakarpatje 1918–1945, Kosovo/Makedonija/Crna Gora/Trakija/Bačka/Međimurje 1941–1944, jednodnevne rupe 1918/1919/1920/1943…). Sada: prethodna država ostaje dok je sledeća ne preuzme; ručno dodata Habzburška Dalmacija 1800–1805 i Moldavska Republika 1918; Dodekanez = Italija, Zakarpatje = Čehoslovačka (nova zastava). Rezultat: 0 rupa.
+  b) Preklapanja: 97+ velikih (Srbija/Vlaška/Moldavija u Osmanskom carstvu, Bugarska/Rumelija/BiH 1878, Ukrajina/Rusija 1918, Grčka/Bugarska 1941, Vojvodstvo…) — noviji (ili manji pri istom datumu) uvek pobeđuje. Ostale su samo granične niti < 150 km².
+  c) Bez zastave / bez imena: Mađarska, Čehoslovačka, Sovjetska Rusija, nemačke okupacione zone — sada svi imaju zastavu i ime. 0 preostalih.
+  d) Okvir zastave računat iz cele teritorije (ispravka 23).
+  e) provera/rupe.py se pokreće pre svakog rendera; render ne ide dok izveštaj nije čist.
