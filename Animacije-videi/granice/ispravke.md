@@ -16,3 +16,10 @@
    - „granice su se pomerale skoro svake decenije“: brzi time-lapse 1800 → 2025 (~3 s) sa zastavama koje se smenjuju, tik na svaku deceniju.
    - Kamera stalno lagano zumira/plovi, nikad potpuno mirna.
    Opšte pravilo: nigde u videu duže od ~3 s bez promene na ekranu.
+7. Brži tempo, ali glas OSTAJE ISTI (bez ubrzavanja i sečenja glasa):
+   - kraće pauze između delova (sada ~1–1,3 s → ~0,4 s), kraj outra ostaje
+   - brže kretanje kamere (≤1,2 s) i brži brojač godina između događaja
+   - kartice ulaze/izlaze brže, titlovi u kraćim grupama (3–4 reči)
+   - češće male promene kadra (zum/pomeranje) da slika stalno živi
+   - muzika malo energičnija, efekti tačno na udarce
+   Video će biti ~10–15 s kraći, bez gubitka teksta.
