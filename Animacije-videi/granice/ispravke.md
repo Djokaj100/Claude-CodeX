@@ -4,3 +4,9 @@
 3. ODOBRENO: zastava preko cele teritorije (kao sample_zastave_2025.png), isečena po granicama, bele granice, imena preko. Istorijske zastave za stare države (Osmansko carstvo, Kneževina/Kraljevina Srbija, Austrougarska, SFRJ...). Zastave: flag-icons (MIT) + nacrtane istorijske.
 4. KOSOVO JE DEO SRBIJE: bez posebne granice, bez natpisa „KOSOVO*“, ista boja/zastava kao Srbija (kroz sve godine 2008→danas). Proveriti i tekst (danas.mp3 pominje proglašenje — korisnik da kaže da li ostaje).
 5. Zastava za SVAKU teritoriju kroz ceo video, istorijska za taj period: Osmansko carstvo (crvena, polumesec i zvezda), Habzburška monarhija / Austrijsko carstvo / Austrougarska, Vlaška, Moldavija, Ujedinjene kneževine / Rumunija, Kneževina i Kraljevina Srbija, Crna Gora (knjaževina/kraljevina), Grčka, Bugarska, Istočna Rumelija, Dubrovačka Republika, Ilirske provincije (Francuska), Kraljevstvo SHS / Kraljevina Jugoslavija, NDH, DFJ / FNRJ / SFRJ, SRJ i Srbija i Crna Gora, Albanija, Mađarska, Italija samo na Balkanu, Krit itd. Svaka obojena teritorija dobija i ime (npr. 1800 fale imena za Habzburšku monarhiju i Crnu Goru).
+6. Uvod (0:05–0:18) je dosadan: jedan kadar, mapa stoji. Plan:
+   - „Između ove dve mape nestala su DVA CARSTVA“ -> brzo premotavanje 2025 → 1800 (brojač se vrti unazad, granice trepere), kamera zumira na Osmansko carstvo pa na Habzburšku monarhiju, svako dobije karticu i zastavu koja nestaje/puca.
+   - „rodilo se VIŠE OD DESET DRŽAVA“ -> države iskaču jedna po jedna (pop + zastava + ime) sa brojačem 1, 2, 3… 10+ u uglu.
+   - „granice su se pomerale SKORO SVAKE DECENIJE“ -> ubrzani blic 1800→2025 (oko 10 godina u sekundi), bljesak na svakoj promeni, kamera lagano kruži/zumira.
+   - „Pratićemo svaku godinu“ -> povratak na 1800, veliki naslov GRANICE BALKANA, udarac.
+   - Pravilo za ceo video: nijedan kadar ne stoji duže od ~4 s bez pokreta (kamera, zum, iskakanje, bljesak).
