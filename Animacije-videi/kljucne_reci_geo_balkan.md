@@ -42,3 +42,16 @@ istorija jugoslavije, jugoslavija, sfrj, bivša jugoslavija, jugoslavija danas, 
 - what things cost in yugoslavia (malo pretraga, konk. 26)
 - how strong would yugoslavia be today? / what if yugoslavia never fell
 - why yugoslavia split into 7 countries
+
+## Ideje za videe (vidIQ outlieri, 25.12.2026)
+Šta pravi breakout u niši: poređenja po brojkama (BDP, plata), granice kroz vreme, "zašto se zove..." i "šta bi bilo kad bi...".
+1. Najbogatije zemlje Balkana 1980–2025 (BDP po stanovniku) – sličan video 50× breakout
+2. Granice Balkana kroz svaku godinu (1800–danas) – 77K pregleda na kanalu od 489 pretplatnika
+3. Zašto se zove "Balkan"? – 9× breakout
+4. Koliko je šta koštalo u Jugoslaviji (plata vs Fića, stan, Golf) – mala konkurencija
+5. Kako bi jaka bila Jugoslavija danas? (BDP, vojska, sport, sve republike zajedno)
+6. Jugoslavija pala za 11 dana – april 1941. na mapi (konk. 26)
+7. Kako je Tito držao Jugoslaviju na okupu (~14.500 pretraga mesečno)
+8. Jugoslavija vs Čehoslovačka – zašto jedna mirno, druga ratom
+9. Najveći brendovi ex-yu koji i dalje postoje (nastavak "Brendovi Balkana")
+10. Svaki narod Balkana objašnjen na mapi (balkan ethnic map – skoro bez konkurencije)
