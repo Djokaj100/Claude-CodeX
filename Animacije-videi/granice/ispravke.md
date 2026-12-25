@@ -54,3 +54,4 @@
    Pravilo: nigde ≥3 s bez promene na ekranu.
 
 STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.mp4, 7:50). Mrtvih delova ≥3 s: 1 (0:14, kartica GRANICE BALKANA, 3,5 s) umesto 23.
+9. Uvod 0:05–0:08 (duhovi carstava preko 2025): dok se vide Osmansko carstvo i Habzburška monarhija, sakriti imena današnjih država (Srbija, BiH, Grčka, Albanija, Turska, Rumunija, Ukrajina, Hrvatska, S. Makedonija, Crna Gora, Bugarska) — ostaju samo imena dva carstva.
