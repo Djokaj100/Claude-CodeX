@@ -1,0 +1,356 @@
+{
+ "hook": "Trideset hiljada radnika u jednoj fabrici. Automobili. Kamioni. Avioni. Televizori. Sve to je Jugoslavija pravila sama. A danas, od mnogih fabrika ostale su samo prazne hale. Ovo su fabrike Jugoslavije koje više ne postoje.",
+ "hook_shots": [
+  [
+   "Automobili.",
+   "SRB",
+   "Zastava"
+  ],
+  [
+   "Kamioni.",
+   "SRB",
+   "FAP"
+  ],
+  [
+   "Avioni.",
+   "BIH",
+   "Soko"
+  ],
+  [
+   "Televizori.",
+   "SRB",
+   "Ei Niš"
+  ]
+ ],
+ "intro": "Šest republika. Devetnaest fabrika. Krećemo sa severa, iz Slovenije.",
+ "outro": "Šest republika, devetnaest fabrika, i stotine hiljada ljudi koji su u njima radili. Možda su fabrike nestale, ali ono što su napravile i dalje se seća cela jedna generacija. A sad ti reci, koja fabrika nam nedostaje? Napiši u komentarima, i vidimo se u sledećem videu.",
+ "zemlje": [
+  {
+   "id": "SVN",
+   "naziv": "Slovenija",
+   "zastava": [
+    "#ffffff",
+    "#0b4ea2",
+    "#ed1c24"
+   ],
+   "intro": "Slovenija. Najbogatija republika, sa fabrikama koje su radile za ceo svet. Ovde je počinjala skoro svaka priča o jugoslovenskoj industriji.",
+   "brendovi": [
+    {
+     "name": "Iskra",
+     "city": "Kranj",
+     "lat": 46.239,
+     "lon": 14.355,
+     "god": "1946",
+     "off": [
+      -40,
+      -60
+     ],
+     "tekst": "Iskra iz Kranja. Telefoni, brojila struje, alati, elektronika. Iskra je bila jedan od najvećih proizvođača elektronike u ovom delu Evrope, i u njoj je radilo više od trideset hiljada ljudi. Iskrini telefoni stajali su u skoro svakoj kući i pošti u zemlji. Devedesetih se raspala na desetine malih firmi.",
+     "logo": "<span style=\"font:900 86px Montserrat;color:#fff;background:#0057a8;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:6px\">ISKRA</span>",
+     "stat": [
+      "30.000+",
+      "radnika"
+     ]
+    },
+    {
+     "name": "Rog",
+     "city": "Ljubljana",
+     "lat": 46.054,
+     "lon": 14.522,
+     "god": "1951",
+     "off": [
+      60,
+      60
+     ],
+     "tekst": "Rog iz Ljubljane. Bicikl Rog Poni vozio se u skoro svakom dvorištu u Jugoslaviji. Mali, sklopivi, i uvek u nekoj jarkoj boji. Fabrika je zatvorena, a njena stara hala godinama je bila skvot umetnika, dok nije srušena.",
+     "logo": "<span style=\"font:italic 900 96px Montserrat;color:#e30613;-webkit-text-stroke:2.5px #fff;letter-spacing:4px\">ROG</span>",
+     "stat": [
+      "PONI",
+      "bicikl iz svakog dvorišta"
+     ]
+    },
+    {
+     "name": "Tomos",
+     "city": "Koper",
+     "lat": 45.548,
+     "lon": 13.73,
+     "god": "1954",
+     "tekst": "Tomos iz Kopra. Mali moped na kom je pola Jugoslavije naučilo da vozi. Izvozio se čak i u Ameriku. Decenijama je zvuk Tomosa bio zvuk leta. Modeli Automatik i A-Pe-En bili su san svakog tinejdžera. A onda je proizvodnja u Kopru ugašena.",
+     "logo": "<span style=\"font:900 84px Montserrat;color:#fff;background:#d71920;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:5px\">TOMOS</span>",
+     "stat": [
+      "1954.",
+      "osnovan Tomos"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "HRV",
+   "naziv": "Hrvatska",
+   "zastava": [
+    "#ff0000",
+    "#ffffff",
+    "#171796"
+   ],
+   "intro": "Hrvatska. Brodovi, cipele, košarka, i jedan izum koji je zauvek promenio ratove na moru.",
+   "brendovi": [
+    {
+     "name": "Torpedo",
+     "city": "Rijeka",
+     "lat": 45.335,
+     "lon": 14.38,
+     "god": "1866",
+     "tekst": "Rijeka. Ovde je 1866. godine napravljen prvi torpedo na svetu. Izumeo ga je Ivan Lupis, a usavršio Englez Robert Vajthed, i posle toga koristila ga je skoro svaka mornarica na svetu. Fabrika Torpedo kasnije je pravila motore i traktore. Danas je zatvorena, a od nje je ostala samo napuštena lansirna stanica iznad mora.",
+     "logo": "<span style=\"font:88px Anton;color:#fff;background:#1d3c6e;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:5px\">TORPEDO</span>",
+     "stat": [
+      "1866.",
+      "prvi torpedo na svetu"
+     ]
+    },
+    {
+     "name": "Uljanik",
+     "city": "Pula",
+     "lat": 44.874,
+     "lon": 13.845,
+     "god": "1856",
+     "tekst": "Brodogradilište Uljanik u Puli, jedno od najstarijih na svetu. Ovde su građeni brodovi za ceo svet. Brodovi iz Pule plovili su pod zastavama desetina zemalja. Posle više od sto šezdeset godina rada, 2019. godine otišlo je u stečaj.",
+     "logo": "<span style=\"font:900 78px Montserrat;color:#fff;background:#0a6ab6;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:5px\">ULJANIK</span>",
+     "stat": [
+      "163",
+      "godine gradnje brodova"
+     ]
+    },
+    {
+     "name": "Jugoplastika",
+     "city": "Split",
+     "lat": 43.508,
+     "lon": 16.44,
+     "god": "1952",
+     "tekst": "Jugoplastika iz Splita pravila je plastiku, obuću i odeću za celu zemlju. A njen košarkaški klub tri puta zaredom bio je prvak Evrope. Kukoč, Rađa, Perasović. Generacija koju i danas pamte. Fabrika je propala devedesetih.",
+     "logo": "<span style=\"font:800 64px Montserrat;color:#fff;background:#e2231a;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:3px\">JUGOPLASTIKA</span>",
+     "stat": [
+      "3×",
+      "prvak Evrope u košarci"
+     ]
+    },
+    {
+     "name": "Borovo",
+     "city": "Vukovar",
+     "lat": 45.379,
+     "lon": 18.958,
+     "god": "1931",
+     "tekst": "Borovo kod Vukovara. Cipele i patike koje je nosila cela Jugoslavija. Nekada je ovde radilo više od dvadeset hiljada ljudi. Borovke su nosili i mladi i stari, od Triglava do Đevđelije. Rat je fabriku skoro uništio, i od giganta je ostao samo mali deo.",
+     "logo": "<span style=\"font:900 84px Montserrat;color:#fff;background:#c8102e;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:6px\">BOROVO</span>",
+     "stat": [
+      "20.000+",
+      "radnika"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "BIH",
+   "naziv": "Bosna i Hercegovina",
+   "zastava": [
+    "#002395",
+    "#fecb00",
+    "#ffffff"
+   ],
+   "intro": "Bosna i Hercegovina. Srce jugoslovenske industrije. Ovde su se pravili automobili, dalekovodi, pa čak i vojni avioni.",
+   "brendovi": [
+    {
+     "name": "TAS",
+     "city": "Vogošća",
+     "lat": 43.9,
+     "lon": 18.345,
+     "god": "1972",
+     "off": [
+      -60,
+      -60
+     ],
+     "tekst": "U Vogošći kod Sarajeva pravio se Volkswagen Golf. Da, Golf. Fabrika TAS bila je zajednička firma Folksvagena i sarajevskog Unisa. Pravili su Bubu, Džetu, i čuvenog Golfa jedinicu, koji se i danas vozi po Bosni. A onda je rat 1992. godine zaustavio trake.",
+     "logo": "<span style=\"font:900 96px Montserrat;color:#fff;background:#1f3f8c;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:10px\">TAS</span>",
+     "stat": [
+      "GOLF",
+      "pravljen u Sarajevu"
+     ]
+    },
+    {
+     "name": "Energoinvest",
+     "city": "Sarajevo",
+     "lat": 43.856,
+     "lon": 18.413,
+     "god": "1951",
+     "off": [
+      70,
+      60
+     ],
+     "tekst": "Energoinvest iz Sarajeva gradio je dalekovode i elektrane po celom svetu, od Afrike do Azije. Imao je desetine hiljada radnika. Njihovi inženjeri radili su u Iraku, Libiji, i desetinama drugih zemalja. Danas je samo senka nekadašnjeg giganta.",
+     "logo": "<span style=\"font:800 60px Montserrat;color:#fff;background:#008c45;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:3px\">ENERGOINVEST</span>"
+    },
+    {
+     "name": "Soko",
+     "city": "Mostar",
+     "lat": 43.29,
+     "lon": 17.86,
+     "god": "1950",
+     "off": [
+      60,
+      -50
+     ],
+     "tekst": "Soko iz Mostara. Fabrika aviona. Ovde su pravljeni Galeb, Jastreb i Orao, vojni avioni koje je Jugoslavija sama projektovala. Orao je napravljen zajedno sa Rumunijom, a Super Galeb bio je jedan od najboljih trenažnih aviona svog vremena. Rat je zaustavio proizvodnju, a mašine su odnete.",
+     "logo": "<span style=\"font:900 92px Montserrat;color:#fff;background:#3b5f8a;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:8px\">SOKO</span>",
+     "stat": [
+      "ORAO",
+      "jugoslovenski vojni avion"
+     ]
+    },
+    {
+     "name": "Aluminij",
+     "city": "Mostar",
+     "lat": 43.31,
+     "lon": 17.77,
+     "god": "1975",
+     "off": [
+      -70,
+      60
+     ],
+     "tekst": "Aluminij Mostar. Jedna od najvećih fabrika u Hercegovini. Hiljade porodica živelo je od ove fabrike. Preživela je i rat, ali 2019. godine peći su ugašene, i fabrika je stala.",
+     "logo": "<span style=\"font:800 70px Montserrat;color:#1b1b1b;background:#c9ced6;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:4px\">ALUMINIJ</span>",
+     "stat": [
+      "2019.",
+      "ugašene peći"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "SRB",
+   "naziv": "Srbija",
+   "zastava": [
+    "#c6363c",
+    "#0c4076",
+    "#ffffff"
+   ],
+   "intro": "Srbija. Automobili, traktori, kamioni, kaputi, i televizori. Fabrike u kojima su radile čitave porodice.",
+   "brendovi": [
+    {
+     "name": "IMT",
+     "city": "Novi Beograd",
+     "lat": 44.81,
+     "lon": 20.4,
+     "god": "1947",
+     "off": [
+      -60,
+      -60
+     ],
+     "tekst": "IMT, Industrija mašina i traktora. Traktori sa Novog Beograda orali su njive od Afrike do Azije. Model IMT 539 i danas se viđa po njivama, posle više od pola veka. Pre nekoliko godina fabrika je otišla u stečaj.",
+     "logo": "<span style=\"font:900 96px Montserrat;color:#fff;background:#d2232a;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:10px\">IMT</span>"
+    },
+    {
+     "name": "Beko",
+     "city": "Beograd",
+     "lat": 44.8,
+     "lon": 20.47,
+     "god": "1945",
+     "off": [
+      70,
+      60
+     ],
+     "tekst": "Beko iz Beograda oblačio je celu Jugoslaviju. Kaputi i odela išli su i u izvoz. Beko kaput bio je statusni simbol, nešto kao danas skupa jakna sa velikim logom. Posle privatizacije, fabrika se ugasila.",
+     "logo": "<span style=\"font:italic 900 96px Montserrat;color:#1d1d1b;-webkit-text-stroke:2.5px #fff;letter-spacing:2px\">beko</span>"
+    },
+    {
+     "name": "Zastava",
+     "city": "Kragujevac",
+     "lat": 44.012,
+     "lon": 20.911,
+     "god": "1953",
+     "tekst": "Zastava iz Kragujevca. Fića, Stojadin, Jugo. Jugo se prodavao čak i u Americi. Kragujevac je bio grad automobila, sa desetinama hiljada radnika u Zastavi. Poslednji Jugo sišao je sa trake 2008. godine.",
+     "logo": "<span style=\"font:900 84px Montserrat;color:#e30613;-webkit-text-stroke:2.5px #fff;letter-spacing:4px\">ZASTAVA</span>",
+     "stat": [
+      "2008.",
+      "poslednji Jugo"
+     ]
+    },
+    {
+     "name": "FAP",
+     "city": "Priboj",
+     "lat": 43.583,
+     "lon": 19.525,
+     "god": "1953",
+     "tekst": "FAP iz Priboja pravio je kamione koji su prolazili svuda, od pustinje do planine. Vojska, građevina, prevoz robe, sve je išlo FAP-om. Danas su ogromne hale skoro prazne.",
+     "logo": "<span style=\"font:900 96px Montserrat;color:#fff;background:#004a99;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:12px\">FAP</span>"
+    },
+    {
+     "name": "Ei Niš",
+     "city": "Niš",
+     "lat": 43.32,
+     "lon": 21.9,
+     "god": "1948",
+     "tekst": "Elektronska industrija Niš. Televizori, radio aparati, pa čak i kompjuteri. U najboljim godinama ovde je radilo skoro dvadeset hiljada ljudi. Neki su Niš tada zvali jugoslovenskom Silicijumskom dolinom. Danas od tog giganta skoro ništa nije ostalo.",
+     "logo": "<span style=\"font:900 84px Montserrat;color:#fff;background:#0071bc;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:4px\">Ei NIŠ</span>",
+     "stat": [
+      "20.000",
+      "radnika"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MNE",
+   "naziv": "Crna Gora",
+   "zastava": [
+    "#c40308",
+    "#d3ae3b",
+    "#c40308"
+   ],
+   "intro": "Crna Gora. Mala republika, a ogromni kombinati.",
+   "brendovi": [
+    {
+     "name": "Obod",
+     "city": "Cetinje",
+     "lat": 42.39,
+     "lon": 18.92,
+     "god": "1950",
+     "tekst": "Obod sa Cetinja pravio je frižidere i šporete koji su stajali u kuhinjama cele zemlje. Pričalo se da Obod frižider radi i po trideset godina bez kvara. Danas fabrika stoji prazna.",
+     "logo": "<span style=\"font:900 92px Montserrat;color:#fff;background:#005baa;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:8px\">OBOD</span>"
+    },
+    {
+     "name": "KAP",
+     "city": "Podgorica",
+     "lat": 42.4,
+     "lon": 19.2,
+     "god": "1971",
+     "tekst": "Kombinat aluminijuma Podgorica, nekada najveća fabrika u Crnoj Gori. Pola izvoza cele republike išlo je odavde. Aluminijum iz Podgorice išao je po celom svetu. A 2021. godine ugašena je i poslednja proizvodnja.",
+     "logo": "<span style=\"font:900 96px Montserrat;color:#fff;background:#5b6670;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:12px\">KAP</span>",
+     "stat": [
+      "2021.",
+      "kraj proizvodnje"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "MKD",
+   "naziv": "Makedonija",
+   "zastava": [
+    "#d20000",
+    "#ffe600",
+    "#d20000"
+   ],
+   "intro": "I na kraju, Makedonija. Republika koja je imala jedan od najvećih hemijskih kombinata u celoj zemlji.",
+   "brendovi": [
+    {
+     "name": "OHIS",
+     "city": "Skoplje",
+     "lat": 41.99,
+     "lon": 21.5,
+     "god": "1964",
+     "tekst": "OHIS iz Skoplja, najveći hemijski kombinat u Makedoniji. Hiljade ljudi radile su ovde. Pravila se plastika, đubriva i hemikalije za celu zemlju. Danas je od njega ostala samo opasna deponija, koja i dalje čeka da bude očišćena.",
+     "logo": "<span style=\"font:900 92px Montserrat;color:#fff;background:#00843d;padding:4px 30px 10px;border-radius:12px;border:4px solid #fff;letter-spacing:8px\">OHIS</span>"
+    }
+   ]
+  }
+ ]
+}
