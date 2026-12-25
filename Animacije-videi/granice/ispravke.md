@@ -10,3 +10,9 @@
    - „granice su se pomerale SKORO SVAKE DECENIJE“ -> ubrzani blic 1800→2025 (oko 10 godina u sekundi), bljesak na svakoj promeni, kamera lagano kruži/zumira.
    - „Pratićemo svaku godinu“ -> povratak na 1800, veliki naslov GRANICE BALKANA, udarac.
    - Pravilo za ceo video: nijedan kadar ne stoji duže od ~4 s bez pokreta (kamera, zum, iskakanje, bljesak).
+6. Uvod 0:07–0:13 je dosadan (statična mapa 2025). Dodati dešavanje:
+   - „nestala su dva carstva“: na kratko se preko 2025 pojave obrisi Osmanskog carstva i Habzburške monarhije (sa zastavama), pa se precrtaju/raspadnu uz udarac.
+   - „rodilo se više od deset država“: države iskaču jedna po jedna (pop + zastava + ime), brojač 1 → 13 u ćošku.
+   - „granice su se pomerale skoro svake decenije“: brzi time-lapse 1800 → 2025 (~3 s) sa zastavama koje se smenjuju, tik na svaku deceniju.
+   - Kamera stalno lagano zumira/plovi, nikad potpuno mirna.
+   Opšte pravilo: nigde u videu duže od ~3 s bez promene na ekranu.
