@@ -52,3 +52,5 @@
    7:16–7:19 „Srbija je opet sama“ → Crna Gora se odvaja glatko, srpska zastava pulsira
    7:44–7:54 outro → spor zum-out + time-lapse cele istorije u pozadini
    Pravilo: nigde ≥3 s bez promene na ekranu.
+
+STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.mp4, 7:50). Mrtvih delova ≥3 s: 1 (0:14, kartica GRANICE BALKANA, 3,5 s) umesto 23.
