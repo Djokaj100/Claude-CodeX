@@ -70,3 +70,10 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   e) Pre rendera automatska provera za celih 225 godina: preklapanja (15), ostrva/delovi bez boje, pogrešna imena, zastave koje se dele između država, natpisi/strelice u zoni titlova (14), odsečene zemlje (10). Spisak nađenih mesta i popravki ide u ovaj fajl.
 18. Vremenska linija gore (1800–2000): kod najvažnijih događaja na liniji ostaje oznaka — zarez/tačka na mestu godine + mala kartica „godina · ime događaja" (npr. 1804 · PRVI USTANAK). Oznaka iskoči kad klizač stigne do nje (mali „pop" + zvuk), pa ostane do kraja videa kao bledi zarez sa godinom, da se linija puni istorijom. Natpisi naizmenično iznad/ispod linije da se ne preklapaju; pun naziv samo dok je događaj aktuelan, posle samo godina.
   Spisak: 1804 Prvi srpski ustanak · 1815 Drugi srpski ustanak · 1830 Nezavisna Grčka · 1848 Revolucija · 1859 Rumunija · 1878 Berlinski kongres · 1885 Srpsko-bugarski rat · 1908 Aneksija BiH · 1912 Prvi balkanski rat · 1913 Drugi balkanski rat · 1914 Prvi svetski rat · 1918 Kraljevstvo SHS · 1923 Republika Turska · 1941 Aprilski rat · 1945 Kraj Drugog svetskog rata · 1980 Smrt Tita · 1991 Raspad Jugoslavije · 2006 Nezavisna Crna Gora.
+19. Srpsko-bugarski rat 1885 (3:00–3:09) — loše napravljeno, uraditi kao pravu scenu rata:
+  - Kamera: obe države u kadru (Srbija levo, Bugarska desno, centar ~22.8°E 43.0°N), ne zumirano na Bugarsku; ništa ispod godine/linije gore.
+  - Ujedinjenje sa Istočnom Rumelijom završi talas PRE objave rata (bez žutog kruga preko scene rata); bez bledog natpisa OSMANSKO CARSTVO preko Rumelije.
+  - „Srbija joj objavljuje rat": debela crvena strelica Niš/Pirot → Slivnica, crta se polako, ukršteni mačevi na vrhu.
+  - „gubi kod Slivnice": tačka SLIVNICA + blesak/udarac; srpska strelica se lomi i bledi, debela zelena bugarska strelica gura nazad do Pirota. Strelice se ne preklapaju.
+  - Kartica SRPSKO-BUGARSKI RAT · 1885. i polaroid bitke kod Slivnice (slika sa Commons).
+  - Strelice i tačka nestanu pre sledeće rečenice (Krit 1898).
