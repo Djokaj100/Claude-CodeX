@@ -33,6 +33,11 @@ for p in V["POPS"]:
 for t, e in V["GH"]: put(fx, whc, t - 0.2, 0.3); put(fx, crack, e, 0.35); put(fx, imp, e, 0.35)
 for (t,) in V["ARS"]: put(fx, whs, t, 0.22)
 for (t,) in V["HLS"]: put(fx, rise[-int(0.6 * R):], t - 0.3, 0.12)
+# slike: škljocaj aparata / velika slika: whoosh + udarac
+clk = L("click-soft.mp3")
+for t, big in V.get("FOT", []):
+    if big: put(fx, whc, t - 0.35, 0.28); put(fx, imp, t, 0.25)
+    else: put(fx, clk, t - 0.15, 0.35); put(fx, whs, t - 0.25, 0.15)
 # tik po godini (samo kad brojač ide sporije od ~8 godina u sekundi)
 last = -1
 for t, y in V["YEARS"]:

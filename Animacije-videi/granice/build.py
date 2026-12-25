@@ -32,7 +32,7 @@ for i, x in enumerate(D["delovi"]):
     segs.append(s); t += s["dur"]
 DUR = round(t, 3)
 # ---------- sidra brojača, kamera, kartice, tačke ----------
-ANC, CAMK, CARDS, MKS, EVG, POPS, OVR, HLS, ARS, ALLM = [], [], [], [], [], [], [], [], [], []
+ANC, CAMK, CARDS, MKS, EVG, POPS, OVR, HLS, ARS, ALLM, FOTS = [], [], [], [], [], [], [], [], [], [], []
 for s in segs:
     for ti, m in s["marks"]: ALLM.append(s["w"][ti][0])
 ALLM.sort(); nxtm = lambda t: next((x for x in ALLM if x > t + 0.05), t + 4)
@@ -53,9 +53,19 @@ for s in segs:
             if len(v) >= 3: h["x"], h["y"] = px(float(v[1]), float(v[2]))
             HLS.append(h)
         elif typ == "A": c_, p_ = val.split("|"); ARS.append({"t": tw, "c": c_.lstrip("~"), "d": 1 if c_.startswith("~") else 0, "p": [[round(a, 1), round(b, 1)] for a, b in LL(p_)]})
+        elif typ == "F": v = (val.split("|") + ["", "", ""])[:4]; FOTS.append({"t": tw, "k": v[0], "a": v[1], "b": v[2], "m": v[3]})
         elif typ == "M":
             lo, la, nm, do = val.split(","); x, y = px(float(lo), float(la)); MKS.append({"a": tw, "do": fy(do), "x": round(x, 1), "y": round(y, 1), "n": nm})
 ANC.sort(key=lambda a: a[0])
+# ---------- slike (Wikimedia Commons): polaroid sa strane ili velika slika ----------
+FJ = json.load(open("slike/foto.json")); FOTS.sort(key=lambda f: f["t"])
+from PIL import Image as _Im
+for i, f in enumerate(FOTS):
+    ev, n = f["k"].rsplit("_", 1); f["src"] = FJ[ev][int(n)]["f"]; w_, h_ = _Im.open("slike/" + f["src"]).size; f["por"] = h_ > w_ * 1.05
+    nx = FOTS[i + 1]["t"] if i + 1 < len(FOTS) else 1e9
+    nc = next((c["t"] for c in CARDS if c["t"] > f["t"] + 0.3), 1e9)
+    f["e"] = round(min(nc - 0.1 if "B" in f["m"] else 1e9, f["t"] + (3.6 if "B" in f["m"] else 4.8), nx + (0.0 if "B" in f["m"] or "B" in FOTS[i + 1]["m"] else 0.7) if i + 1 < len(FOTS) else 1e9), 3)
+    pr = FOTS[i - 1] if i else None; f["st"] = (pr["st"] + 1) % 3 if pr and pr["e"] > f["t"] and "B" not in pr["m"] else 0
 if ANC[0][0] > 0: ANC.insert(0, [0, ANC[0][1], 0, 0])
 def god(t):
     if t <= ANC[0][0]: return ANC[0][1]
@@ -166,7 +176,7 @@ for k in range(N):
     if a and (not REPI or REPI[-1][1] is not None): REPI.append([k / FPS, None])
     if not a and REPI and REPI[-1][1] is None: REPI[-1][1] = k / FPS
 if REPI and REPI[-1][1] is None: REPI[-1][1] = DUR
-json.dump({"EVS": [[e["t"], e["D"], e["m"]] for e in EVS if e["m"] != "i"], "POPS": POPS, "ARS": [[a_["t"]] for a_ in ARS], "HLS": [[h["t"]] for h in HLS], "GH": [[x["t"], x["e"]] for x in GH], "DUR": DUR, "segs": [{k: v for k, v in s.items() if k not in ("toks", "marks")} for s in segs], "CARDS": CARDS, "ANC": ANC,
+json.dump({"EVS": [[e["t"], e["D"], e["m"]] for e in EVS if e["m"] != "i"], "POPS": POPS, "ARS": [[a_["t"]] for a_ in ARS], "FOT": [[f["t"], 1 if "B" in f["m"] else 0] for f in FOTS], "HLS": [[h["t"]] for h in HLS], "GH": [[x["t"], x["e"]] for x in GH], "DUR": DUR, "segs": [{k: v for k, v in s.items() if k not in ("toks", "marks")} for s in segs], "CARDS": CARDS, "ANC": ANC,
            "YEARS": [[round(k / FPS, 3), int(GY[k])] for k in range(1, N) if int(GY[k]) != int(GY[k - 1])]}, open("vreme.json", "w"))
 # ---------- natpisi (titlovi) ----------
 CAPS = []
@@ -223,6 +233,20 @@ def page(pi, T0, T1):
         H_.append(f'<div class="kt{" big" if c["big"] else ""}" id="k{i}"><div>{html.escape(c["a"])}<small>{html.escape(c["b"])}</small></div></div>')
         JS.append(f'tl.fromTo("#k{i}",{{opacity:0,x:{0 if c["big"] else -70},scale:{1.25 if c["big"] else 1}}},{{opacity:1,x:0,scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{L(c["t"] - 0.05)}); tl.to("#k{i}",{{opacity:0,x:{0 if c["big"] else -50},duration:0.22}},{L(b)});')
         if c["big"]: JS.append(f'tl.fromTo("#blic",{{opacity:0.35}},{{opacity:0,duration:0.3,immediateRender:false}},{L(c["t"] - 0.05)});')
+    os.makedirs(f"{d}/assets/ph", exist_ok=True); H_.append('<div id="dim"></div>')
+    for i, f in enumerate(FOTS):
+        if not inw(f["t"] - 0.6, f["e"] + 0.5) or f["e"] - 0.35 <= T0 + 0.05: continue
+        fn_ = os.path.basename(f["src"]); dst = f"{d}/assets/ph/{fn_}"
+        if not os.path.exists(dst): shutil.copy("slike/" + f["src"], dst)
+        big = "B" in f["m"]; lft = "L" in f["m"]; rot = [-3.2, 2.6, -1.4][f["st"]] if not big else 0
+        cls = "ph" + (" big" if big else "") + (" lf" if lft else "") + (" por" if f["por"] and not big else "") + f" s{f['st']}"
+        H_.append(f'<div class="{cls}" id="f{i}"><i class="pin"></i><div class="im"><img src="assets/ph/{fn_}" /></div><div class="t">{html.escape(f["a"])}</div><div class="s">{html.escape(f["b"])}</div></div>')
+        if big:
+            JS.append(f'tl.fromTo("#dim",{{opacity:0}},{{opacity:1,duration:0.35,immediateRender:false}},{L(f["t"] - 0.15)}); tl.to("#dim",{{opacity:0,duration:0.35}},{L(f["e"] - 0.3)});')
+            JS.append(f'tl.fromTo("#f{i}",{{opacity:0,scale:0.55,rotation:-4}},{{opacity:1,scale:1,rotation:0,duration:0.5,ease:"power3.out",immediateRender:false}},{L(f["t"] - 0.15)}); tl.to("#f{i}",{{opacity:0,scale:1.12,duration:0.35,ease:"power2.in"}},{L(f["e"] - 0.3)});')
+        else:
+            JS.append(f'tl.fromTo("#f{i}",{{opacity:0,y:-90,rotation:{rot - 9},scale:1.18}},{{opacity:1,y:0,rotation:{rot},scale:1,duration:0.5,ease:"back.out(1.7)",immediateRender:false}},{L(f["t"] - 0.2)}); tl.to("#f{i}",{{opacity:0,x:{-160 if lft else 160},rotation:{rot + (-7 if lft else 7)},duration:0.35,ease:"power2.in"}},{L(f["e"] - 0.35)});')
+        JS.append(f'tl.fromTo("#f{i} img",{{scale:1.0,xPercent:0}},{{scale:1.14,xPercent:{2 if i % 2 else -2},duration:{f["e"] - f["t"] + 0.2:.2f},ease:"none",immediateRender:false}},{L(f["t"] - 0.2)});')
     for ci, (a, e, ws, wt) in enumerate(CAPS):
         if not inw(a, e): continue
         if ci + 1 < len(CAPS): e = min(e + 0.25, CAPS[ci + 1][0] - 0.03)
@@ -248,7 +272,7 @@ window.__hf.buildReady["mapa"] = new Promise(function (res, rej) {{ window.__map
   <canvas id="mapa" class="clip" width="1920" height="1080" data-start="0" data-duration="{DL}" data-track-index="0"></canvas>
   <div id="vin" class="clip" data-start="0" data-duration="{DL}" data-track-index="1"></div>
   <div id="scn" class="clip" data-start="0" data-duration="{DL}" data-track-index="2" data-layout-allow-overlap>{"".join(H_)}</div>
-  <div id="atr" class="clip" data-start="0" data-duration="{DL}" data-track-index="3">Satelit: Esri, Maxar, Earthstar Geographics · Granice: OpenHistoricalMap (ODbL), CShapes 2.0 · Zastave: flag-icons (MIT)</div>
+  <div id="atr" class="clip" data-start="0" data-duration="{DL}" data-track-index="3">Satelit: Esri, Maxar, Earthstar Geographics · Granice: OpenHistoricalMap (ODbL), CShapes 2.0 · Zastave: flag-icons (MIT) · Slike: Wikimedia Commons (autori u opisu)</div>
   <div id="blic" class="clip" data-start="0" data-duration="{DL}" data-track-index="4"></div>
 </div>
 <script>window.__DATA = {json.dumps(data, ensure_ascii=False, separators=(",", ":"))};</script>

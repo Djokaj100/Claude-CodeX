@@ -59,6 +59,46 @@ proglašava nezavisnost, koju [[H:rs,20.46,44.82]]Srbija ne priznaje. [[K:21.7,4
 a nastalo je više od deset novih. [[S:2025-06-01]]Granice koje danas izgledaju večne, mlađe su od jednog ljudskog života. [[K:21.5,43.2,17]]Koja promena vas je najviše iznenadila?
 [[H:*]]Pišite u komentarima, i zapratite [[C:GEO BALKAN|ZAPRATI]]Geo Balkan za još ovakvih priča."""),
 ]
+# slike: (deo, reč, koja po redu, oznaka) -> [[F:slika|NASLOV|podnaslov|B=velika]] ispred te reči
+import re
+FOT = [("ustanak", "Orašcu", 1, "karadjordje_0|ORAŠAC, 1804.|Prvi srpski ustanak|"), ("ustanak", "Karađorđa.", 1, "karadjordje_1|KARAĐORĐE|vođa ustanka|"),
+       ("ustanak", "Dubrovačku", 1, "dubrovnik_0|DUBROVNIK|kraj republike · 1808.|"), ("ustanak", "Ilirske", 1, "ilirske_0|NAPOLEON|Ilirske provincije · 1809.|"),
+       ("ustanak", "Miloš", 1, "milos_1|MILOŠ OBRENOVIĆ|vođa drugog ustanka|"), ("ustanak", "Drugi", 1, "milos_0|TAKOVO, 1815.|Drugi srpski ustanak|"),
+       ("ustanak", "Bečki", 1, "bec_0|BEČKI KONGRES|1815.|"),
+       ("grcka", "Grci", 1, "grcka_0|ALEKSANDAR IPSILANTI|grčki ustanak · 1821.|"), ("grcka", "Britanija,", 1, "grcka_1|LORD BAJRON U MESOLONGIJU|1824.|"),
+       ("grcka", "kasnije", 1, "grcka30_0|KRALJ OTON|prvi kralj Grčke · 1832.|"),
+       ("sredina", "revolucija", 1, "1848_0|MAJSKA SKUPŠTINA|Sremski Karlovci · 1848.|"), ("sredina", "Vlaška", 1, "rumunija_0|UJEDINJENJE|Vlaška i Moldavija · 1859.|"),
+       ("sredina", "Rumunija.", 1, "rumunija_1|ALEKSANDAR JOAN KUZA|prvi knez Rumunije|"), ("sredina", "Jonska", 1, "jonska_0|JONSKA OSTRVA|uz Grčku · 1864.|"),
+       ("sredina", "poslednji", 1, "1867_0|KNEZ MIHAILO|gradovi predati · 1867.|"),
+       ("berlin", "izbija", 1, "hercegovina_0|HERCEGOVAČKI USTANAK|1875.|"), ("berlin", "Srbija", 1, "hercegovina_1|RAT SA TURSKOM|1876.|"),
+       ("berlin", "Rusija.", 1, "rusturski_0|ŠIPKA|rusko-turski rat · 1877.|"), ("berlin", "pobede,", 1, "berlin_0|BERLINSKI KONGRES|13. jul 1878.|B"),
+       ("kraj19", "kraljevina.", 1, "kraljevina_0|KRALJ MILAN|Kraljevina Srbija · 1882.|"), ("kraj19", "ujedinjuje", 1, "slivnica_0|UJEDINJENJE BUGARSKE|1885.|"),
+       ("kraj19", "Krit", 1, "krit_0|KRIT|autonomija · 1898.|"), ("kraj19", "šoka", 1, "1908_0|ANEKSIONA KRIZA|1908.|"),
+       ("balkanski", "zajedno", 1, "balkanski1_1|NA NOŽ!|Prvi balkanski rat · 1912.|"), ("balkanski", "gube", 1, "balkanski1_0|ULAZAK U SOLUN|1912.|"),
+       ("balkanski", "svađaju", 1, "balkanski2_0|DRUGI BALKANSKI RAT|1913.|"), ("balkanski", "Srbija", 2, "balkanski2_1|MIR U BUKUREŠTU|avgust 1913.|"),
+       ("prvi", "ubijen", 1, "sarajevo_0|ATENTAT U SARAJEVU|28. jun 1914.|B"), ("prvi", "povlači", 1, "povlacenje_0|POVLAČENJE PREKO ALBANIJE|1915.|"),
+       ("prvi", "Albanije.", 1, "povlacenje_1|ALBANSKA GOLGOTA|zima 1915.|"), ("prvi", "Beogradu", 1, "1918_1|PROGLAŠENJE KRALJEVSTVA|1. decembar 1918.|"),
+       ("prvi", "Mirovni", 1, "1918_0|NIKOLA PAŠIĆ|mirovna konferencija · 1919.|"),
+       ("izmedju", "Osmansko", 1, "turska_0|ATATURK|Republika Turska · 1923.|"), ("izmedju", "Rijeka", 1, "rijeka_0|RIJEKA|uz Italiju · 1924.|"),
+       ("izmedju", "Aleksandar", 1, "aleksandar_0|KRALJ ALEKSANDAR|1929.|"), ("izmedju", "okupira", 1, "albanija39_0|ITALIJA U ALBANIJI|1939.|"),
+       ("izmedju", "Besarabiju", 1, "1940_0|BESARABIJA|Sovjeti · 1940.|"),
+       ("drugi", "pada", 1, "aprilski_0|APRILSKI RAT|1941.|"), ("drugi", "kapitulira,", 1, "1943_0|KAPITULACIJA ITALIJE|1943.|"),
+       ("drugi", "gotov,", 1, "1945_0|OSLOBOĐENJE|1945.|"), ("drugi", "federacija", 1, "1945_1|JOSIP BROZ TITO|FNR Jugoslavija|"),
+       ("hladni", "Hiljadu", 1, "trst_1|MIROVNA KONFERENCIJA|Pariz · 1946–1947.|"), ("hladni", "Trst", 1, "trst_0|GRANICA KOD TRSTA|slobodna teritorija · 1947.|"),
+       ("hladni", "Tito.", 1, "tito80_0|SAHRANA TITA|maj 1980.|B"),
+       ("raspad", "proglašavaju", 1, "1991_0|RAT U SLOVENIJI|1991.|"), ("raspad", "Počinju", 1, "1991_1|VUKOVAR|1991.|"),
+       ("raspad", "traju", 1, "makedonija_0|SARAJEVO|opsada · 1992–1995.|"),
+       ("danas", "referendumu", 1, "2006_0|CRNA GORA|referendum · 2006.|"), ("danas", "menja", 1, "2019_0|PRESPANSKI SPORAZUM|2018.|")]
+def _ins(src, w, n, mk):
+    parts = re.split(r"(\[\[.*?\]\]|\s+)", src); c = 0
+    for i, p in enumerate(parts):
+        if p == w:
+            c += 1
+            if c == n: parts[i] = f"[[F:{mk}]]" + p; return "".join(parts)
+    raise SystemExit(f"nema reči {w} #{n}")
+P = [(k, t) for k, t in P]
+for k_, w_, n_, mk_ in FOT:
+    j = next(i for i, (k, t) in enumerate(P) if k == k_); P[j] = (k_, _ins(" ".join(P[j][1].split()), w_, n_, mk_))
 json.dump({"naslov": "Granice Balkana kroz svaku godinu, 1800 → danas", "delovi": [{"id": k, "src": " ".join(t.split())} for k, t in P]}, open("sadrzaj.json", "w"), ensure_ascii=False, indent=1)
 import re
 n = sum(len(re.sub(r"\[\[.*?\]\]", " ", t).split()) for _, t in P); print("reči", n, "≈", round(n / 2.3 / 60, 1), "min")
