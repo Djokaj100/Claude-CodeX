@@ -2,7 +2,7 @@
 import json, os, html, re, soundfile as sf
 from pyproj import Transformer
 H = os.path.dirname(os.path.abspath(__file__)); os.chdir(H)
-GL = "glas"; TX = json.load(open("tekst.json"))
+GL = "glas_b"; TX = json.load(open("tekst.json"))
 dur = lambda k: (lambda d: len(d[0]) / d[1])(sf.read(f"{GL}/{k}.wav"))
 WD = {k: json.load(open(f"{GL}/{k}.json")) for k, _ in TX}
 GEO = json.load(open("../video/assets/geo.json")); SAD = json.load(open("../video/assets/sadrzaj.json"))
@@ -11,17 +11,17 @@ P3857 = Transformer.from_crs("EPSG:4326", "EPSG:3857", always_xy=True)
 def mpx(x, y): return [(x - M["W"]) / 50.0, (M["N"] - y) / 50.0]
 def georef(lon, lat, half, res):
     x, y = P3857.transform(lon, lat); o = mpx(x - half, y + half); return {"x": o[0], "y": o[1], "k": res / 50.0}
-REG = georef(20.92, 44.02, 30000, 25.0); FAB = georef(20.903, 43.999, 6000, 5.0)
-fp = lambda ix, iy: [FAB["x"] + ix * FAB["k"], FAB["y"] + iy * FAB["k"]]
+REG = georef(20.92, 44.02, 30000, 18.75); FAB = georef(20.903, 43.999, 6000, 2.5); FAB0 = georef(20.903, 43.999, 6000, 5.0)
+fp = lambda ix, iy: [FAB0["x"] + ix * FAB0["k"], FAB0["y"] + iy * FAB0["k"]]
 POLY = [fp(x * 2, y * 2) for x, y in [(440, 620), (470, 600), (590, 560), (640, 545), (670, 560), (670, 610), (600, 650), (560, 665), (490, 690), (445, 680)]]
 PC = fp(1110, 1240)                                           # centar hala
 KG = next(b for z in SAD["zemlje"] for b in z["brendovi"] if b["name"] == "Zastava")
 xs = [p[0] for r in GEO["country"] for p in r]; ys = [p[1] for r in GEO["country"] for p in r]
 FULL = [(min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, max(max(xs) - min(xs), (max(ys) - min(ys)) * 16 / 9) * 1.08]
 # --- raspored glasa
-V = {}; t = 0.6; GAP = {"k1": 0.45, "k2": 0.5, "k3": 1.35, "k4": 0.5, "k5": 0.5, "k6": 1.3, "k7": 1.0}
+V = {}; t = 0.35; GAP = {"k1": 0.15, "k2": 0.22, "k3": 0.85, "k4": 0.22, "k5": 0.22, "k6": 0.85, "k7": 0.6}
 for k, _ in TX: V[k] = round(t, 3); t += dur(k) + GAP[k]
-DUR = round(t + 1.6, 3)
+DUR = round(t + 1.2, 3)
 def wt(k, pre, n=1):  # vreme n-te reči koja počinje sa pre
     c = 0
     for (a, b, _), tok in zip(WD[k]["words"], WD[k]["tokens"]):
@@ -34,13 +34,20 @@ ke = lambda k: round(V[k] + WD[k]["words"][-1][1], 3)
 POL = [("fica", "FIĆA · 1955.", 30, -17, -7, 21, wt("k3", "Fića")), ("stojadin", "STOJADIN · 1971.", 52, -1, 5, 21, wt("k3", "Stojadin")),
        ("jugo", "JUGO · 1980.", 33, 17, -3, 25, wt("k3", "Jugo"))]
 JG = [PC[0] + 33, PC[1] + 17]
-T_IN = ke("k3") + 0.15; T_OVL = T_IN + 1.05; T_OUT = ke("k6") + 0.2; T_BACK = T_OUT + 0.9
-CAM = [[0, FULL[0], FULL[1], FULL[2] * 1.04], [wt("k1", "Spustimo") - 0.2, FULL[0], FULL[1] - 300, FULL[2] * 0.93],
-       [V["k2"] - 0.25, KG["px"][0], KG["px"][1] + 60, 1500], [V["k2"] + 1.6, PC[0] + 12, PC[1] + 4, 150],
-       [POL[0][6] - 0.3, PC[0] + 14, PC[1] + 2, 138], [T_IN, PC[0] + 20, PC[1] + 2, 132], [T_OVL, JG[0], JG[1] - 1, 26],
-       [T_OUT, JG[0], JG[1] - 1, 26], [T_BACK, PC[0] + 16, PC[1], 140], [T_BACK + 1.4, PC[0] + 12, PC[1], 160],
-       [V["k7"] + 3.2, KG["px"][0], KG["px"][1] + 60, 1500], [V["k7"] + 6.0, FULL[0], FULL[1], FULL[2] * 0.98], [DUR, FULL[0], FULL[1], FULL[2] * 0.96]]
+T_IN = ke("k3") + 0.08; T_OVL = T_IN + 0.75; T_OUT = ke("k6") + 0.12; T_BACK = T_OUT + 0.65
+CAM = [[0, FULL[0] - 4400, FULL[1], FULL[2] * 1.02], [wt("k1", "Spustimo") - 0.15, FULL[0] - 3900, FULL[1] - 300, FULL[2] * 0.9],
+       [V["k2"] - 0.25, KG["px"][0], KG["px"][1] + 60, 1500], [V["k2"] + 1.2, PC[0] + 4, PC[1] + 4, 150],
+       [POL[0][6] - 0.3, PC[0] + 3, PC[1] + 2, 138], [T_IN, PC[0] + 3, PC[1] + 2, 134], [T_OVL, JG[0], JG[1] - 1, 26],
+       [T_OUT, JG[0], JG[1] - 1, 26], [T_BACK, PC[0] + 8, PC[1], 140], [T_BACK + 1.1, PC[0] + 4, PC[1], 160],
+       [V["k7"] + 2.6, KG["px"][0], KG["px"][1] + 60, 1500], [V["k7"] + 4.6, FULL[0] - 1800, FULL[1], FULL[2] * 0.98], [DUR, FULL[0], FULL[1], FULL[2] * 0.96]]
 EV = {"slide": wt("k2", "hale"), "label": wt("k2", "Zastave")}
+
+xs0, ys0 = min(xs), min(ys); SC = 300 / max(max(xs) - xs0, max(ys) - ys0)
+def ring_d(r): pts = r[::max(1, len(r) // 160)]; return "M" + " L".join(f"{(x - xs0) * SC:.1f} {(y - ys0) * SC:.1f}" for x, y in pts) + " Z"
+MM = '<svg width="320" height="320" viewBox="-10 -10 320 320">' + "".join(f'<path d="{ring_d(r)}" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.55)" stroke-width="1.6"/>' for c in GEO["countries"].values() for r in c if len(r) > 40) + \
+     "".join(f'<path d="{ring_d(r)}" fill="none" stroke="#fff" stroke-width="2.6"/>' for r in GEO["country"] if len(r) > 40) + \
+     f'<circle cx="{(KG["px"][0] - xs0) * SC:.1f}" cy="{(KG["px"][1] - ys0) * SC:.1f}" r="9" fill="#ffd21f"/><circle class="pu" cx="{(KG["px"][0] - xs0) * SC:.1f}" cy="{(KG["px"][1] - ys0) * SC:.1f}" r="18" fill="none" stroke="#ffd21f" stroke-width="3"/></svg>'
+MOD = [("1955.", "FIĆA", POL[0][6]), ("1971.", "STOJADIN", POL[1][6]), ("1980.", "JUGO", POL[2][6])]
 # --- vremenska linija (scena u slici)
 Y0, Y1 = 1950, 2012
 ms = [(1955, "FIĆA", "", T_OVL - 0.2), (1971, "STOJADIN", "", T_OVL - 0.1), (1980, "PRVI JUGO", "y", T_OVL + 0.1), (1985, "AMERIKA", "y", wt("k4", "Ameriku")),
@@ -69,7 +76,7 @@ CT = [list(map(float, re.match(r"cap\(\d+,([\d.]+),([\d.]+)", c).groups())) for 
 cap_js = [re.sub(r"^cap\((\d+),([\d.]+),([\d.]+)", lambda m: f"cap({m.group(1)},{m.group(2)},{min(float(m.group(3)), CT[j + 1][0] - 0.02) if j + 1 < len(CT) else float(m.group(3)):.3f}", c) for j, c in enumerate(cap_js)]
 data = {"CAM": CAM, "GEO": {"country": GEO["country"], "countries": GEO["countries"], "OV": GEO["OV"]}, "MID": MID, "REG": REG, "FAB": FAB, "POLY": POLY, "PC": PC,
         "POL": [{"src": a, "lab": b, "x": PC[0] + c, "y": PC[1] + d, "r": e, "w": f, "t": g} for a, b, c, d, e, f, g in POL], "EV": EV, "KG": KG["px"], "DUR": DUR,
-        "T_IN": T_IN, "T_OVL": T_OVL, "T_OUT": T_OUT, "T_BACK": T_BACK, "T_END": V["k7"] + 4.0}
+        "T_IN": T_IN, "T_OVL": T_OVL, "T_OUT": T_OUT, "T_BACK": T_BACK, "T_END": V["k7"] + 4.0, "T_L1": wt("k1", "Spustimo") + 0.1}
 ms_js = "".join(f'mk("#m{i}",{t:.3f});' for i, (_, _, _, t) in enumerate(ms))
 prog = "".join(f'tl.to("#axf",{{scaleX:{(xp(y) - 160) / 1600:.4f},duration:0.6,ease:"power2.out"}},{t:.3f});' for y, _, _, t in ms)
 cnt_js = "".join(f'cn("#{cid}",{t:.3f},{v},{json.dumps(suf)});' for cid, _, _, t, v, suf in CNT)
@@ -124,6 +131,17 @@ html,body{{margin:0;background:#0b1a2a}}
 .cap span.on{{color:#ffd21f}}
 #zn{{position:absolute;left:40px;top:34px;display:flex;align-items:center;gap:16px;background:rgba(12,14,18,.78);padding:10px 22px 10px 12px;border-radius:12px;font:800 34px Montserrat;color:#fff;letter-spacing:2px;opacity:0}}
 #zn img{{height:44px;border-radius:5px}}
+#lp1{{position:absolute;left:70px;top:300px;opacity:0;z-index:20}}
+#lp1 .a{{font:900 120px Montserrat;color:#fff;letter-spacing:2px;line-height:1;text-shadow:0 8px 30px rgba(0,0,0,.7)}}
+#lp1 .b{{font:800 46px Montserrat;color:#ffd21f;letter-spacing:8px;margin-top:10px;text-shadow:0 4px 18px rgba(0,0,0,.7)}}
+#lp1 .c{{display:flex;align-items:center;gap:16px;margin-top:26px;font:700 30px "Open Sans";color:#dfe7ef}} #lp1 .c img{{height:46px;border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.5)}}
+#lp1 .d{{margin-top:34px;display:flex;gap:18px}} #lp1 .d div{{background:rgba(12,14,18,.78);border-left:6px solid #ffd21f;border-radius:10px;padding:10px 20px 12px;color:#fff;font:800 40px Montserrat}} #lp1 .d small{{display:block;font:600 19px "Open Sans";color:#9fb3c8;letter-spacing:2px}}
+#lp2{{position:absolute;left:54px;top:120px;width:380px;opacity:0;z-index:20;background:rgba(10,14,20,.82);border-radius:20px;padding:24px 26px 26px;box-shadow:0 16px 40px rgba(0,0,0,.5)}}
+#lp2 h3{{margin:0 0 4px;font:900 44px Montserrat;color:#fff;letter-spacing:2px}} #lp2 h4{{margin:0 0 14px;font:700 20px "Open Sans";color:#ffd21f;letter-spacing:3px}}
+#lp2 svg{{display:block;width:320px;height:320px;margin:0 auto 10px}} #lp2 .pu{{transform-origin:center;transform-box:fill-box}}
+.md{{display:flex;align-items:center;gap:14px;font:800 30px Montserrat;color:rgba(255,255,255,.3);padding:8px 0;border-top:1px solid rgba(255,255,255,.1)}} .md b{{font:800 24px "Open Sans";width:84px}}
+.md.on{{color:#fff}} .md.on b{{color:#ffd21f}}
+#atr{{position:absolute;right:22px;bottom:12px;font:600 15px "Open Sans";color:rgba(255,255,255,.6);z-index:65;text-shadow:0 1px 3px #000}}
 #kraj{{position:absolute;left:0;top:96px;width:1920px;text-align:center;font:900 92px Montserrat;color:#fff;opacity:0;text-shadow:0 6px 22px rgba(0,0,0,.8)}}
 #kraj b{{color:#ffd21f}}
 #kraj div{{font:700 30px "Open Sans";letter-spacing:10px;color:#dfe7ef;margin-top:6px}}
@@ -139,8 +157,11 @@ html,body{{margin:0;background:#0b1a2a}}
     <div id="ovt">JUGO <b>1980 – 2008</b></div><div id="ovs">ZASTAVA · KRAGUJEVAC</div>
     <div id="ovj"><img src="assets/jugo.png" /></div><div id="cns">{cnt_html}</div><div id="tlw">{tl_html}</div><div id="crv"></div></div>
   <div id="zn" class="clip" data-start="0" data-duration="{DUR}" data-track-index="5"><img src="assets/srb.png" />SRBIJA · KRAGUJEVAC</div>
+  <div id="lp1" class="clip" data-start="0" data-duration="{DUR}" data-track-index="11"><div class="a">KRAGUJEVAC</div><div class="b">GRAD AUTOMOBILA</div><div class="c"><img src="assets/srb.png" />Srbija · Jugoslavija</div><div class="d"><div>1853.<small>TOPOLIVNICA</small></div><div>1955.<small>PRVI FIĆA</small></div><div>1980.<small>PRVI JUGO</small></div></div></div>
+  <div id="lp2" class="clip" data-start="0" data-duration="{DUR}" data-track-index="12"><h3>ZASTAVA</h3><h4>KRAGUJEVAC · SRBIJA</h4>{MM}{"".join(f'<div class="md" id="md{i}"><b>{y}</b>{n}</div>' for i, (y, n, _) in enumerate(MOD))}</div>
   <div id="kraj" class="clip" data-start="0" data-duration="{DUR}" data-track-index="6">FABRIKE <b>JUGOSLAVIJE</b><div>ZASTAVA · 1953 – 2008</div></div>
   <div id="caps" class="clip" data-start="0" data-duration="{DUR}" data-track-index="7">{"".join(caps)}</div>
+  <div id="atr" class="clip" data-start="0" data-duration="{DUR}" data-track-index="13">Satelitski snimci: Copernicus Sentinel-2, Esri, Maxar, Earthstar Geographics</div>
   <div id="blic" class="clip" data-start="0" data-duration="{DUR}" data-track-index="8"></div>
   <audio id="zvuk" src="assets/final.mp3" data-start="0" data-duration="{DUR}" data-volume="1" data-track-index="10"></audio>
 </div>
@@ -158,19 +179,26 @@ function cn(s,t,v,suf){{ tl.fromTo(s,{{opacity:0,x:40}},{{opacity:1,x:0,duration
 {ms_js}{prog}{cnt_js}
 tl.fromTo("#zn",{{opacity:0,x:-30}},{{opacity:1,x:0,duration:0.4,immediateRender:false}},{V["k2"] - 0.2:.3f}); tl.to("#zn",{{opacity:0,duration:0.3}},{T_IN:.3f});
 tl.fromTo("#zn",{{opacity:0}},{{opacity:1,duration:0.4,immediateRender:false}},{T_BACK:.3f}); tl.to("#zn",{{opacity:0,duration:0.3}},{V["k7"] + 2.8:.3f});
-tl.fromTo("#ovl",{{opacity:0,scale:0.35}},{{opacity:1,scale:1,duration:0.75,ease:"power3.inOut",immediateRender:false}},{T_OVL - 0.55:.3f});
+tl.fromTo("#ovl",{{opacity:0,scale:0.35}},{{opacity:1,scale:1,duration:0.55,ease:"power3.inOut",immediateRender:false}},{T_OVL - 0.45:.3f});
 tl.fromTo("#ovj",{{x:-120,opacity:0}},{{x:0,opacity:1,duration:0.7,ease:"power3.out",immediateRender:false}},{T_OVL - 0.2:.3f});
 tl.to("#ovj",{{x:30,duration:{T_OUT - T_OVL:.2f},ease:"none"}},{T_OVL + 0.5:.3f});
 tl.to("#ovj img",{{filter:"grayscale(.85) brightness(.8)",duration:0.6}},{BOMB:.3f});
 tl.fromTo("#crv",{{opacity:0.75}},{{opacity:0,duration:1.4,ease:"power2.out",immediateRender:false}},{BOMB:.3f});
 tl.fromTo("#ovl",{{x:-22,y:12}},{{x:0,y:0,duration:0.5,ease:"elastic.out(1,0.3)",immediateRender:false}},{BOMB:.3f});
 tl.fromTo("#blic",{{opacity:0.55}},{{opacity:0,duration:0.35,immediateRender:false}},{BOMB:.3f});
-tl.to("#ovl",{{opacity:0,scale:0.35,duration:0.75,ease:"power3.inOut"}},{T_OUT:.3f});
-tl.fromTo("#kraj",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.6,ease:"back.out(2)",immediateRender:false}},{V["k7"] + 5.6:.3f});
+tl.to("#ovl",{{opacity:0,scale:0.35,duration:0.55,ease:"power3.inOut"}},{T_OUT:.3f});
+tl.fromTo("#kraj",{{opacity:0,y:30}},{{opacity:1,y:0,duration:0.5,ease:"back.out(2)",immediateRender:false}},{V["k7"] + 4.2:.3f});
 tl.fromTo("#blic",{{opacity:0.4}},{{opacity:0,duration:0.3,immediateRender:false}},{EV["slide"]:.3f});
+tl.fromTo("#lp1",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false}},0.25);
+tl.fromTo("#lp1 .d div",{{opacity:0,y:20}},{{opacity:1,y:0,duration:0.3,stagger:0.18,ease:"back.out(2)",immediateRender:false}},0.9);
+tl.to("#lp1",{{opacity:0,x:-60,duration:0.35,ease:"power2.in"}},{V["k2"] - 0.6:.3f});
+tl.fromTo("#lp2",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:0.45,ease:"power3.out",immediateRender:false}},{EV["label"]:.3f}); tl.to("#lp2",{{opacity:0,x:-60,duration:0.3}},{T_IN:.3f});
+tl.fromTo("#lp2",{{opacity:0,x:-60}},{{opacity:1,x:0,duration:0.4,immediateRender:false}},{T_BACK + 0.2:.3f}); tl.to("#lp2",{{opacity:0,x:-60,duration:0.3}},{V["k7"] + 2.4:.3f});
+tl.fromTo("#lp2 .pu",{{scale:0.6,opacity:1}},{{scale:1.8,opacity:0,duration:1.1,repeat:40,ease:"power1.out",immediateRender:false}},{EV["label"]:.3f});
+{"".join(f'tl.set("#md{i}",{{className:"md on"}},{t:.3f});tl.fromTo("#md{i}",{{x:-14}},{{x:0,duration:0.3,ease:"back.out(3)",immediateRender:false}},{t:.3f});' for i, (_, _, t) in enumerate(MOD))}
 window.__timelines = window.__timelines || {{}}; window.__timelines["main"] = tl; tl.seek(0);
 </script></body></html>'''
 open("video/index.html", "w").write(page)
 json.dump({"V": V, "DUR": DUR, "T_IN": T_IN, "T_OVL": T_OVL, "T_OUT": T_OUT, "T_BACK": T_BACK, "BOMB": BOMB, "POL": [p[6] for p in POL], "MS": [m[3] for m in ms], "CNT": [c[3] for c in CNT],
-           "DIVE": CAM[1][0], "END": V["k7"] + 5.6}, open("vreme.json", "w"), indent=1)
+           "DIVE": CAM[1][0], "END": V["k7"] + 4.2}, open("vreme.json", "w"), indent=1)
 print("trajanje", DUR)

@@ -1,0 +1,5 @@
+1. (0:00-0:04) Početak izgleda prazno: mapa Jugoslavije, logo Zastave desno, a leva strana je skroz prazna. Popuniti levu stranu.
+2. (0:00-0:04) Izgovor „Kragujevac. Grad automobila. Spustimo se bliže.“ zvuči kao da priča Rus. Mora prirodno, na srpskom.
+3. (0:13-0:22) Kod fabrike leva strana je prazna. Slike Fiće, Stojadina i Juga NE pomerati na sredinu: ostaju gde su, a LEVO treba dodati još nešto da i ta strana bude popunjena.
+4. (ceo sample) Pace je mnogo spor, sve deluje usporeno. Ubrzati ceo video (glas, pauze, prelaze, animacije). Ne mora više da traje 1 minut.
+5. (zum na satelit, Kragujevac i hale) Kad zumiramo, satelitska mapa mora da izgleda mnogo bistrije i čistije (oštrija slika, bez mutnoće).

@@ -14,7 +14,7 @@ mus = body[:n] * 0.32; vo = np.zeros((n, 2), np.float32); fx = np.zeros((n, 2), 
 def put(b, s, t, g):
     a = int(t * R); e = min(n, a + len(s))
     if 0 <= a < n: b[a:e] += s[:e - a] * g
-for k, t in V["V"].items(): put(vo, nm(rd(f"glas/{k}.wav")), t, 0.9)
+for k, t in V["V"].items(): put(vo, nm(rd(f"glas_b/{k}.wav")), t, 0.9)
 env = uniform_filter1d(uniform_filter1d((np.abs(vo).max(1) > 0.01).astype(np.float32), int(0.25 * R)), int(0.6 * R))
 S = "/root/Animacije-videi/shiratori/film6/assets/zvuk/"; L = lambda f: nm(rd(S + f))
 wh, whc, pop, imp, clk, rise = L("whoosh.mp3"), L("whoosh-cinematic.mp3"), L("pop.mp3"), L("impact-bass-1.mp3"), L("click.mp3"), L("riser.mp3")

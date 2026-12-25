@@ -13,9 +13,9 @@ def srcir(t):
         out.append(w.replace(core, FIX[core]) if core in FIX else cir(w))
     return " ".join(out)
 def eleven(k, t):
-    t = srcir(t)
+    V3 = k in ("k1",); t = t if V3 else srcir(t)
     # ključ dodaje proksi okruženja (network secret); ovde se šalje samo zamena
-    body = json.dumps({"text": t, "model_id": "eleven_v4", "language_code": "sr",
+    body = json.dumps({"text": t, "model_id": "eleven_v3" if V3 else "eleven_v4", "language_code": "sr",
                        "voice_settings": {"stability": 0.6, "similarity_boost": 0.8, "style": 0.25, "use_speaker_boost": True, "speed": 1.06}}).encode()
     body = json.dumps({k2: v for k2, v in json.loads(body).items() if v is not None}).encode()
     rq = urllib.request.Request(f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE}/with-timestamps?output_format=mp3_44100_128", data=body,
