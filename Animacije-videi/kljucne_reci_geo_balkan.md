@@ -21,3 +21,24 @@ kako je nastala jugoslavija (15), bivša jugoslavija (23), jugoslavija dokumenta
 
 ## Tagovi za Fabrike Jugoslavije
 istorija jugoslavije, jugoslavija, sfrj, bivša jugoslavija, jugoslavija danas, jugoslavija dokumentarac, yugoslavia history, balkan history, yugoslavia, balkan, tito, fabrike jugoslavije, zastava, jugo, fića
+
+## Dodatno (vidIQ, mape / ex-yu / pitanja)
+| ključna reč | mesečno | konkurencija | ocena |
+|---|---|---|---|
+| map animation | ~5 mil | 41 | 84 |
+| europe map | ~204.000 | 27 | 77 |
+| ex yu | ~31.800 | 25 | 70 |
+| balkan mapper | ~52.700 | 39 | 67 |
+| divlje jagode | ~43.700 | 31 | 69 |
+| balkan music | ~72.500 | 35 | 69 |
+| north macedonia | ~96.000 | 52 | 64 |
+
+### Pitanja koja ljudi traže (ideje za videe)
+- how tito held yugoslavia together (~14.500, konk. 36)
+- who thought yugoslavia was a good idea? (~13.300)
+- why did yugoslavia fall apart (~7.100, +92%)
+- how yugoslavia fell in eleven days in april 1941 (~4.600, konk. 26)
+- why did yugoslavia fall apart while czechoslovakia split peacefully? (~4.300, konk. 28)
+- what things cost in yugoslavia (malo pretraga, konk. 26)
+- how strong would yugoslavia be today? / what if yugoslavia never fell
+- why yugoslavia split into 7 countries
