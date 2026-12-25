@@ -19,9 +19,9 @@ add("hook", "hook", 0.35, 0.4)
 add("intro", "intro", 0.9, 0.7)
 NB = sum(len(z["brendovi"]) for z in D["zemlje"]); idx = 0
 for z in D["zemlje"]:
-    add("zemlja", f"z_{z['id']}", 1.6, 0.5, z=z["id"])
+    add("zemlja", f"z_{z['id']}", 2.4, 0.9, z=z["id"])
     for i, b in enumerate(z["brendovi"]):
-        idx += 1; add("brend", f"b_{z['id']}_{i}", 1.25, 0.75, z=z["id"], i=i, n=idx)
+        idx += 1; add("brend", f"b_{z['id']}_{i}", 1.35, 1.55, z=z["id"], i=i, n=idx)
 add("outro", "outro", 1.8, 3.2)
 DUR = round(t, 3)
 HK = []
@@ -84,7 +84,7 @@ for s in segs:
     if s["kind"] != "brend": continue
     w = words(s["key"]); toks = w["tokens"]; ws = w["words"]; it = produkti.P.get((s["z"], s["i"]), []); q = 0; parts = []
     t_card = s["start"] + 1.0 / 1.05; t_end = s["start"] + s["dur"] - 0.25
-    if (s["z"], s["i"]) == ("HRV", 1):
+    if False:
         def at(pre):
             for j, x in enumerate(toks):
                 if x.startswith(pre): return s["vo"] + ws[j][0]
@@ -133,7 +133,7 @@ for s in segs:
     if s["kind"] == "zemlja":
         z = Z[s["z"]]; nb = len(z["brendovi"])
         fl = f'<img src="assets/zastave/{FLAG[z["id"]]}.png" />'; nm = z["naziv"].upper()
-        ttl.append(f'<div class="zt" id="t{z["id"]}"><div class="ztn" style="font-size:{150 if len(nm) <= 12 else 112}px">{html.escape(nm)}</div><div class="ztf">{fl}</div><div class="zts">{nb} {"BRENDA" if nb in (2, 3, 4) or (nb % 10 in (2, 3, 4) and nb // 10 != 1) else "BRENDOVA"}</div></div>')
+        ttl.append(f'<div class="zt" id="t{z["id"]}"><div class="ztn" style="font-size:{150 if len(nm) <= 12 else 112}px">{html.escape(nm)}</div><div class="ztf">{fl}</div><div class="zts">{nb} {"FABRIKA" if nb == 1 or nb >= 5 else "FABRIKE"}</div></div>')
         card_js.append(f'big("#t{z["id"]}",{s["start"] + 0.9:.3f},{s["start"] + s["dur"] + 0.2:.3f});')
         card_js.append(f'tl.set("#zn",{{textContent:{json.dumps(z["naziv"].upper())}}},{s["start"]:.3f});')
         card_js.append(f'tl.set("#zf",{{attr:{{src:"assets/zastave/{FLAG[z["id"]]}.png"}}}},{s["start"]:.3f});')
@@ -217,8 +217,8 @@ page = f'''<!doctype html>
     <div id="chip"><img id="zf" src="assets/zastave/svn.png" /><span id="zn">BALKAN</span></div>
     {chr(10).join(cards)}
     {chr(10).join(ttl)}
-    <div id="naslov"><div class="a">BRENDOVI <b>BALKANA</b></div><div class="s">6 ZEMALJA · {NB} BRENDOVA</div></div>
-    <div id="kraj">Koji brend smo <b>zaboravili?</b></div>
+    <div id="naslov"><div class="a">FABRIKE <b>JUGOSLAVIJE</b></div><div class="s">6 REPUBLIKA · {NB} FABRIKA</div></div>
+    <div id="kraj">Koja fabrika <b>nedostaje?</b></div>
     {chr(10).join(prod_html)}
     {chr(10).join(cap_html)}
     {hook_html}<div id="blic"></div>
