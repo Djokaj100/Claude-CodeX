@@ -148,3 +148,7 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   - Na „U Orašcu počinje Prvi srpski ustanak" pojavi se samo MALA oblast oko Orašca (~0.35° oko 20.58,44.33, mala Šumadija, kao Takovo 1815), natpis USTANAK iznad nje, tačka ORAŠAC čista.
   - Širenje na veći deo pašaluka tek postepeno (1805–1807), ne na prvu reč.
   - Natpis USTANIČKA SRBIJA ne sme stajati preko/odmah ispod ORAŠCA; polaroid manji i ne pokriva oblast.
+36. 0:44 (1808): nagli skok srpske teritorije dok naracija priča o Napoleonu — korisnik pita „zar nije ugašen taj ustanak?".
+  - Činjenica: 1808. ustanak još traje i ŠIRI se (ugušen tek oktobra 1813). Zato skok nije greška u istoriji, ali jeste u prikazu: širenje se desi naglo i van priče.
+  - Popravka: sve širenje Ustaničke Srbije (1804 → 1807/08) odigrati DOK traje rečenica o Prvom ustanku (postepeno razlivanje od Orašca, kao 35), tako da je na „Četiri godine kasnije Napoleon…" teritorija već stabilna — bez skokova tokom priče o Napoleonu/Besarabiji.
+  - 1813 „Prvi ustanak je ugušen": turska crvena boja se RAZLIVA preko srpskog dela (talas od juga/istoka, ~2 s), Karađorđe/Orašac nestaju, kratak tamni udar (Z) — kao što korisnik traži.
