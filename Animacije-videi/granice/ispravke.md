@@ -118,3 +118,7 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   - Svi polaroidi manji (~70% sadašnje veličine) — važi za ceo video.
   - Karađorđe ide na LEVU stranu ekrana (ispod kartice PRVI SRPSKI USTANAK), Orašac ostaje desno — da se ne preklapaju i da se vidi Ustanička Srbija u sredini.
   - Proveriti da polaroid nikad ne pokriva tačku/natpis o kome se priča (npr. ORAŠAC).
+29. 0:45 („Četiri godine kasnije Napoleon…"): Karađorđe je još na ekranu, a trebalo je da nestane i da dođe Napoleon. Popravka:
+  - Polaroid Karađorđa nestaje na kraju rečenice „…pod vođstvom Karađorđa." (pre nove scene / pomeranja kamere).
+  - Slika NAPOLEON (ilirske_0) iskače na reč „Napoleon" (sada tek na „Ilirske"), ostaje do „Ilirske provincije"; DUBROVNIK posle nje ili izbaciti ako se preklapa.
+  - Opšte pravilo za ceo video: slika nikad ne ostaje kad naracija pređe na drugu temu/osobu — gasi se na kraju svoje rečenice, nova se pojavljuje na reč koja je imenuje.
