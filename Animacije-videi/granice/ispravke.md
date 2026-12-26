@@ -144,3 +144,7 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   3. „u pomoć im dolaze Britanija, Francuska i Rusija": umesto belih strelica — tri MALE TRUPE / brodići sa zastavicama (UK, FR, RU) koje doplove i bore se kod Navarina (ukršteni mačevi, blast), svaka na svoju reč.
   4. Grčka se bori, VRAĆA svoju teritoriju (širi se nazad severno do linije Arta–Volos) i na „prva nezavisna država" postaje nezavisna (granica 1832, natpis GRČKA bez „ustanak", puna linija umesto isprekidane).
   - Ipsilanti polaroid manji i levo (vidi 28); ne sme stajati preko tačke/ustanka.
+35. 0:40 (1804, Orašac): ustanička oblast je prevelika (ceo pašaluk odmah) — „Orašac (ustanak) neka bude manji". Popravka (dopuna 32):
+  - Na „U Orašcu počinje Prvi srpski ustanak" pojavi se samo MALA oblast oko Orašca (~0.35° oko 20.58,44.33, mala Šumadija, kao Takovo 1815), natpis USTANAK iznad nje, tačka ORAŠAC čista.
+  - Širenje na veći deo pašaluka tek postepeno (1805–1807), ne na prvu reč.
+  - Natpis USTANIČKA SRBIJA ne sme stajati preko/odmah ispod ORAŠCA; polaroid manji i ne pokriva oblast.
