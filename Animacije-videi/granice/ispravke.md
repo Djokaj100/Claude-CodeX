@@ -102,3 +102,11 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   c) Bez zastave / bez imena: Mađarska, Čehoslovačka, Sovjetska Rusija, nemačke okupacione zone — sada svi imaju zastavu i ime. 0 preostalih.
   d) Okvir zastave računat iz cele teritorije (ispravka 23).
   e) provera/rupe.py se pokreće pre svakog rendera; render ne ide dok izveštaj nije čist.
+
+## v3 → v4
+26. 0:18–0:38 (1800, Osmansko carstvo / Habzburška monarhija / Dubrovnik / Crna Gora): previše statično, „neka ima malo života". Popravka:
+  - Kamera se stalno blago kreće: spori zum/pomeranje ka svakoj državi o kojoj se priča (Osmansko carstvo → Istanbul i jug, Habzburzi → sever/Beč, Dubrovnik, Crna Gora), nikad mirna slika duže od ~2 s.
+  - Na „od Bosne do Grčke": svetleća linija/talas koji pređe preko carstva od Bosne do Grčke (tačke BOSNA i GRČKA), da se vidi koliko je veliko.
+  - Na „Severno od Save i Dunava": reke Sava i Dunav zasvetle plavo (kao Drina i Timok) kao granica dva carstva.
+  - Dubrovnik i Crna Gora: kratko „iskakanje"/pulsiranje države + mali grb/zastava; Beč i Istanbul kao tačke prestonica.
+  - Opšte pravilo: u svakom delu videa svakih ~2–3 s nešto da se pomera (kamera, talas, tačka, strelica) — proveriti ceo video, ne samo ovaj deo (provera mirnih kadrova ≥ 2 s umesto ≥ 3 s).
