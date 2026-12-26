@@ -39,3 +39,11 @@ html,body{margin:0;background:#0b1a2a}
 .ph.big{left:50%;top:50%;right:auto;width:1240px;margin-left:-636px;margin-top:-430px;padding:18px 18px 22px;z-index:44}
 .ph.big .im{width:1204px;height:680px}.ph.big .pin{display:none}
 .ph.big .t{font-size:62px;text-align:center}.ph.big .s{text-align:center;font-size:24px}
+
+.kt.t{left:0;top:118px;width:1920px;max-width:none;text-align:center}
+.kt.t div{font-size:54px;border-left:none;border-bottom:8px solid #e3262f;padding:12px 40px 14px}
+.ms{position:absolute;top:0;width:0;height:10px;opacity:0;transform-origin:0 5px}
+.ms i{position:absolute;left:-7px;top:-2px;width:14px;height:14px;border-radius:50%;background:#ffd21f;box-shadow:0 0 0 3px rgba(0,0,0,.55),0 0 12px rgba(255,210,31,.8)}
+.ms em{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap;font:800 16px Montserrat;font-style:normal;color:#ffd21f;text-shadow:0 2px 6px #000,0 0 3px #000;background:rgba(10,14,20,.72);padding:2px 8px;border-radius:6px}
+.ms em b{font-weight:800;color:#fff}
+.ms.up em{bottom:18px}.ms.dn em{top:42px}

@@ -38,6 +38,15 @@ clk = L("click-soft.mp3")
 for t, big in V.get("FOT", []):
     if big: put(fx, whc, t - 0.35, 0.28); put(fx, imp, t, 0.25)
     else: put(fx, clk, t - 0.15, 0.35); put(fx, whs, t - 0.25, 0.15)
+# ratne scene: izdaja (zatamnjenje+trešenje), bodež, udar bitke, lom strelice, mačevi, reke, oznake na vremenskoj liniji
+punch = nm(rd(S + "punch.wav"))
+for z in V.get("SHK", []): put(fx, whc, z["t"] - 0.3, 0.3); put(fx, imp, z["t"], 0.45)
+for (t,) in V.get("KN", []): put(fx, whs, t + 0.7, 0.3); put(fx, punch, t + 1.2, 0.55); put(fx, imp, t + 1.25, 0.3)
+for (t,) in V.get("BLS", []): put(fx, imp, t, 0.5); put(fx, crack, t + 0.05, 0.3)
+for (t,) in V.get("BRK", []): put(fx, crack, t, 0.42)
+for (t,) in V.get("SW", []): put(fx, punch, t + 0.2, 0.22)
+for (t,) in V.get("RIV", []): put(fx, rise[-int(0.9 * R):], t - 0.2, 0.14)
+for (t,) in V.get("MS", []): put(fx, pop, t, 0.16)
 # tik po godini (samo kad brojač ide sporije od ~8 godina u sekundi)
 last = -1
 for t, y in V["YEARS"]:

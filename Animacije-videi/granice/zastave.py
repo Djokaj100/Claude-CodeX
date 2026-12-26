@@ -13,7 +13,8 @@ def star(d, cx, cy, r, fill, outline=None, w=0):
     pts = [(cx + (r if i % 2 == 0 else r * 0.4) * math.sin(i * math.pi / 5), cy - (r if i % 2 == 0 else r * 0.4) * math.cos(i * math.pi / 5)) for i in range(10)]
     d.polygon(pts, fill=fill, outline=outline, width=w)
 RED, BLUE, WHITE, YEL = "#c6363c", "#0c4076", "#ffffff", "#f2c400"
-im, d = hz(["#111111", "#f6c500"]); im.save(f"{OUT}/hbk.png")                          # Habzburzi: crno-žuta
+_b = Image.open("izvori/habsburg_banner.png").convert("RGB"); _cw = int(_b.height * 4 / 3); _x = (_b.width - _cw) // 2
+_b.crop((_x, 0, _x + _cw, _b.height)).resize((W, H), Image.LANCZOS).save(f"{OUT}/hbk.png")          # Habzburzi: žuti barjak sa crnim orlom (Commons, CC BY-SA 3.0)
 im, d = hz([RED, BLUE, WHITE]); im.save(f"{OUT}/rs0.png")                              # Srbija 1804-1918
 im, d = hz([RED, BLUE, WHITE]); d.ellipse([200, 140, 280, 220], fill="#d4a017", outline="#7a5a00", width=4); pass  # Crna Gora 1878-1918
 im = Image.new("RGB", (W, H), RED); d = ImageDraw.Draw(im); d.rectangle([205, 50, 275, 310], fill=WHITE); d.rectangle([120, 135, 360, 205], fill=WHITE); pass
@@ -35,6 +36,8 @@ im = Image.new("RGB", (W, H), "#c8102e"); d = ImageDraw.Draw(im); star(d, 70, 70
 im, d = hz(["#8a1538", "#f2c400", "#1f4fa3"]); im.save(f"{OUT}/fiu.png")              # Rijeka
 im = Image.new("RGB", (W, H), "#c8102e"); d = ImageDraw.Draw(im); d.polygon([(240, 70), (290, 180), (240, 290), (190, 180)], fill=WHITE); im.save(f"{OUT}/tst.png")  # Trst
 im = new(); d = ImageDraw.Draw(im); d.rectangle([0, 180, W, H], fill="#d7141a"); d.polygon([(0, 0), (240, 180), (0, H)], fill="#11457e"); im.save(f"{OUT}/cz.png")  # Čehoslovačka
+im = new(); d = ImageDraw.Draw(im); d.rectangle([0, 180, W, H], fill="#dc143c"); im.save(f"{OUT}/pl.png")  # Poljska
+im, d = hz([WHITE, "#0b4ea2", "#ee1c25"]); im.save(f"{OUT}/sk.png")                    # Slovačka
 print(len(os.listdir(OUT)))
 
 for k in ("me0", "me1"): Image.open(f"{OUT}/me.png").save(f"{OUT}/{k}.png")

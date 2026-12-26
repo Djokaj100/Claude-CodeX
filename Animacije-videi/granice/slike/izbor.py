@@ -3,7 +3,7 @@ import os, json, re, ssl, time, html, urllib.request, urllib.parse
 CA = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt"); UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64)"}
 IZ = {"karadjordje": [15, 0], "dubrovnik": [2], "ilirske": [0], "milos": [5, 0], "bec": [2], "grcka": [7, 17], "grcka30": [2],
       "1848": [8], "rumunija": [2, 12], "jonska": [2], "1867": [0], "hercegovina": [2, 8], "rusturski": [16], "berlin": [0],
-      "kraljevina": [1], "slivnica": [2], "krit": [1], "1908": [0], "balkanski1": [10, 4], "balkanski2": [11, 16],
+      "kraljevina": [1], "slivnica": [2, 3], "krit": [1], "1908": [0], "balkanski1": [10, 4], "balkanski2": [11, 16],
       "sarajevo": [0, 1], "povlacenje": [10, 5], "1918": [7, 3], "turska": [0], "rijeka": [1], "aleksandar": [13],
       "albanija39": [0], "1940": [7], "aprilski": [7, 5], "1943": [2], "1945": [0, 11], "trst": [1, 5], "tito80": [8],
       "1991": [4, 8], "makedonija": [1, 19], "2006": [5], "2019": [0]}

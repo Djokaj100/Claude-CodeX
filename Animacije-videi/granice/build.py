@@ -32,7 +32,7 @@ for i, x in enumerate(D["delovi"]):
     segs.append(s); t += s["dur"]
 DUR = round(t, 3)
 # ---------- sidra brojača, kamera, kartice, tačke ----------
-ANC, CAMK, CARDS, MKS, EVG, POPS, OVR, HLS, ARS, ALLM, FOTS = [], [], [], [], [], [], [], [], [], [], []
+ANC, CAMK, CARDS, MKS, EVG, POPS, OVR, HLS, ARS, ALLM, FOTS, RIV, SHK, BLS, BRK = [], [], [], [], [], [], [], [], [], [], [], [], [], [], []
 for s in segs:
     for ti, m in s["marks"]: ALLM.append(s["w"][ti][0])
 ALLM.sort(); nxtm = lambda t: next((x for x in ALLM if x > t + 0.05), t + 4)
@@ -44,19 +44,30 @@ for s in segs:
         elif typ == "K":
             lo, la, w = map(float, val.split(",")); x, y = px(lo, la); CAMK.append([tw, x, y, w * PXD])
         elif typ == "C":
-            a, b = (val.split("|") + [""])[:2]; CARDS.append({"t": tw, "a": a, "b": b, "big": a in ("GRANICE BALKANA", "37 GODINA", "GEO BALKAN")})
+            a, b, p_ = (val.split("|") + ["", ""])[:3]; CARDS.append({"t": tw, "a": a, "b": b, "big": a in ("GRANICE BALKANA", "37 GODINA", "GEO BALKAN"), "top": p_ == "T"})
         elif typ == "E": d_, k_ = val.split("|"); EVG.append({"t": tw, "d": d_, "k": k_.split(",")})
         elif typ == "P": POPS.append({"t": tw, "k": val.split(",")})
-        elif typ == "O": v = list(map(float, val.split(","))); x, y = px(v[0], v[1]); OVR.append([tw, x, y, v[2] if len(v) > 2 else 2.0])
+        elif typ == "O": v = val.split(","); x, y = px(float(v[0]), float(v[1])); OVR.append([tw, x, y, float(v[2]) if len(v) > 2 else 2.0, v[3] if len(v) > 3 else ""])
+        elif typ == "R": nm_, p_ = val.split("|"); RIV.append({"t": tw, "n": nm_, "p": [[round(a, 1), round(b, 1)] for a, b in LL(p_)]})
+        elif typ == "Z": SHK.append({"t": tw, "d": float(val or 0.8)})
+        elif typ == "X": x, y = px(*map(float, val.split(","))); BLS.append({"t": tw, "x": round(x, 1), "y": round(y, 1)})
+        elif typ == "B": BRK.append(tw)
         elif typ == "H":
             v = val.split(","); h = {"t": tw, "k": v[0], "c": v[3] if len(v) > 3 else "#ffffff"}
             if len(v) >= 3: h["x"], h["y"] = px(float(v[1]), float(v[2]))
             HLS.append(h)
-        elif typ == "A": c_, p_ = val.split("|"); ARS.append({"t": tw, "c": c_.lstrip("~"), "d": 1 if c_.startswith("~") else 0, "p": [[round(a, 1), round(b, 1)] for a, b in LL(p_)]})
+        elif typ == "A":
+            c_, p_, d_ = (val.split("|") + ["3.6"])[:3]; st_ = "".join(ch for ch in c_ if ch in "~!%")
+            ARS.append({"t": tw, "c": c_.lstrip("~!%"), "d": 1 if "~" in st_ else 0, "w": 1 if ("!" in st_ or "%" in st_) else 0, "sw": 1 if "!" in st_ else 0, "kn": 1 if "%" in st_ else 0, "L": float(d_), "p": [[round(a, 1), round(b, 1)] for a, b in LL(p_)]})
         elif typ == "F": v = (val.split("|") + ["", "", ""])[:4]; FOTS.append({"t": tw, "k": v[0], "a": v[1], "b": v[2], "m": v[3]})
         elif typ == "M":
             lo, la, nm, do = val.split(","); x, y = px(float(lo), float(la)); MKS.append({"a": tw, "do": fy(do), "x": round(x, 1), "y": round(y, 1), "n": nm})
 ANC.sort(key=lambda a: a[0])
+# strelice: lom na [[B:]] (prva oznaka B posle strelice, ako je pre njenog kraja)
+for a_ in ARS:
+    b_ = next((b for b in sorted(BRK) if b > a_["t"] + 0.3), None); a_["e"] = round(a_["t"] + a_["L"], 3); a_["br"] = 0
+    if b_ is not None and b_ < a_["e"] + 0.01: a_["e"] = round(b_ + 0.55, 3); a_["br"] = 1
+for r_ in RIV: r_["e"] = round(nxtm(r_["t"] + 0.6) if False else 0, 3)
 # ---------- slike (Wikimedia Commons): polaroid sa strane ili velika slika ----------
 FJ = json.load(open("slike/foto.json")); FOTS.sort(key=lambda f: f["t"])
 from PIL import Image as _Im
@@ -64,9 +75,14 @@ for i, f in enumerate(FOTS):
     ev, n = f["k"].rsplit("_", 1); f["src"] = FJ[ev][int(n)]["f"]; w_, h_ = _Im.open("slike/" + f["src"]).size; f["por"] = h_ > w_ * 1.05
     nx = FOTS[i + 1]["t"] if i + 1 < len(FOTS) else 1e9
     nc = next((c["t"] for c in CARDS if c["t"] > f["t"] + 0.3), 1e9)
-    f["e"] = round(min(nc - 0.1 if "B" in f["m"] else 1e9, f["t"] + (3.6 if "B" in f["m"] else 4.8), nx + (0.0 if "B" in f["m"] or "B" in FOTS[i + 1]["m"] else 0.7) if i + 1 < len(FOTS) else 1e9), 3)
+    f["e"] = round(min(nc - 0.1 if "B" in f["m"] else 1e9, f["t"] + (3.6 if "B" in f["m"] else 2.6 if "S" in f["m"] else 4.8), nx + (0.0 if "B" in f["m"] or "B" in FOTS[i + 1]["m"] else 0.7) if i + 1 < len(FOTS) else 1e9), 3)
     pr = FOTS[i - 1] if i else None; f["st"] = (pr["st"] + 1) % 3 if pr and pr["e"] > f["t"] and "B" not in pr["m"] else 0
 if ANC[0][0] > 0: ANC.insert(0, [0, ANC[0][1], 0, 0])
+for r_ in RIV:
+    for s in segs:
+        for i_, (a, b) in enumerate(s["w"]):
+            if a >= r_["t"] - 0.01 and s["toks"][i_].endswith((".", "!", "?")): r_["e"] = round(max(b + 1.6, r_["t"] + 2.6), 3); break
+        if r_["e"]: break
 def god(t):
     if t <= ANC[0][0]: return ANC[0][1]
     for a, b in zip(ANC, ANC[1:]):
@@ -90,11 +106,45 @@ for e_ in EVG: e_["e"] = next((p["t"] for p in POPS if p["t"] > e_["t"]), e_["t"
 for p in POPS: p["e"] = nxtm(p["t"])
 for m in MKS:
     tb = next((k / FPS for k in range(int(m["a"] * FPS), int(DUR * FPS)) if god(k / FPS) >= m["do"]), DUR); m["b"] = round(tb, 3)
+# ---------- provera: tačke, strelice, reke van zone titlova / kutije godine / ivice ----------
+def camAt(tt):
+    K = CAM
+    if tt <= K[0][0]: return K[0][1:]
+    for p, q in zip(K, K[1:]):
+        if tt <= q[0]: u = max(0, min(1, (tt - p[0]) / max(1e-6, q[0] - p[0]))); u = u * u * (3 - 2 * u); return [p[1] + (q[1] - p[1]) * u, p[2] + (q[2] - p[2]) * u, math.exp(math.log(p[3]) + (math.log(q[3]) - math.log(p[3])) * u)]
+    return K[-1][1:]
+def scr(x, y, tt):
+    cx, cy, vw = camAt(tt); s_ = 1920 / vw; return ((x - cx + vw / 2) * s_, (y - cy + vw * 1080 / 1920 / 2) * s_)
+LOS = []
+def chk(nm, pts, a, b, pad=0):
+    for k in range(int(a * 10), int(b * 10) + 1, 3):
+        tt = k / 10
+        for (x, y) in pts:
+            X, Y = scr(x, y, tt)
+            if Y > 905 - pad or Y < 120 + pad or X < 40 + pad or X > 1880 - pad or (X < 430 and Y < 215): LOS.append((round(tt, 1), nm, round(X), round(Y))); return
+for m in MKS: chk("M " + m["n"], [(m["x"], m["y"])], m["a"] + 0.5, min(m["b"], m["a"] + 6))
+for a_ in ARS: chk("A " + a_["c"] + " " + str(a_["p"][-1]), [tuple(a_["p"][0]), tuple(a_["p"][-1])], a_["t"] + 1.0, a_["e"] - 0.1)
+for r_ in RIV: chk("R " + r_["n"], [tuple(p) for p in r_["p"]], r_["t"] + 0.5, r_["e"] - 0.3)
+for b_ in BLS: chk("X", [(b_["x"], b_["y"])], b_["t"], b_["t"] + 0.5)
+open("provera/zona.txt", "w").write("\n".join(map(str, LOS)) + "\n"); print("zona titlova / ivica:", len(LOS))
+# ---------- vremenska linija: važni događaji ----------
+MSL = [("1804-02-15", "PRVI USTANAK"), ("1815-04-23", "DRUGI USTANAK"), ("1830-02-03", "NEZAVISNA GRČKA"), ("1848-03-15", "REVOLUCIJA"), ("1859-02-05", "RUMUNIJA"),
+       ("1878-07-13", "BERLINSKI KONGRES"), ("1885-11-14", "SRPSKO-BUGARSKI RAT"), ("1908-10-06", "ANEKSIJA BIH"), ("1912-10-08", "PRVI BALKANSKI RAT"), ("1913-06-29", "DRUGI BALKANSKI RAT"),
+       ("1914-06-28", "PRVI SVETSKI RAT"), ("1918-12-01", "KRALJEVSTVO SHS"), ("1923-10-29", "REPUBLIKA TURSKA"), ("1941-04-06", "APRILSKI RAT"), ("1945-05-15", "KRAJ RATA"),
+       ("1980-05-04", "SMRT TITA"), ("1991-06-25", "RASPAD JUGOSLAVIJE"), ("2006-06-03", "NEZAVISNA CRNA GORA")]
+MS = []
+_seen = segs[1]["start"]
+for d_, nm_ in MSL:
+    yv = fy(d_) - 0.004; t_ = next((k / FPS for k in range(int(_seen * FPS), int(DUR * FPS)) if god(k / FPS) >= yv), None)
+    if t_ is None or t_ < 3: continue
+    _seen = t_; MS.append({"t": round(t_, 3), "y": int(d_[:4]), "n": nm_, "x": round((fy(d_) - 1800) / 225 * 100, 3)})
+for i, m in enumerate(MS):
+    m["up"] = i % 2 == 0; m["e"] = round(min(m["t"] + 4.0, MS[i + 1]["t"] - 0.25) if i + 1 < len(MS) else m["t"] + 4.0, 3)
+    prv = [q for q in MS[:i] if q["up"] == m["up"] and q.get("ty")]; m["ty"] = not prv or (m["x"] - prv[-1]["x"]) * 11.2 >= 34
 # ---------- stanja mape i prelazi (glatko razlivanje) ----------
 from shapely.geometry import Polygon as SP, Point
 from shapely.ops import unary_union, nearest_points
-BALKP = SP([px(*p) for p in [(13.25, 46.6), (14.6, 46.42), (16.1, 46.86), (16.6, 47.5), (17.1, 48.05), (18.8, 48.1), (20.5, 48.55), (22.9, 48.65), (24.9, 48.2), (26.6, 48.5), (27.7, 48.45),
-  (29.2, 47.5), (29.9, 46.6), (30.4, 45.9), (30.1, 45.0), (30.6, 41.6), (30.9, 39.0), (29.8, 35.6), (29.0, 33.0), (19.4, 33.0), (18.9, 39.3), (19.0, 40.6), (17.9, 41.9), (16.2, 42.9), (14.6, 43.9), (12.9, 45.3), (13.35, 45.75)]])
+BALKP = SP([px(*p) for p in G["BALK"]])
 N = int(DUR * FPS) + 2; GY = [god(k / FPS) for k in range(N)]
 REC = [o for o in G["F"] if o["fk"] or o["L"] == "de"]; IDX = {o["id"]: o for o in REC}
 for o in REC: o["_s"], o["_e"] = fy(o["s"]), fy(min(o["e"], "2100-01-01"))
@@ -108,20 +158,28 @@ def rgeom(o):
             p = SP(r).buffer(0); acc = p if acc is None else acc.symmetric_difference(p)
         GC[o["id"]] = (acc or SP()).intersection(BALKP).buffer(0)
     return GC[o["id"]]
-gkey = lambda o: o["fk"] or "de"
+gkey = lambda o: (o["fk"] or "de") + "|" + o["L"]
+from PIL import Image as _I0
+SOLID = {k: "#%02x%02x%02x" % _I0.open(f"data/fl/{k}.png").convert("RGB").getpixel((3, 3)) for k in ("hbk", "tr", "al", "su", "mk", "tst", "jo", "du")}
+STRETCH = {"rs0", "yu1", "srj", "wal", "mol", "er", "fiu", "hu", "bg", "ru", "ro", "ua", "gr", "it", "fr", "at", "cz", "pl", "sk"}
 def groups(ids):
     gs = {}
     for i in ids: gs.setdefault(gkey(IDX[i]), []).append(i)
     out = []
     for k, m in gs.items():
-        bb = [IDX[i]["fb"] for i in m if IDX[i]["fb"]]; top = max(m, key=lambda i: IDX[i]["ar"])
+        bb = [IDX[i]["fb"] for i in m if IDX[i]["fb"]]; top = max(m, key=lambda i: IDX[i]["ar"]); f_ = k.split("|")[0]
         if bb:
             x0, y0, x1, y1 = min(b[0] for b in bb), min(b[1] for b in bb), max(b[2] for b in bb), max(b[3] for b in bb); w, h = x1 - x0, y1 - y0
-            if w / max(h, 1) > 4 / 3: h = w * 3 / 4
-            else: w = h * 4 / 3
-            w *= 1.04; h *= 1.04; cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; r = [round(cx - w / 2, 1), round(cy - h / 2, 1), round(w, 1), round(h, 1)]
+            if f_ in STRETCH: r = [round(x0 - w * 0.01, 1), round(y0 - h * 0.01, 1), round(w * 1.02, 1), round(h * 1.02, 1)]
+            else:
+                an = IDX[top]["an"] or [(x0 + x1) / 2, (y0 + y1) / 2]; cx, cy = an
+                hw, hh = max(cx - x0, x1 - cx) * 1.03, max(cy - y0, y1 - cy) * 1.03
+                if hw / max(hh, 1) > 4 / 3: hh = hw * 3 / 4
+                else: hw = hh * 4 / 3
+                if f_ in SOLID and hw > 440: hw, hh = 440, 330
+                r = [round(cx - hw, 1), round(cy - hh, 1), round(2 * hw, 1), round(2 * hh, 1)]
         else: r = None
-        out.append({"k": k, "m": m, "r": r, "lab": IDX[top]["gl"], "an": IDX[top]["an"], "ar": round(sum(IDX[i]["ar"] for i in m), 3), "_a": sum(rgeom(IDX[i]).area for i in m)})
+        out.append({"k": k, "f": f_, "m": m, "r": r, **({"bg": SOLID[f_]} if f_ in SOLID else {}), "lab": IDX[top]["gl"], "an": IDX[top]["an"], "ar": round(sum(IDX[i]["ar"] for i in m), 3), "_a": sum(rgeom(IDX[i]).area for i in m)})
     out.sort(key=lambda g: -g["_a"]); return out
 GGC = {}
 def ggeom(k, m):
@@ -154,7 +212,9 @@ for n, ev in enumerate(EVS):
     ov = next((o for o in OVR if o[0] - 0.25 <= ev["t"] <= o[0] + 4 and id(o) not in used_ovr), None)
     if ov: used_ovr.add(id(ov))
     TH = 400
-    if gains and max(gains)[0] > TH: mode = "g"; _, mk_, mg = max(gains, key=lambda q: q[0]); reg = unary_union([q[2] for q in gains if q[0] > TH / 4]); base = old.get(mk_)
+    if ov and ov[4] in ("s", "g") and (gains or losses):
+        mode = ov[4]; allq = gains + losses; _, mk_, mg = max(allq, key=lambda q: q[0]); reg = unary_union([q[2] for q in allq if q[0] > TH / 4]); base = None
+    elif gains and max(gains)[0] > TH: mode = "g"; _, mk_, mg = max(gains, key=lambda q: q[0]); reg = unary_union([q[2] for q in gains if q[0] > TH / 4]); base = old.get(mk_)
     elif losses and max(losses)[0] > TH: mode = "s"; _, mk_, mg = max(losses, key=lambda q: q[0]); reg = unary_union([q[2] for q in losses if q[0] > TH / 4]); base = new.get(mk_)
     else: continue
     if ov: O = (ov[1], ov[2])
@@ -169,15 +229,15 @@ for n, ev in enumerate(EVS): ev["s"] = n
 print("stanja", len(STATES), "prelaza", sum(1 for e in EVS if e["m"] != "i"))
 GH = []
 for e_ in EVG:
-    gs = [g for g in groups(alive(fy(e_["d"]))) if g["k"] in e_["k"]]; GH.append({"t": e_["t"], "e": e_["e"], "g": gs})
+    gs = [g for g in groups(alive(fy(e_["d"]))) if g["f"] in e_["k"]]; GH.append({"t": e_["t"], "e": e_["e"], "g": gs})
 REPI = []
 for k in range(N):
     a = fy("1945-05-15") <= GY[k] < fy("1991-06-25")
     if a and (not REPI or REPI[-1][1] is not None): REPI.append([k / FPS, None])
     if not a and REPI and REPI[-1][1] is None: REPI[-1][1] = k / FPS
 if REPI and REPI[-1][1] is None: REPI[-1][1] = DUR
-json.dump({"EVS": [[e["t"], e["D"], e["m"]] for e in EVS if e["m"] != "i"], "POPS": POPS, "ARS": [[a_["t"]] for a_ in ARS], "FOT": [[f["t"], 1 if "B" in f["m"] else 0] for f in FOTS], "HLS": [[h["t"]] for h in HLS], "GH": [[x["t"], x["e"]] for x in GH], "DUR": DUR, "segs": [{k: v for k, v in s.items() if k not in ("toks", "marks")} for s in segs], "CARDS": CARDS, "ANC": ANC,
-           "YEARS": [[round(k / FPS, 3), int(GY[k])] for k in range(1, N) if int(GY[k]) != int(GY[k - 1])]}, open("vreme.json", "w"))
+json.dump({"EVS": [[e["t"], e["D"], e["m"]] for e in EVS if e["m"] != "i"], "POPS": POPS, "ARS": [[a_["t"]] for a_ in ARS], "FOT": [[f["t"], 1 if "B" in f["m"] else 0] for f in FOTS], "SHK": SHK, "BLS": [[b["t"]] for b in BLS], "BRK": [[a_["e"] - 0.55] for a_ in ARS if a_["br"]], "SW": [[a_["t"] + 1.0] for a_ in ARS if a_["sw"]], "KN": [[a_["t"]] for a_ in ARS if a_["kn"]], "RIV": [[r_["t"]] for r_ in RIV], "HLS": [[h["t"]] for h in HLS], "GH": [[x["t"], x["e"]] for x in GH], "DUR": DUR, "segs": [{k: v for k, v in s.items() if k not in ("toks", "marks")} for s in segs], "CARDS": CARDS, "ANC": ANC,
+           "MS": [[m["t"]] for m in MS], "YEARS": [[round(k / FPS, 3), int(GY[k])] for k in range(1, N) if int(GY[k]) != int(GY[k - 1])]}, open("vreme.json", "w"))
 # ---------- natpisi (titlovi) ----------
 CAPS = []
 for s in segs:
@@ -219,20 +279,29 @@ def page(pi, T0, T1):
     GHp = [{"t": x["t"], "e": x["e"], "g": [{k: v for k, v in g.items() if not k.startswith("_")} for g in x["g"]]} for x in GH if inw(x["t"], x["e"] + 0.8)]
     ids = set(i for st in PS.values() for g in st for i in g["m"]) | set(i for x in GHp for g in x["g"] for i in g["m"])
     FF = [{k: o[k] for k in ("id", "lvl", "L", "R", "p")} for o in REC if o["id"] in ids]
-    FLK = sorted(set(g["k"] for st in PS.values() for g in st if g["k"] != "de") | set(g["k"] for x in GHp for g in x["g"]))
+    FLK = sorted(set(g["f"] for st in PS.values() for g in st if g["f"] != "de") | set(g["f"] for x in GHp for g in x["g"]))
     os.makedirs(f"{d}/assets/fl", exist_ok=True)
     for k_ in FLK:
         if not os.path.exists(f"{d}/assets/fl/{k_}.png"): shutil.copy(f"data/fl/{k_}.png", f"{d}/assets/fl/{k_}.png")
     shutil.copy("data/sat/maska.png", f"{d}/assets/sat/maska.png")
     H_, JS = [], []
     ticks = "".join(f'<div class="tk" style="left:{(y - 1800) / 225 * 100:.2f}%">{y}</div>' for y in (1800, 1850, 1900, 1950, 2000))
-    H_.append(f'<div id="god"><b id="god_n">1800</b><span>GODINA</span></div><div id="brn"><b id="brn_n">0</b><span>NOVIH DRŽAVA</span></div><div id="tr"><div id="tr_f"></div><div id="tr_m"></div>{ticks}</div>')
+    msh = "".join(f'<div class="ms{" up" if m["up"] else " dn"}" id="ms{i}" style="left:{m["x"]}%"><i></i><em>{m["y"]}<b> · {html.escape(m["n"])}</b></em></div>' for i, m in enumerate(MS))
+    H_.append(f'<div id="god"><b id="god_n">1800</b><span>GODINA</span></div><div id="brn"><b id="brn_n">0</b><span>NOVIH DRŽAVA</span></div><div id="tr"><div id="tr_f"></div>{msh}<div id="tr_m"></div>{ticks}</div>')
+    for i, m in enumerate(MS):
+        if m["t"] > T1: JS.append(f'tl.set("#ms{i}",{{opacity:0}},0);'); continue
+        if m["e"] < T0:
+            JS.append(f'tl.set("#ms{i}",{{opacity:0.62}},0); tl.set("#ms{i} b",{{display:"none"}},0);' + ('' if m["ty"] else f'tl.set("#ms{i} em",{{opacity:0}},0);')); continue
+        JS.append(f'tl.set("#ms{i}",{{opacity:0}},0); tl.fromTo("#ms{i}",{{opacity:0,scale:0.3}},{{opacity:1,scale:1,duration:0.35,ease:"back.out(3)",immediateRender:false}},{L(m["t"])});')
+        JS.append(f'tl.to("#ms{i} b",{{opacity:0,duration:0.25}},{L(m["e"] - 0.25)}); tl.set("#ms{i} b",{{display:"none"}},{L(m["e"])}); tl.to("#ms{i}",{{opacity:0.62,duration:0.3}},{L(m["e"])});' + ('' if m["ty"] else f'tl.to("#ms{i} em",{{opacity:0,duration:0.3}},{L(m["e"])});'))
     for i, c in enumerate(CARDS):
         nx = next((q["t"] for q in CARDS[i + 1:]), DUR); b = min(c["t"] + (3.8 if c["big"] else 3.0), nx - 0.15)
         if b <= T0 + 0.05 or c["t"] >= T1: continue
-        H_.append(f'<div class="kt{" big" if c["big"] else ""}" id="k{i}"><div>{html.escape(c["a"])}<small>{html.escape(c["b"])}</small></div></div>')
-        JS.append(f'tl.fromTo("#k{i}",{{opacity:0,x:{0 if c["big"] else -70},scale:{1.25 if c["big"] else 1}}},{{opacity:1,x:0,scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{L(c["t"] - 0.05)}); tl.to("#k{i}",{{opacity:0,x:{0 if c["big"] else -50},duration:0.22}},{L(b)});')
+        H_.append(f'<div class="kt{" big" if c["big"] else ""}{" t" if c.get("top") else ""}" id="k{i}"><div>{html.escape(c["a"])}<small>{html.escape(c["b"])}</small></div></div>')
+        JS.append(f'tl.fromTo("#k{i}",{{opacity:0,x:{0 if c["big"] or c.get("top") else -70},y:{-40 if c.get("top") else 0},scale:{1.25 if c["big"] else 1}}},{{opacity:1,x:0,y:0,scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{L(c["t"] - 0.05)}); tl.to("#k{i}",{{opacity:0,x:{0 if c["big"] or c.get("top") else -50},duration:0.22}},{L(b)});')
         if c["big"]: JS.append(f'tl.fromTo("#blic",{{opacity:0.35}},{{opacity:0,duration:0.3,immediateRender:false}},{L(c["t"] - 0.05)});')
+    for x in SHK:
+        if inw(x["t"], x["t"] + 0.5): JS.append(f'tl.fromTo("#blic",{{opacity:0.55}},{{opacity:0,duration:0.35,immediateRender:false}},{L(x["t"])});')
     os.makedirs(f"{d}/assets/ph", exist_ok=True); H_.append('<div id="dim"></div>')
     for i, f in enumerate(FOTS):
         if not inw(f["t"] - 0.6, f["e"] + 0.5) or f["e"] - 0.35 <= T0 + 0.05: continue
@@ -249,7 +318,7 @@ def page(pi, T0, T1):
         JS.append(f'tl.fromTo("#f{i} img",{{scale:1.0,xPercent:0}},{{scale:1.14,xPercent:{2 if i % 2 else -2},duration:{f["e"] - f["t"] + 0.2:.2f},ease:"none",immediateRender:false}},{L(f["t"] - 0.2)});')
     for ci, (a, e, ws, wt) in enumerate(CAPS):
         if not inw(a, e): continue
-        if ci + 1 < len(CAPS): e = min(e + 0.25, CAPS[ci + 1][0] - 0.03)
+        if ci + 1 < len(CAPS): e = min(e + 0.25, CAPS[ci + 1][0] - 0.24)
         H_.append(f'<div class="cap" id="c{ci}">' + " ".join(f'<span id="w{ci}_{j}">{html.escape(w)}</span>' for j, w in enumerate(ws)) + '</div>')
         JS.append(f'cap({ci},{L(a - 0.05)},{L(e)},[{",".join(str(L(x)) for x in wt)}]);')
     if pi == len(PAGES) - 1:
@@ -260,7 +329,8 @@ def page(pi, T0, T1):
         if tg: JS.append(f'tl.to("#kraj",{{opacity:0,duration:0.25}},{L(tg - 0.3)});')
     data = {"T0": T0, "F": FF, "REP": [o for o in G["REP"] if o in IDX], "REPI": REPI, "ANC": ANC, "CAM": CAM, "MK": [m for m in MKS if inw(m["a"], m["b"])], "T8": T8, "T9": T9,
             "EV": PE, "ST": PS, "FL": FLK, "GH": GHp, "POP": [p for p in POPS if inw(p["t"], p["e"] + 1)], "HL": [h for h in HLS if inw(h["t"], h["t"] + 1.8)],
-            "AR": [a_ for a_ in ARS if inw(a_["t"], a_["t"] + 4.5)], "MW": Z8["w"], "MH": Z8["h"]}
+            "AR": [a_ for a_ in ARS if inw(a_["t"], a_["e"] + 0.6)], "RV": [r_ for r_ in RIV if inw(r_["t"], r_["e"] + 0.8)], "SH": [x for x in SHK if inw(x["t"], x["t"] + x["d"] + 0.6)],
+            "BL": [b for b in BLS if inw(b["t"], b["t"] + 1.6)], "MW": Z8["w"], "MH": Z8["h"]}
     DL = round(T1 - T0, 4)
     pg = f'''<!doctype html>
 <html lang="sr"><head><meta charset="UTF-8" /><meta name="viewport" content="width=1920, height=1080" />
