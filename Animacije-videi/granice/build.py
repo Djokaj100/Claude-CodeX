@@ -214,6 +214,15 @@ for k in range(N):
     a = alive(GY[k])
     if a != cur: STATES.append(a); EVS.append({"t": round(k / FPS, 3)}); cur = a
 SG = [groups(s) for s in STATES]
+# razlivanje ([[O:...,l]]): ništa drugo ne prekida sporo razlivanje — kasniji prelazi u tom prozoru čekaju njegov kraj
+for o in OVR:
+    if o[4] != "l": continue
+    k0 = next((n for n, ev in enumerate(EVS) if o[0] - 0.25 <= ev["t"] <= o[0] + 4), None)
+    if k0 is None: continue
+    end = EVS[k0]["t"] + o[3]; j = 1
+    for ev in EVS[k0 + 1:]:
+        if ev["t"] < end + 0.1: ev["t"] = round(end + 0.1 + 0.04 * j, 3); j += 1
+        else: break
 used_ovr = set()
 for n, ev in enumerate(EVS):
     ev["m"] = "i"; ev["D"] = 0
@@ -230,6 +239,7 @@ for n, ev in enumerate(EVS):
     ov = next((o for o in OVR if o[0] - 0.25 <= ev["t"] <= o[0] + 4 and id(o) not in used_ovr), None)
     if ov: used_ovr.add(id(ov))
     TH = 400
+    lq = bool(ov and ov[4] == "l")
     if ov and ov[4] in ("s", "g") and (gains or losses):
         mode = ov[4]; allq = gains + losses; _, mk_, mg = max(allq, key=lambda q: q[0]); reg = unary_union([q[2] for q in allq if q[0] > TH / 4]); base = None
     elif gains and max(gains)[0] > TH: mode = "g"; _, mk_, mg = max(gains, key=lambda q: q[0]); reg = unary_union([q[2] for q in gains if q[0] > TH / 4]); base = old.get(mk_)
@@ -239,9 +249,9 @@ for n, ev in enumerate(EVS):
     elif base is not None and not base.is_empty: O = tuple(nearest_points(base, mg.centroid)[0].coords[0])
     else: c_ = mg.representative_point(); O = (c_.x, c_.y)
     bx = reg.bounds; R = max(math.hypot(x - O[0], y - O[1]) for x in (bx[0], bx[2]) for y in (bx[1], bx[3])) * 1.04 + 10
-    D = min(ov[3] if ov else 2.0, 0.85 * gap)
+    D = ov[3] if lq else min(ov[3] if ov else 2.0, 0.85 * gap)
     if D < 0.08: continue
-    ev.update({"m": mode, "D": round(D, 3), "O": [round(O[0], 1), round(O[1], 1)], "R": round(R, 1)})
+    ev.update({"m": mode, "D": round(D, 3), "O": [round(O[0], 1), round(O[1], 1)], "R": round(R, 1), **({"lq": 1} if lq else {})})
     if D >= 0.5: ev["gr"] = rings_of(reg)
 for n, ev in enumerate(EVS): ev["s"] = n
 print("stanja", len(STATES), "prelaza", sum(1 for e in EVS if e["m"] != "i"))

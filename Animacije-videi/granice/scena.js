@@ -24,6 +24,12 @@
     return K[K.length - 1].slice(1);
   }
   const circ = (x, y, r) => { const p = new Path2D(); p.arc(x, y, Math.max(0.01, r), 0, Math.PI * 2); return p; };
+  // razlivanje: nepravilna ivica (prsti tečnosti) koja se blago talasa
+  const blobP = (p, x, y, r, sd, tt) => { const N = 120; for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 2;
+      const k = 1 + 0.16 * Math.sin(3 * a + sd) + 0.09 * Math.sin(5 * a + 2.1 * sd + tt * 0.9) + 0.06 * Math.sin(11 * a + 3.3 * sd - tt * 1.3) + 0.04 * Math.sin(17 * a + sd * 5);
+      const rr = Math.max(0.01, r * k); const X = x + Math.cos(a) * rr, Y = y + Math.sin(a) * rr; i ? p.lineTo(X, Y) : p.moveTo(X, Y); } p.closePath(); return p; };
+  const circB = (x, y, r, sd, tt) => blobP(new Path2D(), x, y, r, sd, tt);
+  const outsideB = (x, y, r, V, sd, tt) => { const p = new Path2D(); p.rect(V[0] - 50, V[1] - 50, V[2] + 100, V[3] + 100); return blobP(p, x, y, r, sd, tt); };
   const outside = (x, y, r, V) => { const p = new Path2D(); p.rect(V[0] - 50, V[1] - 50, V[2] + 100, V[3] + 100); p.arc(x, y, Math.max(0.01, r), 0, Math.PI * 2, true); return p; };
   // ispuna zastavama jednog stanja (skup grupa) na sloju c, opciono kroz isečak
   function fills(c, gs, clip) {
@@ -63,7 +69,9 @@
     let u = ev.D > 0 ? (tt - ev.t) / ev.D : 1; const wiping = OLD && ev.m !== "i" && u < 1; u = cl(u);
     let rr = 0, A = [];
     if (wiping) {
-      if (ev.m === "g") { rr = ev.R * eo(u); A = [[OLD, outside(ev.O[0], ev.O[1], rr, V)], [NEW, circ(ev.O[0], ev.O[1], rr)]]; }
+      if (ev.lq) { const sd = ev.t * 1.7, q = u * u * (3 - 2 * u); rr = ev.R * 1.25 * (ev.m === "g" ? q : 1 - q);
+        A = ev.m === "g" ? [[OLD, outsideB(ev.O[0], ev.O[1], rr, V, sd, tt)], [NEW, circB(ev.O[0], ev.O[1], rr, sd, tt)]] : [[NEW, outsideB(ev.O[0], ev.O[1], rr, V, sd, tt)], [OLD, circB(ev.O[0], ev.O[1], rr, sd, tt)]]; }
+      else if (ev.m === "g") { rr = ev.R * eo(u); A = [[OLD, outside(ev.O[0], ev.O[1], rr, V)], [NEW, circ(ev.O[0], ev.O[1], rr)]]; }
       else { rr = ev.R * (1 - eo(u)); A = [[NEW, outside(ev.O[0], ev.O[1], rr, V)], [OLD, circ(ev.O[0], ev.O[1], rr)]]; }
     } else A = [[NEW, null]];
     // iskakanje država (uvod)
@@ -87,7 +95,8 @@
     // front razlivanja + blesak posle
     WT(ctx);
     if (wiping && ev.GP) { ctx.save(); ctx.clip(ev.GP); ctx.globalAlpha = 0.9 * (1 - u * 0.6); ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 16 * lw; ctx.shadowColor = "rgba(255,210,31,1)"; ctx.shadowBlur = 30;
-      ctx.beginPath(); ctx.arc(ev.O[0], ev.O[1], Math.max(0.1, rr), 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }
+      if (ev.lq) { ctx.lineWidth = 9 * lw; ctx.globalAlpha = 0.75; ctx.stroke(circB(ev.O[0], ev.O[1], rr, ev.t * 1.7, tt)); }
+      else { ctx.beginPath(); ctx.arc(ev.O[0], ev.O[1], Math.max(0.1, rr), 0, Math.PI * 2); ctx.stroke(); } ctx.restore(); }
     if (ev.GP && ev.D >= 1 && tt > ev.t + ev.D && tt < ev.t + ev.D + 0.7) { const q = (tt - ev.t - ev.D) / 0.7; ctx.save(); ctx.globalAlpha = (1 - q) * 0.14; ctx.fillStyle = "#ffd21f"; ctx.fill(ev.GP);
       ctx.globalAlpha = (1 - q) * 0.8; ctx.strokeStyle = "#ffd21f"; ctx.lineWidth = 4 * lw; ctx.stroke(ev.GP); ctx.restore(); }
     // duhovi carstava (uvod)
