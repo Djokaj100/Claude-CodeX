@@ -110,3 +110,7 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   - Na „Severno od Save i Dunava": reke Sava i Dunav zasvetle plavo (kao Drina i Timok) kao granica dva carstva.
   - Dubrovnik i Crna Gora: kratko „iskakanje"/pulsiranje države + mali grb/zastava; Beč i Istanbul kao tačke prestonica.
   - Opšte pravilo: u svakom delu videa svakih ~2–3 s nešto da se pomera (kamera, talas, tačka, strelica) — proveriti ceo video, ne samo ovaj deo (provera mirnih kadrova ≥ 2 s umesto ≥ 3 s).
+27. 0:27 (1800, „Severno od Save i Dunava vlada Habzburška monarhija"): isto kao 26 — statično. Uz to (moja zapažanja sa slike):
+  - Habzburška teritorija nema natpis HABZBURŠKA MONARHIJA (tačka natpisa je van kadra / iza kutije godine) i vidi se samo prazno žuto — orao sa zastave je van kadra. Popravka: kamera na ovoj rečenici ide na sever (Beč–Budimpešta–Zagreb), natpis HABZBURŠKA MONARHIJA u kadru, orao zastave postavljen u vidljivi deo carstva.
+  - Sava i Dunav zasvetle plavo kao granica (vidi 26), tačka BEČ.
+  - Unutrašnje bele linije u Habzburškoj teritoriji (pokrajine) tanje/bleđe, da ne izgleda kao gomila država.
