@@ -122,3 +122,7 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   - Polaroid Karađorđa nestaje na kraju rečenice „…pod vođstvom Karađorđa." (pre nove scene / pomeranja kamere).
   - Slika NAPOLEON (ilirske_0) iskače na reč „Napoleon" (sada tek na „Ilirske"), ostaje do „Ilirske provincije"; DUBROVNIK posle nje ili izbaciti ako se preklapa.
   - Opšte pravilo za ceo video: slika nikad ne ostaje kad naracija pređe na drugu temu/osobu — gasi se na kraju svoje rečenice, nova se pojavljuje na reč koja je imenuje.
+30. 0:57 (1812, Besarabija): Napoleonova slika je još na ekranu — trebalo je da nestane. Popravka:
+  - NAPOLEON se gasi na kraju „…pravi Ilirske provincije." (pre „Hiljadu osamsto dvanaeste Rusija…"), najkasnije kad kamera krene ka Besarabiji.
+  - Uz to (sa slike): polaroid pokriva natpis RUSKO CARSTVO — pravilo iz 28/29 (slika ne sme pokriti natpis/tačku o kojoj se priča) važi i ovde.
+  - Tehnički: trajanje svake slike = od njene reči do kraja te rečenice (max ~6 s), i obavezno gašenje pri svakoj promeni kamere (K) ili kartice (C) za novu temu.
