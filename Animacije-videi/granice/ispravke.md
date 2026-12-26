@@ -138,3 +138,9 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
 33. 1:07 (1815, Takovo): polaroid TAKOVO, 1815. ide na LEVU stranu (ispod kartice DRUGI SRPSKI USTANAK), manji (vidi 28). Uz to (sa slike):
   - Natpis KNEŽEVINA SRBIJA preklapa TAKOVO i premali je za mrlju — dok traje ustanak (1815) natpis USTANAK iznad mrlje, ne preko tačke; KNEŽEVINA SRBIJA tek od 1817/1830.
   - Miloš (32) i Takovo ne smeju biti na ekranu u isto vreme na istoj strani — Miloš se gasi pre nego što dođe Takovo.
+34. 1:21–1:32 (Grčki ustanak 1821–1832): sada se cela Grčka pojavi odjednom kao USTANAK, pa skroz nestane (1829 sve crveno), pa se opet pojavi cela. Korisnik traži priču:
+  1. 1821 „Grci dižu ustanak": ustanak kreće iz DONJE Grčke (Peloponez — Mani/Kalamata/Patras), mala mrlja u grčkoj zastavi, pa POLAKO napreduje ka severu (Rumelija, Atika, ostrva) dok traje rečenica.
+  2. „Rat traje skoro deset godina": Turska (i Egipćani, Ibrahim-paša 1825–27) ih suzbija — crvene kontra-strelice, grčka teritorija se skuplja i OSTAJE dole kao mala teritorija (deo Peloponeza oko Nafplija + ostrva), NE nestaje skroz.
+  3. „u pomoć im dolaze Britanija, Francuska i Rusija": umesto belih strelica — tri MALE TRUPE / brodići sa zastavicama (UK, FR, RU) koje doplove i bore se kod Navarina (ukršteni mačevi, blast), svaka na svoju reč.
+  4. Grčka se bori, VRAĆA svoju teritoriju (širi se nazad severno do linije Arta–Volos) i na „prva nezavisna država" postaje nezavisna (granica 1832, natpis GRČKA bez „ustanak", puna linija umesto isprekidane).
+  - Ipsilanti polaroid manji i levo (vidi 28); ne sme stajati preko tačke/ustanka.
