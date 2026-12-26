@@ -130,3 +130,8 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   - Na „…od Dalmacije, Istre i dela Hrvatske pravi Ilirske provincije" kamera se odaljava (šira, ~11–12° umesto 8°, centar ~16.0,45.0) da se vide cele Ilirske provincije od Ljubljane/Istre do Kotora, zajedno sa Crnom Gorom i Bosnom.
   - Uz to (sa slike): Ilirske provincije nemaju natpis na mapi i vidi se samo deo francuske trobojke — natpis ILIRSKE PROVINCIJE · FRANCUSKA u kadru, zastava rastegnuta preko cele teritorije (sve tri boje vidljive).
   - Napoleonov polaroid manji i ne sme pokriti Crnu Goru (vidi 28).
+32. 1:05 (1814–1815, „Miloš Obrenović diže Drugi srpski ustanak"): ne vidi se Drugi ustanak u Takovu; ustanci moraju biti manji na mapi. Popravka:
+  - Kamera na „Miloš… diže" ide na Takovo (20.42,43.95), uže (~4–5°), Takovo u sredini kadra, polaroid Miloša levo i manji (ne pokriva Takovo).
+  - Tačka TAKOVO + puls se vide PRE i DOK se pojavljuje ustanak; mala ustanička oblast oko Takova (prečnik ~0.3–0.4°) u boji Srbije sa natpisom USTANAK, koja se tek posle par sekundi polako širi do pašaluka.
+  - Prvi ustanak 1804 isto: počinje kao mala mrlja oko Orašca (Šumadija), pa se širi postepeno (1804 → 1806 → 1807), ne odmah ceo pašaluk.
+  - Ustanci na mapi manji: prikazati stvarnu ustaničku oblast (Šumadija/centralna Srbija), ne ceo Beogradski pašaluk od starta.
