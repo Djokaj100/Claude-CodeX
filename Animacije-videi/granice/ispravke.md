@@ -126,3 +126,7 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   - NAPOLEON se gasi na kraju „…pravi Ilirske provincije." (pre „Hiljadu osamsto dvanaeste Rusija…"), najkasnije kad kamera krene ka Besarabiji.
   - Uz to (sa slike): polaroid pokriva natpis RUSKO CARSTVO — pravilo iz 28/29 (slika ne sme pokriti natpis/tačku o kojoj se priča) važi i ovde.
   - Tehnički: trajanje svake slike = od njene reči do kraja te rečenice (max ~6 s), i obavezno gašenje pri svakoj promeni kamere (K) ili kartice (C) za novu temu.
+31. 0:54 (1809–1811, Ilirske provincije): kamera preblizu — „neka se mapa odalji malo da vidimo sve bolje". Popravka:
+  - Na „…od Dalmacije, Istre i dela Hrvatske pravi Ilirske provincije" kamera se odaljava (šira, ~11–12° umesto 8°, centar ~16.0,45.0) da se vide cele Ilirske provincije od Ljubljane/Istre do Kotora, zajedno sa Crnom Gorom i Bosnom.
+  - Uz to (sa slike): Ilirske provincije nemaju natpis na mapi i vidi se samo deo francuske trobojke — natpis ILIRSKE PROVINCIJE · FRANCUSKA u kadru, zastava rastegnuta preko cele teritorije (sve tri boje vidljive).
+  - Napoleonov polaroid manji i ne sme pokriti Crnu Goru (vidi 28).
