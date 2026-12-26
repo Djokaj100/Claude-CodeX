@@ -135,3 +135,6 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   - Tačka TAKOVO + puls se vide PRE i DOK se pojavljuje ustanak; mala ustanička oblast oko Takova (prečnik ~0.3–0.4°) u boji Srbije sa natpisom USTANAK, koja se tek posle par sekundi polako širi do pašaluka.
   - Prvi ustanak 1804 isto: počinje kao mala mrlja oko Orašca (Šumadija), pa se širi postepeno (1804 → 1806 → 1807), ne odmah ceo pašaluk.
   - Ustanci na mapi manji: prikazati stvarnu ustaničku oblast (Šumadija/centralna Srbija), ne ceo Beogradski pašaluk od starta.
+33. 1:07 (1815, Takovo): polaroid TAKOVO, 1815. ide na LEVU stranu (ispod kartice DRUGI SRPSKI USTANAK), manji (vidi 28). Uz to (sa slike):
+  - Natpis KNEŽEVINA SRBIJA preklapa TAKOVO i premali je za mrlju — dok traje ustanak (1815) natpis USTANAK iznad mrlje, ne preko tačke; KNEŽEVINA SRBIJA tek od 1817/1830.
+  - Miloš (32) i Takovo ne smeju biti na ekranu u isto vreme na istoj strani — Miloš se gasi pre nego što dođe Takovo.
