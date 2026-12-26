@@ -110,9 +110,9 @@ _add("rv3u", "Revolutionary Serbia", PASA, "1815-05-08", "1817-11-06"); _add("rv
 PEL = GR32.intersection(_P([(20.9, 38.0), (21.6, 38.36), (22.9, 38.12), (23.25, 37.95), (23.7, 37.3), (23.7, 36.2), (20.9, 36.2)])).buffer(0)
 GS1 = GR32.intersection(Point(22.25, 37.0).buffer(0.5)).buffer(0)
 GSM = GR32.intersection(unary_union([Point(22.8, 37.6).buffer(0.42), Point(23.45, 37.3).buffer(0.3)])).buffer(0)
-_add("gr01", "Greek Revolution", GS1, "1821-03-25", "1821-04-20", anp=(22.2, 37.15)); _add("gr02", "Greek Revolution", PEL, "1821-04-20", "1821-12-01")
-_add("gr03", "Greek Revolution", GR32, "1821-12-01", "1826-04-20"); _add("gr04", "Greek Revolution", GSM, "1826-04-20", "1828-10-01", anp=(22.85, 37.7))
-_add("gr05", "Greek Revolution", PEL, "1828-10-01", "1829-09-01"); _add("gr06", "Greek Revolution", GR32, "1829-09-01", "1830-02-03")
+_add("gr01", "Greek Revolution", GS1, "1821-03-25", "1821-04-20", anp=(22.2, 37.15))
+_add("gr03", "Greek Revolution", GR32, "1821-04-20", "1826-04-20"); _add("gr04", "Greek Revolution", GSM, "1826-04-20", "1828-10-01", anp=(22.85, 37.7))
+_add("gr06", "Greek Revolution", GR32, "1828-10-01", "1830-02-03")
 _add("gr1", "Kingdom of Greece", GR32, "1830-02-03", "1832-05-07")
 _k = _byid["2692863"]; _s = _byid["2692860"]; _s["geom"] = mapping(unary_union([shape(_s["geom"]).buffer(0), shape(_k["geom"]).buffer(0)]).buffer(0.002).buffer(-0.002)); ALL.remove(_k)
 _byid["2692989"]["start"] = "2006-06-03"
@@ -153,6 +153,7 @@ for r in ALL:
 def _d(x): x = str(x); return "2100-01-01" if x == "9999" else (x + "-01-01" if len(x) == 4 else x + "-01" if len(x) == 7 else x)
 for r in ALL: r["_s"], r["_e"] = _d(r["start"]), _d(r["end"]); r["_L"] = (lin(r), fk(lin(r), label(r, lin(r)), r["_s"])); r["_g"] = shape(r["geom"]); r["_b"] = r["_g"].bounds
 NOVI, nrep = [], 0
+PRI = {"rv0", "rv2", "rv3t", "rv3u", "rv3", "gr01", "gr03", "gr04", "gr06", "gr1"}
 ch = True
 while ch:
     ch = False; ALL.sort(key=lambda r: r["_s"])
@@ -166,7 +167,8 @@ while ch:
             x = A["_g"].intersection(B["_g"])
             if x.area < 0.01: continue
             if B["_s"] == A["_s"] and A["_g"].area < B["_g"].area: A, B = B, A   # isti početak: manja (nova) država pobeđuje
-            s0, e0 = B["_s"], min(A["_e"], B["_e"]); g2 = A["_g"].difference(B["_g"]).buffer(0)
+            if str(A["id"]).split("~")[0] in PRI and str(B["id"]).split("~")[0] not in PRI: A, B = B, A   # ručno nacrtani ustanci uvek pobeđuju
+            s0, e0 = max(A["_s"], B["_s"]), min(A["_e"], B["_e"]); g2 = A["_g"].difference(B["_g"]).buffer(0)
             parts = [(A["_s"], s0, A["_g"]), (s0, e0, g2)] + ([(e0, A["_e"], A["_g"])] if e0 < A["_e"] else [])
             ALL.remove(A); nrep += 1
             for k, (ps, pe, pg) in enumerate(parts):

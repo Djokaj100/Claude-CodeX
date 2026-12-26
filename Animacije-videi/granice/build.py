@@ -213,16 +213,29 @@ STATES, EVS = [], []; cur = None
 for k in range(N):
     a = alive(GY[k])
     if a != cur: STATES.append(a); EVS.append({"t": round(k / FPS, 3)}); cur = a
-SG = [groups(s) for s in STATES]
-# razlivanje ([[O:...,l]]): ništa drugo ne prekida sporo razlivanje — kasniji prelazi u tom prozoru čekaju njegov kraj
-for o in OVR:
+# kratkotrajna međustanja (< 0.2 s, npr. zapis se završi frejm pre nego što počne sledeći) spajaju se sa sledećim
+_k = 1
+while _k < len(EVS) - 1:
+    if EVS[_k + 1]["t"] - EVS[_k]["t"] < 0.2: EVS[_k + 1]["t"] = EVS[_k]["t"]; del EVS[_k]; del STATES[_k]
+    else: _k += 1
+for o in OVR:  # razlivanje počinje od stanja koje sledi u narednih 0.35 s
+    if o[4] != "l": continue
+    k0 = next((n for n, ev in enumerate(EVS) if o[0] - 0.25 <= ev["t"] <= o[0] + 4), None)
+    while k0 is not None and k0 + 1 < len(EVS) and EVS[k0 + 1]["t"] - EVS[k0]["t"] < 0.35: EVS[k0 + 1]["t"] = EVS[k0]["t"]; del EVS[k0]; del STATES[k0]
+for o in OVR:  # prelazi unutar razlivanja čekaju njegov kraj i spajaju se u jedan
     if o[4] != "l": continue
     k0 = next((n for n, ev in enumerate(EVS) if o[0] - 0.25 <= ev["t"] <= o[0] + 4), None)
     if k0 is None: continue
-    end = EVS[k0]["t"] + o[3]; j = 1
-    for ev in EVS[k0 + 1:]:
-        if ev["t"] < end + 0.1: ev["t"] = round(end + 0.1 + 0.04 * j, 3); j += 1
-        else: break
+    end = EVS[k0]["t"] + o[3]; ins = [n for n in range(k0 + 1, len(EVS)) if EVS[n]["t"] < end + 0.1]
+    if ins:  # razlivanje ide pravo do stanja na kraju svog prozora
+        STATES[k0] = STATES[ins[-1]]
+        for n in ins[::-1]: del EVS[n]; del STATES[n]
+_k = 1
+while _k < len(EVS) - 1:
+    if EVS[_k + 1]["t"] - EVS[_k]["t"] < 0.2 and not any(o[4] == "l" and o[0] - 0.25 <= EVS[_k]["t"] <= o[0] + 4 for o in OVR): EVS[_k + 1]["t"] = EVS[_k]["t"]; del EVS[_k]; del STATES[_k]
+    else: _k += 1
+SG = [groups(s) for s in STATES]
+# razlivanje ([[O:...,l]]): ništa drugo ne prekida sporo razlivanje — kasniji prelazi u tom prozoru čekaju njegov kraj
 used_ovr = set()
 for n, ev in enumerate(EVS):
     ev["m"] = "i"; ev["D"] = 0
