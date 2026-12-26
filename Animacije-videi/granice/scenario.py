@@ -5,16 +5,16 @@ FULL = "[[K:21.5,43.2,21]]"
 P = [
 ("hook", f"""[[D:1800-06-01]]{FULL}Ovo je Balkan hiljadu osamstote [[Y:1800-06-01]]godine. Ovo je Balkan [[Y:2025-06-01]]danas. [[E:1800-06-01|tr,hbk]]Između ove dve mape nestala su dva carstva,
 [[P:si,hr,ba,rs,me,mk,al,bg,ro,md,gr,hu,tr]]rodilo se više od deset država, [[Y:2025-06-01]]a granice su se pomerale skoro svake decenije. [[S:1800-06-01]][[C:GRANICE BALKANA|1800 → DANAS]]Pratićemo svaku godinu, od hiljadu osamstote do danas."""),
-("p1800", f"""[[Y:1800-06-02]]Hiljadu osamstota. [[H:tr,28.97,41.01]]Skoro ceo Balkan je u rukama [[C:OSMANSKO CARSTVO|1800.]]Osmanskog carstva, od Bosne do Grčke.
-Severno od Save i Dunava vlada [[H:hbk,19.04,47.5]][[C:HABZBURŠKA MONARHIJA|BEČ]]Habzburška monarhija. Na jadranskoj obali [[K:18.1,42.75,6]]još postoji slobodna [[H:du]][[C:DUBROVAČKA REPUBLIKA|SLOBODNA]]Dubrovačka republika,
-[[K:19.3,42.6,6]]a [[H:me0]]Crna Gora pod vladikama živi skoro samostalno u svojim planinama."""),
-("ustanak", f"""[[K:20.7,44.1,7]][[Y:1804-02-15]][[M:20.58,44.33,ORAŠAC,1813-10-01]][[O:20.58,44.33,3.8]]Hiljadu osamsto četvrte u Orašcu počinje [[C:PRVI SRPSKI USTANAK|1804.]]Prvi srpski ustanak, pod vođstvom Karađorđa.
-[[K:17.5,43.6,8]][[Y:1808-01-31]]Četiri godine kasnije Napoleon ukida Dubrovačku republiku, [[Y:1809-10-15]]a hiljadu osamsto devete od Dalmacije, Istre i dela Hrvatske
+("p1800", f"""[[K:22.4,42.6,18.5]][[Y:1800-06-02]]Hiljadu osamstota. [[M:28.97,41.01,ISTANBUL,1804-01-01]][[H:tr,28.97,41.01]]Skoro [[K:23.0,42.0,15.5]]ceo Balkan je u rukama [[C:OSMANSKO CARSTVO|1800.]]Osmanskog carstva, [[A:~#ffd21f|18.15,43.55;20.4,41.9;21.9,40.1|1.9]]od Bosne do [[K:23.2,41.7,15]]Grčke.
+[[K:18.7,46.42,15.8]]Severno od [[R:SAVA|14.5,46.05;15.3,45.92;16.0,45.78;16.37,45.48;17.0,45.25;17.6,45.13;18.0,45.15;18.7,45.05;19.1,45.0;19.6,44.97;20.1,44.9;20.45,44.82]]Save i [[R:DUNAV|20.45,44.82;20.93,44.66;21.3,44.75;21.63,44.65;22.0,44.55;22.4,44.7]]Dunava [[K:17.4,47.0,12.5]]vlada [[M:16.37,48.21,BEČ,1804-01-01]][[H:hbk,19.04,47.5]][[C:HABZBURŠKA MONARHIJA|BEČ]]Habzburška [[K:17.2,47.1,11.8]]monarhija. Na jadranskoj obali [[K:18.1,42.75,6]]još postoji slobodna [[H:du]][[C:DUBROVAČKA REPUBLIKA|SLOBODNA]]Dubrovačka [[K:18.12,42.72,5.3]]republika,
+[[K:19.3,42.6,6]]a [[H:me0]]Crna Gora pod vladikama živi [[K:19.2,42.65,5.2]]skoro samostalno u svojim planinama."""),
+("ustanak", f"""[[K:20.7,44.1,7]][[Y:1804-02-15]][[M:20.58,44.33,ORAŠAC,1813-10-01]][[O:20.58,44.33,3.8]]Hiljadu osamsto četvrte u Orašcu počinje [[C:PRVI SRPSKI USTANAK|1804.]][[K:20.75,44.1,6.4]]Prvi [[Y:1804-09-01]]srpski ustanak, [[K:20.9,44.0,7.6]][[Y:1806-01-01]]pod vođstvom [[Y:1807-02-01]]Karađorđa.
+[[K:17.5,43.6,8]][[Y:1808-01-31]]Četiri godine kasnije Napoleon ukida Dubrovačku republiku, [[K:16.4,44.4,11.5]][[Y:1809-10-15]]a hiljadu osamsto devete od Dalmacije, Istre i dela Hrvatske
 pravi [[C:ILIRSKE PROVINCIJE|NAPOLEON · 1809.]]Ilirske provincije. [[K:27.5,46.3,10]][[Y:1812-07-06]]Hiljadu osamsto dvanaeste Rusija od Turaka uzima [[C:BESARABIJA|RUSIJA · 1812.]]Besarabiju.
-[[K:20.7,44.1,7]][[Y:1813-10-01]][[O:20.58,44.33,2.6]]Prvi ustanak je ugušen hiljadu osamsto trinaeste, ali već dve godine kasnije Miloš Obrenović [[M:20.42,43.95,TAKOVO,1833-01-01]]diže
-[[Y:1815-04-23]][[O:20.42,43.95,3.4]][[C:DRUGI SRPSKI USTANAK|1815.]]Drugi srpski ustanak. {FULL}[[Y:1815-06-10]]Iste godine, posle pada Napoleona, Bečki kongres daje Habzburzima Dalmaciju, [[H:hbk,16.4,43.5]]Dubrovnik i ceo severni Jadran."""),
-("grcka", f"""[[K:22.8,38.6,9]][[Y:1821-03-25]][[O:22.11,38.03,3.2]]Hiljadu osamsto dvadeset prve Grci dižu ustanak protiv Turaka. Rat traje skoro deset godina, [[K:21.9,37.15,6]][[Y:1827-10-20]][[M:21.67,36.93,NAVARIN,1830-01-01]][[A:!#e8eef4|19.7,37.75;21.45,37.0]]a u pomoć im dolaze Britanija,
-[[A:!#e8eef4|19.9,36.55;21.42,36.88]]Francuska i [[A:!#e8eef4|24.2,37.1;21.9,36.98]]Rusija. [[Y:1830-02-03]]Hiljadu osamsto tridesete [[C:GRČKA|PRVA NEZAVISNA DRŽAVA BALKANA]][[H:gr]]Grčka postaje prva potpuno nezavisna država na Balkanu, [[Y:1832-05-08]]a dve godine kasnije dobija i svoje granice.
+[[K:20.7,44.1,7]][[Y:1813-10-01]][[Z:0.7]]Prvi ustanak je [[C:USTANAK UGUŠEN|1813.]]ugušen hiljadu osamsto trinaeste, ali već dve godine kasnije [[K:20.42,44.05,4.8]]Miloš Obrenović [[M:20.42,43.95,TAKOVO,1833-01-01]]diže
+[[Y:1815-04-23]][[O:20.42,43.95,3.4]][[C:DRUGI SRPSKI USTANAK|1815.]]Drugi srpski [[K:20.5,44.1,6.2]][[Y:1815-05-12]]ustanak. [[Y:1815-05-30]]Iste godine, {FULL}[[Y:1815-06-10]]posle pada Napoleona, Bečki kongres daje Habzburzima Dalmaciju, [[H:hbk,16.4,43.5]]Dubrovnik i ceo severni Jadran."""),
+("grcka", f"""[[K:22.3,37.55,7.2]][[Y:1821-03-25]][[O:22.25,37.0,2.4]]Hiljadu osamsto dvadeset prve [[Y:1821-04-25]]Grci dižu ustanak [[K:22.6,38.0,9.5]][[Y:1821-12-05]]protiv Turaka. Rat traje [[A:!#d0213a|21.6,36.75;22.15,37.3|1.9]][[A:!#d0213a|22.2,39.0;21.55,38.4|1.9]]skoro [[Z:0.5]][[Y:1826-04-25]]deset godina, [[K:21.9,37.15,6]][[Y:1827-10-20]][[M:21.67,36.93,NAVARIN,1830-01-01]][[A:^gb:#e8eef4|19.7,37.75;21.45,37.0|3.2]]a u pomoć im dolaze Britanija,
+[[A:^fr:#e8eef4|20.3,36.72;21.42,36.88|2.8]]Francuska i [[X:21.6,36.95]][[Z:0.4]][[A:^ru:#e8eef4|22.9,36.42;22.3,36.5;21.62,36.82|2.4]]Rusija. [[K:22.6,38.1,9]][[Y:1829-09-05]]Hiljadu osamsto tridesete [[Y:1830-02-03]][[C:GRČKA|PRVA NEZAVISNA DRŽAVA BALKANA]][[H:gr]]Grčka postaje prva potpuno nezavisna država na Balkanu, [[Y:1832-05-08]]a dve godine kasnije dobija i svoje granice.
 [[K:21.0,43.9,7]][[Y:1832-12-01]]U isto vreme Srbija je već kneževina sa svojim knezom, [[Y:1833-01-02]]a hiljadu osamsto trideset treće dobija [[C:KNEŽEVINA SRBIJA|1833.]]šest nahija,
 i granice na [[R:DRINA|19.37,44.89;19.30,44.70;19.16,44.52;19.11,44.38;19.22,44.28;19.38,44.18;19.50,44.05;19.58,43.95]]Drini i [[R:TIMOK|22.28,43.86;22.36,43.95;22.48,44.03;22.6,44.12;22.68,44.21]]Timoku."""),
 ("sredina", f"""{FULL}[[Y:1848-03-15]]Hiljadu osamsto četrdeset osme revolucija trese celu Evropu. [[K:20.8,45.3,6]][[Y:1849-11-19]]Posle nje, Beč Srbima u Ugarskoj daje [[C:VOJVODSTVO SRBIJA|I TAMIŠKI BANAT · 1849.]]Vojvodstvo Srbiju i Tamiški Banat,
@@ -61,11 +61,11 @@ a nastalo je više od deset novih. [[S:2025-06-01]]Granice koje danas izgledaju 
 ]
 # slike: (deo, reč, koja po redu, oznaka) -> [[F:slika|NASLOV|podnaslov|B=velika]] ispred te reči
 import re
-FOT = [("ustanak", "Orašcu", 1, "karadjordje_0|ORAŠAC, 1804.|Prvi srpski ustanak|"), ("ustanak", "Karađorđa.", 1, "karadjordje_1|KARAĐORĐE|vođa ustanka|"),
-       ("ustanak", "Dubrovačku", 1, "dubrovnik_0|DUBROVNIK|kraj republike · 1808.|"), ("ustanak", "Ilirske", 1, "ilirske_0|NAPOLEON|Ilirske provincije · 1809.|"),
-       ("ustanak", "Miloš", 1, "milos_1|MILOŠ OBRENOVIĆ|vođa drugog ustanka|"), ("ustanak", "Drugi", 1, "milos_0|TAKOVO, 1815.|Drugi srpski ustanak|"),
+FOT = [("ustanak", "Orašcu", 1, "karadjordje_0|ORAŠAC, 1804.|Prvi srpski ustanak|"), ("ustanak", "pod", 1, "karadjordje_1|KARAĐORĐE|vođa ustanka|L"),
+       ("ustanak", "Napoleon", 1, "ilirske_0|NAPOLEON|Ilirske provincije · 1809.|", ("ustanak", "Hiljadu", 2)),
+       ("ustanak", "Miloš", 1, "milos_1|MILOŠ OBRENOVIĆ|vođa drugog ustanka|L", ("ustanak", "Drugi", 1)), ("ustanak", "Drugi", 1, "milos_0|TAKOVO, 1815.|Drugi srpski ustanak|L"),
        ("ustanak", "Bečki", 1, "bec_0|BEČKI KONGRES|1815.|"),
-       ("grcka", "Grci", 1, "grcka_0|ALEKSANDAR IPSILANTI|grčki ustanak · 1821.|"), ("grcka", "Rat", 1, "grcka_1|LORD BAJRON U MESOLONGIJU|1824.|S"),
+       ("grcka", "Grci", 1, "grcka_0|ALEKSANDAR IPSILANTI|grčki ustanak · 1821.|L", ("grcka", "Rat", 1)), ("grcka", "Rat", 1, "grcka_1|LORD BAJRON U MESOLONGIJU|1824.|S"),
        ("grcka", "kasnije", 1, "grcka30_0|KRALJ OTON|prvi kralj Grčke · 1832.|"),
        ("sredina", "revolucija", 1, "1848_0|MAJSKA SKUPŠTINA|Sremski Karlovci · 1848.|"), ("sredina", "Vlaška", 1, "rumunija_0|UJEDINJENJE|Vlaška i Moldavija · 1859.|"),
        ("sredina", "Rumunija.", 1, "rumunija_1|ALEKSANDAR JOAN KUZA|prvi knez Rumunije|"), ("sredina", "Jonska", 1, "jonska_0|JONSKA OSTRVA|uz Grčku · 1864.|"),
@@ -97,8 +97,18 @@ def _ins(src, w, n, mk):
             if c == n: parts[i] = f"[[F:{mk}]]" + p; return "".join(parts)
     raise SystemExit(f"nema reči {w} #{n}")
 P = [(k, t) for k, t in P]
-for k_, w_, n_, mk_ in FOT:
+def _ins2(src, w, n, mk):
+    parts = re.split(r"(\[\[.*?\]\]|\s+)", src); c = 0
+    for i, p in enumerate(parts):
+        if p == w:
+            c += 1
+            if c == n: parts[i] = mk + p; return "".join(parts)
+    raise SystemExit(f"nema reči {w} #{n}")
+for fo in FOT:
+    k_, w_, n_, mk_ = fo[:4]
     j = next(i for i, (k, t) in enumerate(P) if k == k_); P[j] = (k_, _ins(" ".join(P[j][1].split()), w_, n_, mk_))
+    if len(fo) > 4:
+        k2, w2, n2 = fo[4]; j = next(i for i, (k, t) in enumerate(P) if k == k2); P[j] = (k2, _ins2(P[j][1], w2, n2, "[[G:" + mk_.split("|")[0] + "]]"))
 json.dump({"naslov": "Granice Balkana kroz svaku godinu, 1800 → danas", "delovi": [{"id": k, "src": " ".join(t.split())} for k, t in P]}, open("sadrzaj.json", "w"), ensure_ascii=False, indent=1)
 import re
 n = sum(len(re.sub(r"\[\[.*?\]\]", " ", t).split()) for _, t in P); print("reči", n, "≈", round(n / 2.3 / 60, 1), "min")

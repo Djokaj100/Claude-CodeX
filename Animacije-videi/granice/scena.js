@@ -38,8 +38,10 @@
   }
   function lines(c, gs, clip, lw) {
     c.save(); if (clip) c.clip(clip, "evenodd"); c.strokeStyle = "#fff"; c.lineJoin = "round";
-    for (const g of gs) for (const id of g.m) { const o = REC[id]; if (!o || o.p) continue; c.lineWidth = (o.lvl === 3 ? 2.2 : 2.6) * lw;
-      if (o.lvl === 3) { c.setLineDash([9 * lw, 6 * lw]); c.stroke(o.P); c.setLineDash([]); } else c.stroke(o.P); }
+    for (const g of gs) { const pale = g.f === "hbk" && g.m.length > 1; c.globalAlpha = pale ? 0.4 : 1;
+      for (const id of g.m) { const o = REC[id]; if (!o || o.p) continue; c.lineWidth = (o.lvl === 3 ? 2.2 : 2.6) * lw * (pale ? 0.6 : 1);
+      if (o.lvl === 3) { c.setLineDash([9 * lw, 6 * lw]); c.stroke(o.P); c.setLineDash([]); } else c.stroke(o.P); } }
+    c.globalAlpha = 1;
     c.restore();
   }
   function evAt(tt) { let n = 0; for (let i = 0; i < D.EV.length; i++) if (D.EV[i].t <= tt + 1e-6) n = i; return n; }
@@ -137,6 +139,17 @@
       ctx.save(); ctx.globalAlpha = al * (1 - brk * 0.6); ctx.lineCap = "round"; ctx.lineJoin = "round";
       if (brk > 0) { const g = 40 * brk; ctx.translate(0, 0); ctx.setLineDash([Ltot * 0.55, g, Ltot]); } else if (a.d) ctx.setLineDash([22, 16]);
       const stroke = (w, c) => { ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.lineWidth = w; ctx.strokeStyle = c; ctx.stroke(); };
+      if (a.sh) { // brodić sa zastavicom: tanak trag, brod na vrhu
+        ctx.setLineDash([16, 12]); stroke(9, "rgba(0,0,0,.45)"); stroke(4.5, "rgba(255,255,255,.85)"); ctx.setLineDash([]);
+        const fx = dir[0] < 0 ? -1 : 1, bob = Math.sin(tt * 3.2 + a.t) * 3, S = 1.35;
+        ctx.translate(tip[0], tip[1] + bob); ctx.scale(fx * S, S); ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 8;
+        ctx.beginPath(); ctx.moveTo(-36, -2); ctx.lineTo(38, -2); ctx.lineTo(26, 15); ctx.lineTo(-26, 15); ctx.closePath(); ctx.fillStyle = "#4a2c16"; ctx.fill(); ctx.shadowBlur = 0; ctx.lineWidth = 2.5; ctx.strokeStyle = "#1a0e05"; ctx.stroke();
+        ctx.fillStyle = "#d9a520"; ctx.fillRect(-30, 2, 60, 3);
+        ctx.beginPath(); ctx.moveTo(-2, -2); ctx.lineTo(-2, -64); ctx.lineWidth = 4; ctx.strokeStyle = "#2b1d0e"; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-6, -58); ctx.quadraticCurveTo(-30, -34, -6, -10); ctx.closePath(); ctx.fillStyle = "#f1ece0"; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(0,0,0,.5)"; ctx.stroke();
+        const im = IMG[a.sh]; if (im) { ctx.save(); if (fx < 0) ctx.scale(-1, 1); ctx.fillStyle = "#fff"; ctx.fillRect(0, -66, 46, 30); ctx.drawImage(im, 2, -64, 42, 26); ctx.restore(); }
+        ctx.restore(); continue;
+      }
       ctx.shadowColor = "rgba(0,0,0,.6)"; ctx.shadowBlur = 10; stroke(18 * K, "rgba(0,0,0,.55)"); ctx.shadowBlur = 0; stroke(11 * K, a.c); ctx.setLineDash([]);
       const nx = -dir[1], ny = dir[0];
       if (brk > 0) { ctx.translate(dir[0] * 26 * brk + nx * 10 * brk, dir[1] * 26 * brk + ny * 10 * brk); ctx.rotate(0.18 * brk); }

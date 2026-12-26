@@ -32,7 +32,7 @@ for i, x in enumerate(D["delovi"]):
     segs.append(s); t += s["dur"]
 DUR = round(t, 3)
 # ---------- sidra brojača, kamera, kartice, tačke ----------
-ANC, CAMK, CARDS, MKS, EVG, POPS, OVR, HLS, ARS, ALLM, FOTS, RIV, SHK, BLS, BRK = [], [], [], [], [], [], [], [], [], [], [], [], [], [], []
+ANC, CAMK, CARDS, MKS, EVG, POPS, OVR, HLS, ARS, ALLM, FOTS, RIV, SHK, BLS, BRK, FEND = [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []
 for s in segs:
     for ti, m in s["marks"]: ALLM.append(s["w"][ti][0])
 ALLM.sort(); nxtm = lambda t: next((x for x in ALLM if x > t + 0.05), t + 4)
@@ -52,13 +52,16 @@ for s in segs:
         elif typ == "Z": SHK.append({"t": tw, "d": float(val or 0.8)})
         elif typ == "X": x, y = px(*map(float, val.split(","))); BLS.append({"t": tw, "x": round(x, 1), "y": round(y, 1)})
         elif typ == "B": BRK.append(tw)
+        elif typ == "G": FEND.append((tw, val))
         elif typ == "H":
             v = val.split(","); h = {"t": tw, "k": v[0], "c": v[3] if len(v) > 3 else "#ffffff"}
             if len(v) >= 3: h["x"], h["y"] = px(float(v[1]), float(v[2]))
             HLS.append(h)
         elif typ == "A":
-            c_, p_, d_ = (val.split("|") + ["3.6"])[:3]; st_ = "".join(ch for ch in c_ if ch in "~!%")
-            ARS.append({"t": tw, "c": c_.lstrip("~!%"), "d": 1 if "~" in st_ else 0, "w": 1 if ("!" in st_ or "%" in st_) else 0, "sw": 1 if "!" in st_ else 0, "kn": 1 if "%" in st_ else 0, "L": float(d_), "p": [[round(a, 1), round(b, 1)] for a, b in LL(p_)]})
+            c_, p_, d_ = (val.split("|") + ["3.6"])[:3]; sh_ = ""
+            if c_.startswith("^"): sh_, c_ = c_[1:].split(":", 1)
+            st_ = "".join(ch for ch in c_ if ch in "~!%")
+            ARS.append({"t": tw, "sh": sh_, "c": c_.lstrip("~!%"), "d": 1 if "~" in st_ else 0, "w": 1 if ("!" in st_ or "%" in st_) else 0, "sw": 1 if "!" in st_ else 0, "kn": 1 if "%" in st_ else 0, "L": float(d_), "p": [[round(a, 1), round(b, 1)] for a, b in LL(p_)]})
         elif typ == "F": v = (val.split("|") + ["", "", ""])[:4]; FOTS.append({"t": tw, "k": v[0], "a": v[1], "b": v[2], "m": v[3]})
         elif typ == "M":
             lo, la, nm, do = val.split(","); x, y = px(float(lo), float(la)); MKS.append({"a": tw, "do": fy(do), "x": round(x, 1), "y": round(y, 1), "n": nm})
@@ -75,13 +78,28 @@ for i, f in enumerate(FOTS):
     ev, n = f["k"].rsplit("_", 1); f["src"] = FJ[ev][int(n)]["f"]; w_, h_ = _Im.open("slike/" + f["src"]).size; f["por"] = h_ > w_ * 1.05
     nx = FOTS[i + 1]["t"] if i + 1 < len(FOTS) else 1e9
     nc = next((c["t"] for c in CARDS if c["t"] > f["t"] + 0.3), 1e9)
-    f["e"] = round(min(nc - 0.1 if "B" in f["m"] else 1e9, f["t"] + (3.6 if "B" in f["m"] else 2.6 if "S" in f["m"] else 4.8), nx + (0.0 if "B" in f["m"] or "B" in FOTS[i + 1]["m"] else 0.7) if i + 1 < len(FOTS) else 1e9), 3)
-    pr = FOTS[i - 1] if i else None; f["st"] = (pr["st"] + 1) % 3 if pr and pr["e"] > f["t"] and "B" not in pr["m"] else 0
+    if "B" in f["m"] or "S" in f["m"]:
+        f["e"] = round(min(nc - 0.1 if "B" in f["m"] else 1e9, f["t"] + (3.6 if "B" in f["m"] else 2.6), nx + (0.0 if "B" in f["m"] or "B" in FOTS[i + 1]["m"] else 0.7) if i + 1 < len(FOTS) else 1e9), 3)
+    else:
+        # slika traje do promene teme (veći pomak kamere), najviše 6.5 s; [[G:]] je zadati kraj; ista strana: nestaje pre sledeće
+        ge = next((g_[0] for g_ in FEND if g_[1] == f["k"] and g_[0] > f["t"]), None)
+        if ge is not None: e_ = ge - 0.05
+        else:
+            e_ = f["t"] + 6.5; prv = None
+            for c_ in CAMK:
+                if prv is not None and c_[0] > f["t"] + 0.3:
+                    if math.hypot(c_[1] - prv[1], c_[2] - prv[2]) > 0.35 * max(c_[3], prv[3]) or max(c_[3], prv[3]) / min(c_[3], prv[3]) > 1.45: e_ = min(e_, c_[0] - 0.1); break
+                prv = c_
+        if i + 1 < len(FOTS):
+            n_ = FOTS[i + 1]; same = ("L" in n_["m"]) == ("L" in f["m"])
+            e_ = min(e_, n_["t"] - 0.05 if same or "B" in n_["m"] else 1e9)
+        f["e"] = round(max(e_, f["t"] + 1.8), 3)
+    pr = FOTS[i - 1] if i else None; f["st"] = (pr["st"] + 1) % 3 if pr and pr["e"] > f["t"] and "B" not in pr["m"] and ("L" in pr["m"]) == ("L" in f["m"]) else 0
 if ANC[0][0] > 0: ANC.insert(0, [0, ANC[0][1], 0, 0])
 for r_ in RIV:
     for s in segs:
         for i_, (a, b) in enumerate(s["w"]):
-            if a >= r_["t"] - 0.01 and s["toks"][i_].endswith((".", "!", "?")): r_["e"] = round(max(b + 1.6, r_["t"] + 2.6), 3); break
+            if a >= r_["t"] - 0.01 and s["toks"][i_].endswith((".", "!", "?")): r_["e"] = round(max(b + 0.6, r_["t"] + 2.6), 3); break
         if r_["e"]: break
 def god(t):
     if t <= ANC[0][0]: return ANC[0][1]
@@ -279,7 +297,7 @@ def page(pi, T0, T1):
     GHp = [{"t": x["t"], "e": x["e"], "g": [{k: v for k, v in g.items() if not k.startswith("_")} for g in x["g"]]} for x in GH if inw(x["t"], x["e"] + 0.8)]
     ids = set(i for st in PS.values() for g in st for i in g["m"]) | set(i for x in GHp for g in x["g"] for i in g["m"])
     FF = [{k: o[k] for k in ("id", "lvl", "L", "R", "p")} for o in REC if o["id"] in ids]
-    FLK = sorted(set(g["f"] for st in PS.values() for g in st if g["f"] != "de") | set(g["f"] for x in GHp for g in x["g"]))
+    FLK = sorted(set(g["f"] for st in PS.values() for g in st if g["f"] != "de") | set(g["f"] for x in GHp for g in x["g"]) | set(a_["sh"] for a_ in ARS if a_["sh"]))
     os.makedirs(f"{d}/assets/fl", exist_ok=True)
     for k_ in FLK:
         if not os.path.exists(f"{d}/assets/fl/{k_}.png"): shutil.copy(f"data/fl/{k_}.png", f"{d}/assets/fl/{k_}.png")

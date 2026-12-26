@@ -20,7 +20,7 @@ def lin(r):
     if n == "Condominium of Bosnia and Herzegovina" or n == "Austro-Hungarian occupation of Bosnia": return "hb"
     if n == "Kingdom of Hungary": return "hb" if s < "1900" else "hu"
     if "Hungar" in n: return "hu"
-    if n in ("Revolutionary Serbia", "Principality of Serbia", "Kingdom of Serbia", "Serbia", "Territory of the Military Commander in Serbia", "Serbia and Montenegro") or (n == "Yugoslavia" and s >= "1992-04-27"): return "rs"
+    if n in ("Revolutionary Serbia", "Serbian Uprising", "Principality of Serbia", "Kingdom of Serbia", "Serbia", "Territory of the Military Commander in Serbia", "Serbia and Montenegro") or (n == "Yugoslavia" and s >= "1992-04-27"): return "rs"
     if n == "Voivodeship of Serbia and Banat of Temes": return "vo"
     if "Montenegro" in n: return "me"
     if "Yugoslavia" in n or "Serbs, Croats" in n or "Slovenes, Croats" in n: return "yu"
@@ -47,7 +47,7 @@ def lin(r):
     if any(k in n for k in ("German", "Bavaria", "Germany")): return "de"
     if any(k in n for k in ("Fiume", "Trieste", "Allied Military")): return "ft"
     return "xx"   # Italija, Češka, Poljska, Malta... (sivo, bez natpisa)
-LAB = {"Revolutionary Serbia": "USTANIČKA SRBIJA", "Greek Revolution": "GRČKA · USTANAK", "Ottoman Empire": "OSMANSKO CARSTVO", "State of Turkey": "TURSKA", "Turkey": "TURSKA", "Türkiye": "TURSKA", "Austrian Empire": "AUSTRIJSKO CARSTVO",
+LAB = {"Revolutionary Serbia": "USTANIČKA SRBIJA", "Serbian Uprising": "USTANAK", "Greek Revolution": "GRČKA · USTANAK", "Ottoman Empire": "OSMANSKO CARSTVO", "State of Turkey": "TURSKA", "Turkey": "TURSKA", "Türkiye": "TURSKA", "Austrian Empire": "AUSTRIJSKO CARSTVO",
  "Holy Roman Empire": "SVETO RIMSKO CARSTVO", "Kingdom of Slavonia": "SLAVONIJA", "Military Frontier": "VOJNA KRAJINA", "Transylvania": "TRANSILVANIJA",
  "Austria-Hungary": "AUSTROUGARSKA", "Austria": "AUSTRIJA", "Principality of Serbia": "KNEŽEVINA SRBIJA", "Kingdom of Serbia": "KRALJEVINA SRBIJA", "Serbia": "SRBIJA",
  "Territory of the Military Commander in Serbia": "SRBIJA · NEMAČKA UPRAVA", "Serbia and Montenegro": "SRBIJA I CRNA GORA", "Voivodeship of Serbia and Banat of Temes": "VOJVODSTVO SRBIJA",
@@ -100,10 +100,21 @@ P33 = shape(_byid["2952970"]["geom"]).buffer(0)
 PASA = P33.intersection(_P([(19.2, 45.3), (22.4, 45.3), (22.3, 44.55), (21.95, 44.15), (21.55, 43.95), (21.25, 43.8), (20.75, 43.68), (20.3, 43.7), (19.95, 43.72), (19.7, 43.85), (19.55, 44.1), (19.4, 44.4), (19.3, 44.75), (19.2, 45.0)])).buffer(0)
 TAK = PASA.intersection(Point(20.42, 43.97).buffer(0.32)).buffer(0)
 GR32 = shape(_byid["2923268"]["geom"]).buffer(0)
-def _add(i, name, geom, s, e, lvl=3): ALL.append({"id": i, "name": name, "geom": mapping(geom), "start": s, "end": e, "lvl": lvl})
-_add("rv1", "Revolutionary Serbia", PASA, "1804-02-15", "1807-01-01"); _add("rv2", "Revolutionary Serbia", P33, "1807-01-01", "1813-10-01")
-_add("rv3t", "Principality of Serbia", TAK, "1815-04-23", "1815-05-20"); _add("rv3", "Principality of Serbia", PASA, "1815-05-20", "1833-01-01")
-_add("gr0", "Greek Revolution", GR32, "1821-03-25", "1830-02-03"); _add("gr1", "Kingdom of Greece", GR32, "1830-02-03", "1832-05-07")
+def _add(i, name, geom, s, e, lvl=3, anp=None): ALL.append({"id": i, "name": name, "geom": mapping(geom), "start": s, "end": e, "lvl": lvl, **({"anp": anp} if anp else {})})
+ORA = PASA.intersection(Point(20.58, 44.3).buffer(0.3)).buffer(0); SUM = PASA.intersection(Point(20.65, 44.2).buffer(0.78)).buffer(0)
+TAKM = PASA.intersection(Point(20.42, 43.97).buffer(0.75)).buffer(0)
+_add("rv0", "Serbian Uprising", ORA, "1804-02-15", "1804-08-01", anp=(20.45, 44.5)); _add("rv0b", "Revolutionary Serbia", SUM, "1804-08-01", "1805-08-01")
+_add("rv1", "Revolutionary Serbia", PASA, "1805-08-01", "1807-01-01"); _add("rv2", "Revolutionary Serbia", P33, "1807-01-01", "1813-10-01")
+_add("rv3t", "Serbian Uprising", TAK, "1815-04-23", "1815-05-08", anp=(20.3, 44.17)); _add("rv3m", "Serbian Uprising", TAKM, "1815-05-08", "1815-05-25")
+_add("rv3u", "Revolutionary Serbia", PASA, "1815-05-25", "1817-11-06"); _add("rv3", "Principality of Serbia", PASA, "1817-11-06", "1833-01-01")
+# grčki ustanak: kreće sa juga Peloponeza, širi se, Ibrahim-paša ga potiskuje, posle Navarina se vraća
+PEL = GR32.intersection(_P([(20.9, 38.0), (21.6, 38.36), (22.9, 38.12), (23.25, 37.95), (23.7, 37.3), (23.7, 36.2), (20.9, 36.2)])).buffer(0)
+GS1 = GR32.intersection(Point(22.25, 37.0).buffer(0.5)).buffer(0)
+GSM = GR32.intersection(unary_union([Point(22.8, 37.6).buffer(0.42), Point(23.45, 37.3).buffer(0.3)])).buffer(0)
+_add("gr01", "Greek Revolution", GS1, "1821-03-25", "1821-04-20", anp=(22.2, 37.15)); _add("gr02", "Greek Revolution", PEL, "1821-04-20", "1821-12-01")
+_add("gr03", "Greek Revolution", GR32, "1821-12-01", "1826-04-20"); _add("gr04", "Greek Revolution", GSM, "1826-04-20", "1828-10-01", anp=(22.85, 37.7))
+_add("gr05", "Greek Revolution", PEL, "1828-10-01", "1829-09-01"); _add("gr06", "Greek Revolution", GR32, "1829-09-01", "1830-02-03")
+_add("gr1", "Kingdom of Greece", GR32, "1830-02-03", "1832-05-07")
 _k = _byid["2692863"]; _s = _byid["2692860"]; _s["geom"] = mapping(unary_union([shape(_s["geom"]).buffer(0), shape(_k["geom"]).buffer(0)]).buffer(0.002).buffer(-0.002)); ALL.remove(_k)
 _byid["2692989"]["start"] = "2006-06-03"
 for _i, _k, _v in (("2746681", "start", "1913-05-30"), ("2692716", "end", "1913-05-30"), ("2692585", "start", "1913-05-30"), ("2692556", "end", "1913-05-30"),
@@ -207,12 +218,14 @@ for r in ALL:
         if big is not None:
             # tačka natpisa: najdublja tačka (najdalje od ivice) na grubom uzorku
             from shapely.ops import polylabel
-            pl = polylabel(big, tolerance=0.05); an = [round(v, 1) for v in px(pl.x, pl.y)]; ar = big.area
+            pl = polylabel(big, tolerance=0.05); an = [round(v, 1) for v in px(*(r["anp"] if r.get("anp") else (pl.x, pl.y)))]; ar = big.area
             gq = [q for q in ([gm] if gm.geom_type == "Polygon" else getattr(gm, "geoms", [])) if q.geom_type == "Polygon" and q.area >= 0.0004]
             bx = unary_union(gq).bounds if gq else big.bounds; p0, p1 = px(bx[0], bx[3]), px(bx[2], bx[1]); fb = [round(p0[0], 1), round(p0[1], 1), round(p1[0], 1), round(p1[1], 1)]
     s = r["start"]; e = r["end"]
     s = s + "-01-01" if len(s) == 4 else s + "-01" if len(s) == 7 else s
     e = "2100-01-01" if e == "9999" else (e + "-01-01" if len(e) == 4 else e + "-01" if len(e) == 7 else e)
+    if L == "fr" and "1809-10-14" <= s < "1814-05-01": lb = "ILIRSKE PROVINCIJE · FRANCUSKA"
+    if lb.startswith("ILIRSKE") and an: an = [round(v, 1) for v in px(15.7, 45.0)]
     OUT.append({"id": str(r["id"]), "lvl": r["lvl"], "L": L, "lab": lb, "s": s, "e": e, "R": rings, "an": an, "ar": round(ar, 3), "p": 1 if r.get("patch") else 0, "fk": fk(L, lb, s), "fb": fb,
                 "gl": "HABZBURŠKA MONARHIJA" if L == "hb" and s < "1804-08-11" else lb})
 # republike SFRJ (današnje granice) za tanke unutrašnje linije 1945-1991
