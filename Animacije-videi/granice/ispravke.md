@@ -114,3 +114,7 @@ STATUS 2026-12-25: ispravke 1–8 urađene u v2 (granice_balkana_1800_danas_v2.m
   - Habzburška teritorija nema natpis HABZBURŠKA MONARHIJA (tačka natpisa je van kadra / iza kutije godine) i vidi se samo prazno žuto — orao sa zastave je van kadra. Popravka: kamera na ovoj rečenici ide na sever (Beč–Budimpešta–Zagreb), natpis HABZBURŠKA MONARHIJA u kadru, orao zastave postavljen u vidljivi deo carstva.
   - Sava i Dunav zasvetle plavo kao granica (vidi 26), tačka BEČ.
   - Unutrašnje bele linije u Habzburškoj teritoriji (pokrajine) tanje/bleđe, da ne izgleda kao gomila država.
+28. 0:43 (Prvi srpski ustanak, polaroidi ORAŠAC + KARAĐORĐE): slike su prevelike i pokrivaju mapu. Popravka:
+  - Svi polaroidi manji (~70% sadašnje veličine) — važi za ceo video.
+  - Karađorđe ide na LEVU stranu ekrana (ispod kartice PRVI SRPSKI USTANAK), Orašac ostaje desno — da se ne preklapaju i da se vidi Ustanička Srbija u sredini.
+  - Proveriti da polaroid nikad ne pokriva tačku/natpis o kome se priča (npr. ORAŠAC).
