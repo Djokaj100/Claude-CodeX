@@ -47,7 +47,7 @@ for s in segs:
             a, b, p_ = (val.split("|") + ["", ""])[:3]; CARDS.append({"t": tw, "a": a, "b": b, "big": a in ("SRBIJA NEMANJIĆA", "GEO BALKAN"), "top": p_ == "T"})
         elif typ == "E": d_, k_ = val.split("|"); EVG.append({"t": tw, "d": d_, "k": k_.split(",")})
         elif typ == "P": POPS.append({"t": tw, "k": val.split(",")})
-        elif typ == "O": v = val.split(","); x, y = px(float(v[0]), float(v[1])); OVR.append([tw, x, y, float(v[2]) if len(v) > 2 else 2.0, v[3] if len(v) > 3 else "", float(v[4]) if len(v) > 4 else 0.0])
+        elif typ == "O": v = val.split(","); x, y = px(float(v[0]), float(v[1])); OVR.append([tw, x, y, float(v[2]) if len(v) > 2 else 2.0, v[3] if len(v) > 3 else "", float(v[4]) if len(v) > 4 else 0.0, v[5] if len(v) > 5 else "", v[6] if len(v) > 6 else ""])
         elif typ == "R": nm_, p_ = val.split("|"); RIV.append({"t": tw, "n": nm_, "p": [[round(a, 1), round(b, 1)] for a, b in LL(p_)]})
         elif typ == "Z": SHK.append({"t": tw, "d": float(val or 0.8)})
         elif typ == "X": x, y = px(*map(float, val.split(","))); BLS.append({"t": tw, "x": round(x, 1), "y": round(y, 1)})
@@ -272,7 +272,7 @@ for n, ev in enumerate(EVS):
         ca, sa = math.cos(math.radians(ov[5])), math.sin(math.radians(ov[5])); pts_ = [c for g_ in getattr(reg, "geoms", [reg]) if g_.geom_type == "Polygon" and g_.area > 250 for c in g_.exterior.coords]
         pr_ = [(x - O[0]) * ca + (y - O[1]) * sa for x, y in pts_] or [0, R]; F0 = round(max(0, min(pr_)) - 5, 1); R = max(pr_) + 8
     if D < 0.08: continue
-    ev.update({"m": mode, "D": round(D, 3), "O": [round(O[0], 1), round(O[1], 1)], "R": round(R, 1), **({"lq": 1} if lq else {}), **({"fa": ov[5], "f0": F0} if ov and ov[4] == "f" else {})})
+    ev.update({"m": mode, "D": round(D, 3), "O": [round(O[0], 1), round(O[1], 1)], "R": round(R, 1), **({"lq": 1} if lq else {}), **({"fa": ov[5], "f0": F0, "fk": ov[6], "fd": ov[7]} if ov and ov[4] == "f" else {})})
     if D >= 0.5: ev["gr"] = rings_of(reg)
 for n, ev in enumerate(EVS): ev["s"] = n
 print("stanja", len(STATES), "prelaza", sum(1 for e in EVS if e["m"] != "i"))
@@ -329,7 +329,7 @@ def page(pi, T0, T1):
     GHp = [{"t": x["t"], "e": x["e"], "g": [{k: v for k, v in g.items() if not k.startswith("_")} for g in x["g"]]} for x in GH if inw(x["t"], x["e"] + 0.8)]
     ids = set(i for st in PS.values() for g in st for i in g["m"]) | set(i for x in GHp for g in x["g"] for i in g["m"])
     FF = [{k: o[k] for k in ("id", "lvl", "L", "R", "p")} for o in REC if o["id"] in ids]
-    FLK = sorted(set(g["f"] for st in PS.values() for g in st if g["f"] != "de") | set(g["f"] for x in GHp for g in x["g"]) | set(a_["sh"] for a_ in ARS if a_["sh"]) | set("tok_" + a_["k"] for a_ in TKS if a_["t"] < T1 + 0.5 and a_["e"] > T0 - 0.5))
+    FLK = sorted(set(g["f"] for st in PS.values() for g in st if g["f"] != "de") | set(g["f"] for x in GHp for g in x["g"]) | set(a_["sh"] for a_ in ARS if a_["sh"]) | set("tok_" + k_ for e_ in PE for k_ in (e_.get("fk"), e_.get("fd")) if k_) | set("tok_" + a_["k"] for a_ in TKS if a_["t"] < T1 + 0.5 and a_["e"] > T0 - 0.5))
     os.makedirs(f"{d}/assets/fl", exist_ok=True)
     for k_ in FLK:
         if not os.path.exists(f"{d}/assets/fl/{k_}.png"): shutil.copy(f"data/fl/{k_}.png", f"{d}/assets/fl/{k_}.png")

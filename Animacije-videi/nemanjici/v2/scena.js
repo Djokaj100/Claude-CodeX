@@ -54,7 +54,7 @@
   // front: talasasta linija koja napreduje u pravcu fa (stepeni; 0 = istok, 90 = jug)
   const frontP = (O, fa, p, R, tt, sd, side) => { const a = fa * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), ex = -dy, ey = dx, B = R * 6, N = 180, P = new Path2D(), L = [];
     for (let i = 0; i <= N; i++) { const t = -B + (2 * B * i) / N, k = t / R;
-      const w = 90 * (0.35 * Math.sin(k * 9 + sd) + 0.22 * Math.sin(k * 23 + 2 * sd + tt * 1.6) + 0.12 * Math.sin(k * 57 + 3 * sd - tt * 2.4)), d = p + w;
+      const w = 26 * (Math.sin(k * 7 + sd) + 0.6 * Math.sin(k * 17 + 2 * sd) + 0.35 * Math.sin(k * 41 + 3 * sd) + 0.2 * Math.sin(k * 97 + 5 * sd)), d = p + w;
       L.push([O[0] + dx * d + ex * t, O[1] + dy * d + ey * t]); }
     if (side) { P.moveTo(L[0][0], L[0][1]); for (const q of L) P.lineTo(q[0], q[1]); P.lineTo(O[0] + dx * B * side + ex * B, O[1] + dy * B * side + ey * B); P.lineTo(O[0] + dx * B * side - ex * B, O[1] + dy * B * side - ey * B); P.closePath(); return P; }
     const Q = new Path2D(); L.forEach((q, i) => (i ? Q.lineTo(q[0], q[1]) : Q.moveTo(q[0], q[1]))); return Q; };
@@ -76,7 +76,7 @@
     let u = ev.D > 0 ? (tt - ev.t) / ev.D : 1; const wiping = OLD && ev.m !== "i" && u < 1; u = cl(u);
     let rr = 0, A = [];
     if (wiping) {
-      if (ev.lq && ev.fa != null) { const q = u * u * (3 - 2 * u); rr = ev.f0 + (ev.R - ev.f0) * (0.35 * u + 0.65 * q); const sd = ev.t * 1.7;
+      if (ev.lq && ev.fa != null) { const q = u * u * (3 - 2 * u); rr = ev.f0 + (ev.R - ev.f0) * (0.8 * u + 0.2 * q); const sd = ev.t * 1.7;
         A = [[OLD, frontP(ev.O, ev.fa, rr, ev.R, tt, sd, 1)], [NEW, frontP(ev.O, ev.fa, rr, ev.R, tt, sd, -1)]]; }
       else if (ev.lq) { const sd = ev.t * 1.7, q = u * u * (3 - 2 * u); rr = ev.R * 1.25 * (ev.m === "g" ? q : 1 - q);
         A = ev.m === "g" ? [[OLD, outsideB(ev.O[0], ev.O[1], rr, V, sd, tt)], [NEW, circB(ev.O[0], ev.O[1], rr, sd, tt)]] : [[NEW, outsideB(ev.O[0], ev.O[1], rr, V, sd, tt)], [OLD, circB(ev.O[0], ev.O[1], rr, sd, tt)]]; }
@@ -105,10 +105,21 @@
     WT(ctx);
     if (wiping && ev.GP) { ctx.save(); ctx.clip(ev.GP); ctx.globalAlpha = 0.9 * (1 - u * 0.6); ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 16 * lw; ctx.shadowColor = "rgba(255,210,31,1)"; ctx.shadowBlur = 30;
       if (ev.lq && ev.fa != null) { ctx.restore(); ctx.save(); ctx.clip(ev.GP); ctx.globalAlpha = 1; const fp = frontP(ev.O, ev.fa, rr, ev.R, tt, ev.t * 1.7, 0); ctx.lineJoin = "round";
-        ctx.strokeStyle = "rgba(255,200,40,.55)"; ctx.lineWidth = 26 * lw; ctx.shadowColor = "rgba(255,190,20,1)"; ctx.shadowBlur = 40; ctx.stroke(fp); ctx.shadowBlur = 12; ctx.strokeStyle = "#ffe36b"; ctx.lineWidth = 7 * lw; ctx.stroke(fp); ctx.shadowBlur = 0; ctx.strokeStyle = "#fff8d6"; ctx.lineWidth = 2.5 * lw; ctx.stroke(fp); }
+        ctx.strokeStyle = "rgba(255,170,20,.7)"; ctx.lineWidth = 9 * lw; ctx.shadowColor = "rgba(255,170,0,1)"; ctx.shadowBlur = 16; ctx.stroke(fp); ctx.shadowBlur = 0; ctx.strokeStyle = "#ffd84a"; ctx.lineWidth = 4 * lw; ctx.stroke(fp); }
       else if (ev.lq) { ctx.lineWidth = 9 * lw; ctx.globalAlpha = 0.75; ctx.stroke(circB(ev.O[0], ev.O[1], rr, ev.t * 1.7, tt)); }
       else { ctx.beginPath(); ctx.arc(ev.O[0], ev.O[1], Math.max(0.1, rr), 0, Math.PI * 2); ctx.stroke(); } ctx.restore(); }
-    if (ev.GP && ev.D >= 1 && tt > ev.t + ev.D && tt < ev.t + ev.D + 0.7) { const q = (tt - ev.t - ev.D) / 0.7; ctx.save(); ctx.globalAlpha = (1 - q) * 0.14; ctx.fillStyle = "#ffd21f"; ctx.fill(ev.GP);
+    // žetoni na liniji fronta: napadači tik iza linije, branioci ispred
+    if (wiping && ev.lq && ev.fa != null && ev.GP && (ev.fk || ev.fd)) {
+      const a = ev.fa * Math.PI / 180, dx = Math.cos(a), dy = Math.sin(a), ex = -dy, ey = dx, sp = 150 / s, B = ev.R * 3, sd = ev.t * 1.7;
+      const pt = (t, off) => { const k = t / ev.R, w = 26 * (Math.sin(k * 7 + sd) + 0.6 * Math.sin(k * 17 + 2 * sd) + 0.35 * Math.sin(k * 41 + 3 * sd) + 0.2 * Math.sin(k * 97 + 5 * sd)), d = rr + w + off; return [ev.O[0] + dx * d + ex * t, ev.O[1] + dy * d + ey * t]; };
+      const ins = (x, y) => { WT(ctx); return ctx.isPointInPath(ev.GP, (x - x0) * s, (y - y0) * s); };
+      const fin = cl((1 - u) / 0.08) * cl(u / 0.06);
+      for (const [key, off, ph] of [[ev.fk, -46 / s, 0], [ev.fd, 62 / s, 0.5]]) { if (!key) continue; const im = IMG["tok_" + key]; if (!im) continue;
+        for (let t = -B + ((ph * sp) % sp); t < B; t += sp) { const [x, y] = pt(t, off); let f = 0; for (const [ax, ay] of [[0, 0], [ex * sp * 0.45, ey * sp * 0.45], [-ex * sp * 0.45, -ey * sp * 0.45]]) f += ins(x + ax, y + ay) ? 1 / 3 : 0;
+          if (f <= 0) continue; const X = (x - x0) * s, Y = (y - y0) * s, Rr = 40 * eo(f) * fin, bob = Math.sin(tt * 9 + t) * 3; if (Rr < 1) continue;
+          ID(ctx); ctx.save(); ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 5; ctx.drawImage(im, X - Rr, Y - Rr + bob, 2 * Rr, 2 * Rr); ctx.restore(); } }
+      WT(ctx); }
+    if (ev.GP && ev.D >= 1 && ev.fa == null && tt > ev.t + ev.D && tt < ev.t + ev.D + 0.7) { const q = (tt - ev.t - ev.D) / 0.7; ctx.save(); ctx.globalAlpha = (1 - q) * 0.14; ctx.fillStyle = "#ffd21f"; ctx.fill(ev.GP);
       ctx.globalAlpha = (1 - q) * 0.8; ctx.strokeStyle = "#ffd21f"; ctx.lineWidth = 4 * lw; ctx.stroke(ev.GP); ctx.restore(); }
     // duhovi carstava (uvod)
     let ghA = 0;
