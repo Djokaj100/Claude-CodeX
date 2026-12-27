@@ -50,9 +50,15 @@ for t, n_ in V.get("TKS", []):
     put(fx, pop, t, 0.26)
     if n_ > 1: put(fx, whs, t + 0.2, 0.14)
 # tik po godini (samo kad brojač ide sporije od ~8 godina u sekundi)
-last = -1
+# novi zvuk za godine: mehanički brojač (kratak drveni "tak" + metalni zvon), visina blago raste kako godine idu
+def tak(f0):
+    m = int(0.07 * R); tt = np.arange(m) / R; rng = np.random.default_rng(int(f0))
+    s = (np.sin(2 * np.pi * f0 * tt) * np.exp(-tt * 90) * 0.8 + np.sin(2 * np.pi * f0 * 2.76 * tt) * np.exp(-tt * 140) * 0.35
+         + rng.normal(0, 1, m) * np.exp(-tt * 600) * 0.5)
+    s = s / np.abs(s).max(); return np.stack([s, s], 1).astype(np.float32)
+last = -1; Y0 = V["YEARS"][0][1] if V["YEARS"] else 1166
 for t, y in V["YEARS"]:
-    if t - last > 0.12: put(fx, clk, t, 0.16); last = t
+    if t - last > 0.12: put(fx, tak(1500 + (y - 1166) * 2.2), t, 0.2); last = t
 duck = 1 - 0.55 * np.clip(env * 1.6, 0, 1); out = mus * duck[:, None] + vo + fx
 fo = int(3 * R); out[-fo:] *= np.linspace(1, 0, fo)[:, None]; fi = int(0.6 * R); out[:fi] *= np.linspace(0, 1, fi)[:, None]
 pk = np.abs(out).max(); out = out / pk * 0.89

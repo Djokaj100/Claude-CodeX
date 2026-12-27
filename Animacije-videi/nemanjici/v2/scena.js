@@ -116,7 +116,7 @@
     if (inRep && !pop) { ol.save(); ol.globalAlpha = 0.6; ol.setLineDash([7 * lw, 6 * lw]); ol.strokeStyle = "#fff"; ol.lineWidth = 1.6 * lw; for (const o of REP) ol.stroke(o.P); ol.restore(); }
     ol.globalCompositeOperation = "destination-in"; ol.drawImage(MASK, 0, 0, D.MW, D.MH); ol.globalCompositeOperation = "source-over";
     ID(ctx); ctx.drawImage(OLc, 0, 0);
-    if (MK) { const P = PL[FF.f]; WT(ctx); ctx.save(); ctx.globalAlpha = 0.5 * Math.sin(Math.PI * cl(u * 1.15)); ctx.globalCompositeOperation = "screen"; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    if (false) { const P = PL[FF.f]; WT(ctx); ctx.save(); ctx.globalAlpha = 0.5 * Math.sin(Math.PI * cl(u * 1.15)); ctx.globalCompositeOperation = "screen"; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
       ctx.drawImage(P.rc, FF.x, FF.y, FF.w * FF.st, FF.h * FF.st); ctx.restore(); }
     // front razlivanja + blesak posle
     WT(ctx);
@@ -169,10 +169,10 @@
       let rem = Lt * eo(p); const pts = [P[0]];
       for (let i = 1; i < P.length && rem > 0; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]), f = Math.min(1, rem / l); pts.push([P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f]); rem -= l; }
       ctx.save(); ctx.globalAlpha = al; ctx.lineCap = "round"; ctx.lineJoin = "round";
-      const st = (w, c, b) => { ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.lineWidth = w; ctx.strokeStyle = c; ctx.shadowColor = "#39b8ff"; ctx.shadowBlur = b; ctx.stroke(); };
-      st(22, "rgba(57,184,255,.35)", 30); st(9, "#3fc0ff", 18); st(3.5, "#e6f7ff", 0); ctx.shadowBlur = 0;
-      if (p > 0.5) { const m = P[Math.floor(P.length / 2)], a2 = cl((p - 0.5) / 0.4); ctx.globalAlpha = al * a2; ctx.font = "900 34px Montserrat"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-        const ox = r.n === "DRINA" ? -95 : 95; ctx.lineWidth = 8; ctx.strokeStyle = "rgba(0,30,60,.9)"; ctx.strokeText(r.n, m[0] + ox, m[1]); ctx.fillStyle = "#bfeaff"; ctx.fillText(r.n, m[0] + ox, m[1]); }
+      const st = (w, c, b) => { ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.lineWidth = w; ctx.strokeStyle = c; ctx.shadowBlur = 0; ctx.stroke(); };
+      st(10, "rgba(8,22,38,.55)", 0); st(5.5, "#2c6488", 0); st(1.8, "#78a9c4", 0);
+      if (p > 0.5) { const m = P[Math.floor(P.length / 2)], a2 = cl((p - 0.5) / 0.4); ctx.globalAlpha = al * a2; ctx.font = "italic 800 30px Montserrat"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+        const ox = r.n === "DRINA" ? -95 : 95; ctx.lineWidth = 7; ctx.strokeStyle = "rgba(8,22,38,.85)"; ctx.strokeText(r.n, m[0] + ox, m[1]); ctx.fillStyle = "#c9dbe6"; ctx.fillText(r.n, m[0] + ox, m[1]); }
       ctx.restore();
     }
     // strelice

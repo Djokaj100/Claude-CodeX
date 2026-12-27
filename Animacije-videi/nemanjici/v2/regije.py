@@ -130,12 +130,12 @@ print("zapisa", len(REC))
 def ring(c): return [[round(a, 1), round(b, 1)] for a, b in (px(*p) for p in c)]
 OUT = []
 for n, r in enumerate(REC):
-    g = unary_union([REG[k] for k in r["rr"]]).buffer(0.003).buffer(-0.003)
+    g = unary_union([REG[k] for k in r["rr"]]).buffer(0.02).buffer(-0.02).intersection(LAND).buffer(0)
     polys = [g] if g.geom_type == "Polygon" else [q for q in getattr(g, "geoms", []) if q.geom_type == "Polygon"]
     rings = []
     for q in polys:
         if q.area < 0.0004: continue
-        rings.append(ring(q.exterior.coords)); rings += [ring(h.coords) for h in q.interiors if len(h.coords) > 3]
+        rings.append(ring(q.exterior.coords)); rings += [ring(h.coords) for h in q.interiors if Polygon(h).area > 0.02]
     if not rings: continue
     vis = g.intersection(box(13.5, 36.0, 30.0, 47.6))
     big = max([vis] if vis.geom_type == "Polygon" else [q for q in getattr(vis, "geoms", []) if q.geom_type == "Polygon"], key=lambda q: q.area, default=None)

@@ -123,17 +123,23 @@ def push(t0, t1, p):
         need = max(max(abs(f[0] - nx_) for f in FA) / (0.42 * p[2]), max(abs(f[1] - ny_) for f in FA) / (0.42 * p[2] * 9 / 16)); z = min(1.0, max(z, need))
         if need >= 0.97: return list(p)
     return [p[0] + (fx - p[0]) * k, p[1] + (fy_ - p[1]) * k, p[2] * z]
+# duže mirovanje bez važnih tačaka: kamera ide od gore ka dole (bliže), pa odzumira da se vidi sve
+def hold(t0, t1, p):
+    L_ = t1 - t0; F = [(m["x"], m["y"]) for m in MKS if t0 - 0.3 <= m["a"] <= t1] + [(b["x"], b["y"]) for b in BLS if t0 <= b["t"] <= t1] + [tuple(o[1:3]) for o in OVR if t0 - 0.3 <= o[0] <= t1] + [tuple(q) for a_ in TKS + ARS if t0 - 1.5 <= a_["t"] <= t1 for q in a_["p"]]
+    if L_ < 4.5 or F: return [push(t0, t1, p)]
+    h = p[2] * 9 / 16; zi = 0.74; zo = min(21 * PXD / p[2], 1.1)
+    return [[round(t0 + 0.24 * L_, 3), p[0], p[1] - 0.17 * h, p[2] * zi], [round(t0 + 0.68 * L_, 3), p[0], p[1] + 0.17 * h, p[2] * zi], [p[0], p[1], p[2] * zo]]
 # kamera: pokret kreće 0.3 s pre reči i traje do 2 s (kraće ako sledeći dolazi ranije)
 CAMK.sort(key=lambda c: c[0]); CAM = [[0] + CAMK[0][1:]]
 for i, c in enumerate(CAMK):
     nxt = CAMK[i + 1][0] if i + 1 < len(CAMK) else DUR; a = max(CAM[-1][0] + 0.05, c[0] - 0.25); p = CAM[-1][1:]; dist = math.hypot(c[1] - p[0], c[2] - p[1])
     b = min(a + (1.6 if dist > 0.9 * max(p[2], c[3]) else 1.2), nxt - 0.3); b = max(b, a + 0.5)
-    if a - CAM[-1][0] > 2.5: p = push(CAM[-1][0], a, p)
+    if a - CAM[-1][0] > 2.5: kk = hold(CAM[-1][0], a, p); CAM.extend(kk[:-1]); p = kk[-1]
     CAM.append([round(a, 3)] + p)
     if dist > 0.9 * max(p[2], c[3]) and b - a > 1.0:  # dug skok: odzumiraj na pola puta
         CAM.append([round((a + b) / 2, 3), (p[0] + c[1]) / 2, (p[1] + c[2]) / 2, min(21 * PXD, max(p[2], c[3], dist * 1.15))])
     CAM.append([round(b, 3)] + c[1:])
-if DUR - CAM[-1][0] > 2.5: CAM.append([DUR] + push(CAM[-1][0], DUR, CAM[-1][1:]))
+if DUR - CAM[-1][0] > 2.5: kk = hold(CAM[-1][0], DUR, CAM[-1][1:]); CAM.extend(kk[:-1]); CAM.append([DUR] + kk[-1])
 for e_ in EVG: e_["e"] = next((p["t"] for p in POPS if p["t"] > e_["t"]), e_["t"] + 4)
 for p in POPS: p["e"] = nxtm(p["t"])
 for m in MKS:
