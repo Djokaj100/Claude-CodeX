@@ -239,6 +239,36 @@ while _k < len(EVS) - 1:
     if EVS[_k + 1]["t"] - EVS[_k]["t"] < 0.2 and not any(o[4] in ("l", "f") and o[0] - 0.25 <= EVS[_k]["t"] <= o[0] + 4 for o in OVR): EVS[_k + 1]["t"] = EVS[_k]["t"]; del EVS[_k]; del STATES[_k]
     else: _k += 1
 SG = [groups(s) for s in STATES]
+import numpy as np
+from skimage.graph import MCP_Geometric
+from rasterio.features import rasterize
+from affine import Affine
+from scipy.ndimage import zoom, gaussian_filter, distance_transform_edt
+from PIL import Image as _IP
+os.makedirs("data/polja", exist_ok=True)
+def polje(reg, src, O, n):
+    x0, y0, x1, y1 = reg.bounds; pad = 8; x0 -= pad; y0 -= pad; x1 += pad; y1 += pad
+    st = max(1.5, (x1 - x0) / 900, (y1 - y0) / 900); W_, H_ = int((x1 - x0) / st) + 2, int((y1 - y0) / st) + 2
+    tr = Affine(st, 0, x0, 0, st, y0)
+    m = rasterize([reg], out_shape=(H_, W_), transform=tr, all_touched=True).astype(bool)
+    if m.sum() < 20: return None
+    rng = np.random.default_rng(1000 + n); nz = np.zeros((H_, W_))
+    for oc, amp in ((90, 1.0), (36, 0.55), (14, 0.3), (6, 0.15)):  # fbm šum (veličina u svetskim px)
+        o_ = max(2, int(oc / st)); g = rng.random((H_ // o_ + 4, W_ // o_ + 4)); nz += amp * zoom(g, o_, order=3)[:H_, :W_]
+    nz = (nz - nz.mean()) / (nz.std() + 1e-6); cost = np.exp(0.55 * nz)
+    cost[~m] = -1
+    sm_ = rasterize([src.buffer(3 * st)], out_shape=(H_, W_), transform=tr, all_touched=True).astype(bool) if not src.is_empty else np.zeros_like(m)
+    s_ = sm_ & m
+    if s_.sum() == 0:  # izvor: tačka u oblasti najbliža O
+        yy, xx = np.nonzero(m); k = np.argmin((xx * st + x0 - O[0]) ** 2 + (yy * st + y0 - O[1]) ** 2); s_ = np.zeros_like(m); s_[yy[k], xx[k]] = True
+    mcp = MCP_Geometric(cost, fully_connected=True); cum, _ = mcp.find_costs(list(zip(*np.nonzero(s_))))
+    cum = cum * st; ok = m & np.isfinite(cum); dm = float(cum[ok].max()) if ok.any() else 1.0
+    f = np.where(ok, cum / max(dm, 1e-6), 1.0); f[~m] = 0
+    idx = distance_transform_edt(~m, return_distances=False, return_indices=True); f = f[idx[0], idx[1]]  # vrednost izvan oblasti = najbliža unutra
+    f = gaussian_filter(f, 1.0); v = np.clip(np.round(f * 65535), 0, 65535).astype(np.uint32)
+    im = np.zeros((H_, W_, 4), np.uint8); im[..., 0] = v >> 8; im[..., 1] = v & 255; im[..., 3] = 255
+    fn = f"ev{n:03d}.png"; _IP.fromarray(im, "RGBA").save("data/polja/" + fn)
+    return {"f": fn, "x": round(x0, 2), "y": round(y0, 2), "st": round(st, 4), "w": W_, "h": H_, "dm": round(dm, 1)}
 # razlivanje ([[O:...,l]]): ništa drugo ne prekida sporo razlivanje — kasniji prelazi u tom prozoru čekaju njegov kraj
 used_ovr = set()
 for n, ev in enumerate(EVS):
@@ -274,6 +304,12 @@ for n, ev in enumerate(EVS):
     if D < 0.08: continue
     ev.update({"m": mode, "D": round(D, 3), "O": [round(O[0], 1), round(O[1], 1)], "R": round(R, 1), **({"lq": 1} if lq else {}), **({"fa": ov[5], "f0": F0, "fk": ov[6], "fd": ov[7]} if ov and ov[4] == "f" else {})})
     if D >= 0.5: ev["gr"] = rings_of(reg)
+    if D >= 0.5:  # organsko širenje: mapa vremena dolaska (geodetska udaljenost kroz kopno + šum)
+        if ov and ov[4] != "f": src_ = Point(O).buffer(12)
+        elif mode == "g" and base is not None and not base.is_empty: src_ = base
+        else: src_ = unary_union([v_ for k_, v_ in new.items() if k_ != mk_] or [SP()])
+        F_ = polje(reg, src_, O, n)
+        if F_: ev["F"] = F_
 for n, ev in enumerate(EVS): ev["s"] = n
 print("stanja", len(STATES), "prelaza", sum(1 for e in EVS if e["m"] != "i"))
 GH = []
@@ -334,6 +370,9 @@ def page(pi, T0, T1):
     for k_ in FLK:
         if not os.path.exists(f"{d}/assets/fl/{k_}.png"): shutil.copy(f"data/fl/{k_}.png", f"{d}/assets/fl/{k_}.png")
     shutil.copy("data/sat/maska.png", f"{d}/assets/sat/maska.png")
+    os.makedirs(f"{d}/assets/pl", exist_ok=True)
+    for e_ in PE:
+        if e_.get("F"): shutil.copy("data/polja/" + e_["F"]["f"], f"{d}/assets/pl/" + e_["F"]["f"])
     H_, JS = [], []
     ticks = "".join(f'<div class="tk" style="left:{(y - 1160) / 300 * 100:.2f}%">{y}</div>' for y in (1200, 1250, 1300, 1350, 1400, 1450))
     msh = "".join(f'<div class="ms{" up" if m["up"] else " dn"}" id="ms{i}" style="left:{m["x"]}%"><i></i><em>{m["y"]}<b> · {html.escape(m["n"])}</b></em></div>' for i, m in enumerate(MS))
