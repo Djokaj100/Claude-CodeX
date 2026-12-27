@@ -10,8 +10,8 @@
   // polja širenja: 16-bitna mapa vremena dolaska -> maska po frejmu (meka ivica)
   const PL = {}; let RO = null;
   function plMask(F, q) { const P = PL[F.f]; if (!P) return null; const n = P.v.length, d = P.id.data, sw = Math.max(0.008, 9 / F.dm), thr = q * (1 + sw);
-    for (let i = 0; i < n; i++) { let a = (thr - P.v[i]) / sw; a = a <= 0 ? 0 : a >= 1 ? 255 : (a * a * (3 - 2 * a)) * 255; d[4 * i + 3] = a; }
-    P.x.putImageData(P.id, 0, 0); return P.c; }
+    for (let i = 0; i < n; i++) { let a = (thr - P.v[i]) / sw; a = a <= 0 ? 0 : a >= 1 ? 1 : a * a * (3 - 2 * a); d[4 * i + 3] = a * 255; P.rd[4 * i + 3] = 4 * a * (1 - a) * 255; }
+    P.x.putImageData(P.id, 0, 0); P.rx.putImageData(P.rid, 0, 0); return P.c; }
   const REC = {}; for (const o of D.F) REC[o.id] = Object.assign({}, o, { P: path(o.R) });
   const REP = D.REP.map((i) => REC[i]).filter(Boolean);
   for (const e of D.EV) if (e.gr) e.GP = path(e.gr);
@@ -116,6 +116,8 @@
     if (inRep && !pop) { ol.save(); ol.globalAlpha = 0.6; ol.setLineDash([7 * lw, 6 * lw]); ol.strokeStyle = "#fff"; ol.lineWidth = 1.6 * lw; for (const o of REP) ol.stroke(o.P); ol.restore(); }
     ol.globalCompositeOperation = "destination-in"; ol.drawImage(MASK, 0, 0, D.MW, D.MH); ol.globalCompositeOperation = "source-over";
     ID(ctx); ctx.drawImage(OLc, 0, 0);
+    if (MK) { const P = PL[FF.f]; WT(ctx); ctx.save(); ctx.globalAlpha = 0.5 * Math.sin(Math.PI * cl(u * 1.15)); ctx.globalCompositeOperation = "screen"; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(P.rc, FF.x, FF.y, FF.w * FF.st, FF.h * FF.st); ctx.restore(); }
     // front razlivanja + blesak posle
     WT(ctx);
     if (wiping && ev.GP && !FF) { ctx.save(); ctx.clip(ev.GP); ctx.globalAlpha = 0.9 * (1 - u * 0.6); ctx.strokeStyle = "#ffe066"; ctx.lineWidth = 16 * lw; ctx.shadowColor = "rgba(255,210,31,1)"; ctx.shadowBlur = 30;
@@ -268,7 +270,8 @@
     .concat(D.FL.map((k) => load("assets/fl/" + k + ".png").then((im) => (IMG[k] = im))))
     .concat([].concat(...Object.values(D.ST).map(() => [])), D.EV.filter((e) => e.F).map((e) => load("assets/pl/" + e.F.f).then((im) => { const c = document.createElement("canvas"); c.width = e.F.w; c.height = e.F.h; const x = c.getContext("2d", { willReadFrequently: true });
       x.drawImage(im, 0, 0); const r = x.getImageData(0, 0, c.width, c.height).data, v = new Float32Array(c.width * c.height); for (let i = 0; i < v.length; i++) v[i] = (r[4 * i] * 256 + r[4 * i + 1]) / 65535;
-      const id = x.createImageData(c.width, c.height); for (let i = 0; i < v.length; i++) { id.data[4 * i] = 255; id.data[4 * i + 1] = 255; id.data[4 * i + 2] = 255; } PL[e.F.f] = { c, x, v, id }; })))
+      const id = x.createImageData(c.width, c.height); for (let i = 0; i < v.length; i++) { id.data[4 * i] = 255; id.data[4 * i + 1] = 255; id.data[4 * i + 2] = 255; } const rc = document.createElement("canvas"); rc.width = c.width; rc.height = c.height; const rx = rc.getContext("2d"), rid = rx.createImageData(c.width, c.height);
+      for (let i = 0; i < v.length; i++) { rid.data[4 * i] = 255; rid.data[4 * i + 1] = 238; rid.data[4 * i + 2] = 190; } PL[e.F.f] = { c, x, v, id, rc, rx, rid, rd: rid.data }; })))
     .concat(D.T8.map((T) => load("assets/sat/" + T.f).then((im) => (T.im = im))), D.T9.map((T) => load("assets/sat/" + T.f).then((im) => (T.im = im)))))
     .then(() => { draw(0); window.__mapResolve && window.__mapResolve(); }, (e) => window.__mapReject && window.__mapReject(e));
 })();
