@@ -112,17 +112,28 @@ def god(t):
             g = b[0] - a[0]; ts = a[0] if b[3] else b[0] - min(2.6, 0.7 * g)
             return a[1] if t <= ts else a[1] + (b[1] - a[1]) * (t - ts) / max(1e-6, b[0] - ts)
     return ANC[-1][1]
+# zadržana kamera: svrsishodan lagani prilaz (zum + pomak ka mestu o kom se priča u tom trenutku)
+def push(t0, t1, p):
+    L_ = t1 - t0; F = [(m["x"], m["y"]) for m in MKS if t0 - 0.3 <= m["a"] <= t1] + [(b["x"], b["y"]) for b in BLS if t0 <= b["t"] <= t1] + [tuple(o[1:3]) for o in OVR if t0 - 0.3 <= o[0] <= t1] + [tuple(q) for a_ in TKS + ARS if t0 - 1.5 <= a_["t"] <= t1 for q in a_["p"]]
+    FA = list(F); F = [f for f in F if abs(f[0] - p[0]) < p[2] * 0.45 and abs(f[1] - p[1]) < p[2] * 0.27]
+    z = 0.95 if L_ < 3.5 else (0.88 if L_ < 7 else 0.82); k = 0.0 if L_ < 3.5 else 0.3
+    fx, fy_ = (sum(f[0] for f in F) / len(F), sum(f[1] for f in F) / len(F)) if F else (p[0], p[1])
+    if FA:  # sve važne tačke moraju ostati u kadru
+        nx_, ny_ = p[0] + (fx - p[0]) * k, p[1] + (fy_ - p[1]) * k
+        need = max(max(abs(f[0] - nx_) for f in FA) / (0.42 * p[2]), max(abs(f[1] - ny_) for f in FA) / (0.42 * p[2] * 9 / 16)); z = min(1.0, max(z, need))
+        if need >= 0.97: return list(p)
+    return [p[0] + (fx - p[0]) * k, p[1] + (fy_ - p[1]) * k, p[2] * z]
 # kamera: pokret kreće 0.3 s pre reči i traje do 2 s (kraće ako sledeći dolazi ranije)
 CAMK.sort(key=lambda c: c[0]); CAM = [[0] + CAMK[0][1:]]
 for i, c in enumerate(CAMK):
     nxt = CAMK[i + 1][0] if i + 1 < len(CAMK) else DUR; a = max(CAM[-1][0] + 0.05, c[0] - 0.25); p = CAM[-1][1:]; dist = math.hypot(c[1] - p[0], c[2] - p[1])
     b = min(a + (1.6 if dist > 0.9 * max(p[2], c[3]) else 1.2), nxt - 0.3); b = max(b, a + 0.5)
-    if a - CAM[-1][0] > 2.5: p = [p[0], p[1], p[2] * 0.95]
+    if a - CAM[-1][0] > 2.5: p = push(CAM[-1][0], a, p)
     CAM.append([round(a, 3)] + p)
     if dist > 0.9 * max(p[2], c[3]) and b - a > 1.0:  # dug skok: odzumiraj na pola puta
         CAM.append([round((a + b) / 2, 3), (p[0] + c[1]) / 2, (p[1] + c[2]) / 2, min(21 * PXD, max(p[2], c[3], dist * 1.15))])
     CAM.append([round(b, 3)] + c[1:])
-if DUR - CAM[-1][0] > 2.5: CAM.append([DUR] + CAM[-1][1:3] + [CAM[-1][3] * 0.95])
+if DUR - CAM[-1][0] > 2.5: CAM.append([DUR] + push(CAM[-1][0], DUR, CAM[-1][1:]))
 for e_ in EVG: e_["e"] = next((p["t"] for p in POPS if p["t"] > e_["t"]), e_["t"] + 4)
 for p in POPS: p["e"] = nxtm(p["t"])
 for m in MKS:
@@ -142,7 +153,7 @@ def chk(nm, pts, a, b, pad=0):
         tt = k / 10
         for (x, y) in pts:
             X, Y = scr(x, y, tt)
-            if Y > 1040 - pad or Y < 60 + pad or X < 40 + pad or X > 1880 - pad or (660 < X < 1260 and Y < 200) or (700 < X < 1220 and 760 < Y < 850): LOS.append((round(tt, 1), nm, round(X), round(Y))); return
+            if Y > 1040 - pad or Y < 60 + pad or X < 40 + pad or X > 1880 - pad or (X < 430 and Y < 250) or (400 < X < 1520 and Y < 115) or (700 < X < 1220 and 760 < Y < 850): LOS.append((round(tt, 1), nm, round(X), round(Y))); return
 for m in MKS: chk("M " + m["n"], [(m["x"], m["y"])], m["a"] + 0.5, min(m["b"], m["a"] + 6))
 for a_ in ARS: chk("A " + a_["c"] + " " + str(a_["p"][-1]), [tuple(a_["p"][0]), tuple(a_["p"][-1])], a_["t"] + 1.0, a_["e"] - 0.1)
 for r_ in RIV: chk("R " + r_["n"], [tuple(p) for p in r_["p"]], r_["t"] + 0.5, r_["e"] - 0.3)
@@ -151,7 +162,7 @@ open("provera/zona.txt", "w").write("\n".join(map(str, LOS)) + "\n"); print("zon
 # ---------- vremenska linija: važni događaji ----------
 MSL = [("1166-01-01", "STEFAN NEMANJA"), ("1196-03-25", "HILANDAR"), ("1217-01-01", "PRVI KRALJ"), ("1219-01-01", "AUTOKEFALNOST"), ("1282-01-01", "MILUTIN"),
        ("1330-07-28", "VELBUŽD"), ("1346-04-16", "CARSTVO"), ("1355-12-20", "SMRT DUŠANA"), ("1371-09-26", "MARICA"), ("1389-06-28", "KOSOVO"),
-       ("1402-07-28", "DESPOTOVINA"), ("1439-08-18", "PAD SMEDEREVA"), ("1459-06-20", "KRAJ")]
+       ("1402-07-28", "DESPOTOVINA"), ("1439-08-18", "PAD DESPOTOVINE"), ("1459-06-20", "PAD SMEDEREVA")]
 MS = []
 _seen = segs[1]["start"]
 for d_, nm_ in MSL:
@@ -162,7 +173,7 @@ for i, m in enumerate(MS):
     m["up"] = i % 2 == 0; m["e"] = round(min(m["t"] + 4.0, MS[i + 1]["t"] - 0.25) if i + 1 < len(MS) else m["t"] + 4.0, 3)
     prv = [q for q in MS[:i] if q["up"] == m["up"] and q.get("ty")]; m["ty"] = not prv or (m["x"] - prv[-1]["x"]) * 11.2 >= 34
 MES = ["JANUAR", "FEBRUAR", "MART", "APRIL", "MAJ", "JUN", "JUL", "AVGUST", "SEPTEMBAR", "OKTOBAR", "NOVEMBAR", "DECEMBAR"]
-RD = [[round(fy(d_), 5), f"{int(d_[8:])}. {MES[int(d_[5:7]) - 1]}"] for d_ in ("1180-09-24", "1196-03-25", "1330-07-28", "1331-09-08", "1345-09-26", "1346-04-16", "1349-05-21", "1355-12-20", "1371-09-26", "1371-12-05", "1389-06-28", "1402-07-28", "1427-07-20", "1439-08-18", "1444-08-15", "1453-05-29", "1456-12-24", "1459-06-20")]
+RD = [[round(fy(d_), 5), f"{int(d_[8:])}. {MES[int(d_[5:7]) - 1]}"] for d_ in ("1180-09-24", "1196-03-25", "1330-07-28", "1331-09-08", "1345-09-25", "1346-04-16", "1349-05-21", "1355-12-20", "1371-09-26", "1371-12-04", "1389-06-28", "1402-07-28", "1427-07-19", "1439-08-18", "1444-08-15", "1453-05-29", "1456-12-24", "1459-06-20")]
 # ---------- stanja mape i prelazi (glatko razlivanje) ----------
 from shapely.geometry import Polygon as SP, Point
 from shapely.ops import unary_union, nearest_points
@@ -388,9 +399,9 @@ def page(pi, T0, T1):
         if b <= T0 + 0.05 or c["t"] >= T1: continue
         H_.append(f'<div class="kt{" big" if c["big"] else ""}{" t" if c.get("top") else ""}" id="k{i}"><div>{html.escape(c["a"])}<small>{html.escape(c["b"])}</small></div></div>')
         JS.append(f'tl.fromTo("#k{i}",{{opacity:0,x:{0 if c["big"] or c.get("top") else -70},y:{-40 if c.get("top") else 0},scale:{1.25 if c["big"] else 1}}},{{opacity:1,x:0,y:0,scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{L(c["t"] - 0.05)}); tl.to("#k{i}",{{opacity:0,x:{0 if c["big"] or c.get("top") else -50},duration:0.22}},{L(b)});')
-        if c["big"]: JS.append(f'tl.fromTo("#blic",{{opacity:0.35}},{{opacity:0,duration:0.3,immediateRender:false}},{L(c["t"] - 0.05)});')
+        if c["big"]: JS.append(f'tl.fromTo("#blic",{{opacity:0.1}},{{opacity:0,duration:0.3,immediateRender:false}},{L(c["t"] - 0.05)});')
     for x in SHK:
-        if inw(x["t"], x["t"] + 0.5): JS.append(f'tl.fromTo("#blic",{{opacity:0.55}},{{opacity:0,duration:0.35,immediateRender:false}},{L(x["t"])});')
+        if inw(x["t"], x["t"] + 0.5): JS.append(f'tl.fromTo("#blic",{{opacity:0.14}},{{opacity:0,duration:0.35,immediateRender:false}},{L(x["t"])});')
     os.makedirs(f"{d}/assets/ph", exist_ok=True); H_.append('<div id="dim"></div>')
     for i, f in enumerate(FOTS):
         if not inw(f["t"] - 0.6, f["e"] + 0.5) or f["e"] - 0.35 <= T0 + 0.05: continue

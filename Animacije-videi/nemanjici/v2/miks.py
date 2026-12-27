@@ -55,5 +55,5 @@ for t, y in V["YEARS"]:
     if t - last > 0.12: put(fx, clk, t, 0.16); last = t
 duck = 1 - 0.55 * np.clip(env * 1.6, 0, 1); out = mus * duck[:, None] + vo + fx
 fo = int(3 * R); out[-fo:] *= np.linspace(1, 0, fo)[:, None]; fi = int(0.6 * R); out[:fi] *= np.linspace(0, 1, fi)[:, None]
-pk = np.abs(out).max(); out = np.tanh(out / pk * 1.25) * 0.92 if pk > 0.95 else out
+pk = np.abs(out).max(); out = out / pk * 0.89
 sf.write("final.wav", out, R); print("ok", round(len(out) / R, 2), round(float(pk), 2))

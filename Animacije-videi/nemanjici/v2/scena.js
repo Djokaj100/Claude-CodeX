@@ -155,9 +155,9 @@
       const g0 = gs[0], X = h.x != null ? h.x : (g0.an ? g0.an[0] : cx), Y = h.y != null ? h.y : (g0.an ? g0.an[1] : cy);
       const Rm = h.k === "*" ? vw * 0.75 : Math.max(...gs.map((g) => (g.r ? Math.hypot(g.r[2], g.r[3]) * 0.75 : 400))), r = Rm * eo(q), bw = Math.max(40 * lw, Rm * 0.18);
       const gr = ctx.createRadialGradient(X, Y, Math.max(0, r - bw), X, Y, r + 1); gr.addColorStop(0, "rgba(255,255,255,0)"); gr.addColorStop(0.7, h.c + "cc"); gr.addColorStop(1, "rgba(255,255,255,0)");
-      ctx.globalAlpha = (1 - q) * 0.75; ctx.fillStyle = gr; ctx.fillRect(X - r - 2, Y - r - 2, 2 * r + 4, 2 * r + 4);
-      ctx.globalAlpha = 0.22 * Math.sin(q * Math.PI); ctx.fillStyle = h.c; ctx.fillRect(x0, y0, vw, vh); ctx.restore();
-      ctx.save(); ctx.globalAlpha = (1 - q); ctx.strokeStyle = h.c; ctx.lineWidth = 5 * lw; ctx.shadowColor = h.c; ctx.shadowBlur = 18; ctx.stroke(cp); ctx.restore();
+      ctx.globalAlpha = (1 - q) * 0.28; ctx.fillStyle = gr; ctx.fillRect(X - r - 2, Y - r - 2, 2 * r + 4, 2 * r + 4);
+      ctx.globalAlpha = 0.07 * Math.sin(q * Math.PI); ctx.fillStyle = h.c; ctx.fillRect(x0, y0, vw, vh); ctx.restore();
+      ctx.save(); ctx.globalAlpha = (1 - q) * 0.4; ctx.strokeStyle = h.c; ctx.lineWidth = 2.5 * lw; ctx.stroke(cp); ctx.restore();
     }
     // zatamnjenje (izdaja / šok)
     if (dark > 0) { ID(ctx); ctx.fillStyle = "rgba(4,6,10," + (0.5 * dark).toFixed(3) + ")"; ctx.fillRect(0, 0, W, Hh); }
@@ -235,8 +235,8 @@
     }
     // udar (bitka): blesak + talas
     for (const b of D.BL || []) { const q = (tt - b.t) / 1.1; if (q < 0 || q > 1) continue; const X = (b.x - x0) * s, Y = (b.y - y0) * s;
-      ctx.save(); const R1 = 40 + 260 * eo(q), gr = ctx.createRadialGradient(X, Y, 0, X, Y, R1); gr.addColorStop(0, `rgba(255,244,214,${(1 - q) * 0.95})`); gr.addColorStop(0.35, `rgba(255,150,40,${(1 - q) * 0.7})`); gr.addColorStop(1, "rgba(255,80,20,0)");
-      ctx.fillStyle = gr; ctx.fillRect(X - R1, Y - R1, 2 * R1, 2 * R1); ctx.globalAlpha = 1 - q; ctx.strokeStyle = "#fff3c4"; ctx.lineWidth = 6 * (1 - q) + 1; ctx.beginPath(); ctx.arc(X, Y, 30 + 330 * eo(q), 0, 7); ctx.stroke(); ctx.restore(); }
+      ctx.save(); const R1 = 40 + 260 * eo(q), gr = ctx.createRadialGradient(X, Y, 0, X, Y, R1); gr.addColorStop(0, `rgba(255,236,200,${(1 - q) * 0.45})`); gr.addColorStop(0.35, `rgba(255,150,40,${(1 - q) * 0.28})`); gr.addColorStop(1, "rgba(255,80,20,0)");
+      ctx.fillStyle = gr; ctx.fillRect(X - R1, Y - R1, 2 * R1, 2 * R1); ctx.globalAlpha = (1 - q) * 0.45; ctx.strokeStyle = "#fff3c4"; ctx.lineWidth = 3 * (1 - q) + 1; ctx.beginPath(); ctx.arc(X, Y, 30 + 330 * eo(q), 0, 7); ctx.stroke(); ctx.restore(); }
     // pulsirajuće tačke
     for (const m of D.MK) { const a = cl((tt - m.a) / 0.3) * (1 - cl((tt - m.b) / 0.4)); if (a <= 0) continue; const X = (m.x - x0) * s, Y = (m.y - y0) * s;
       ctx.globalAlpha = a; ctx.fillStyle = "#ff3b3b"; ctx.beginPath(); ctx.arc(X, Y, 10, 0, 7); ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke();
