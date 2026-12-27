@@ -58,3 +58,24 @@ txt(d, (40, 24), "MALA ZEMLJA", F(80), WH, 11); txt(d, (40, 112), "PROTIV CARSTV
 txt(d, (600, 705), "CRNA GORA", F(58), WH, 9, "md")
 im.convert("RGB").save(O + "tumb_3_njegos.jpg", quality=93)
 print("ok")
+
+# 3b) poboljšana: reflektor na Crnu Goru, carstvo u mraku, Njegoš preko cele visine
+im = pop(cover(S + "g3/frame-00-at-3.6s.png", 0.55, 0.6, 1.4), 1.25).convert("RGBA")
+cx, cy = 400, 480
+dk = Image.new("L", (W, H), 0); dd = ImageDraw.Draw(dk)
+for r in range(560, 0, -8): dd.ellipse((cx - r, cy - r * 0.85, cx + r, cy + r * 0.85), fill=int(235 * min(1, max(0, (r - 190) / 260))))
+im = Image.composite(Image.new("RGBA", (W, H), (6, 8, 12, 255)), im, dk.filter(ImageFilter.GaussianBlur(20)))
+for (x0, y0, x1, y1) in [(60, 330, 185, 420), (90, 680, 215, 590), (640, 640, 575, 585), (660, 330, 610, 400)]: arrow(im, x0, y0, x1, y1, RED, 24)
+glow(im, cx, cy, 185)
+# Njegoš: visok portret uz desnu ivicu, zlatni okvir, senka
+pw, ph = 470, 640; px, py = W - pw - 26, 56
+sh = Image.new("RGBA", (W, H), 0); ImageDraw.Draw(sh).rectangle((px - 30, py, px + pw, py + ph + 20), fill=(0, 0, 0, 230)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(22)))
+d = ImageDraw.Draw(im); d.rectangle((px - 14, py - 14, px + pw + 14, py + ph + 14), fill=GOLD); d.rectangle((px - 5, py - 5, px + pw + 5, py + ph + 5), fill=BK)
+pr = portrait("slike/foto/njegos_0.jpg", pw, ph, 0.08); pr = ImageEnhance.Brightness(pr).enhance(1.08); im.paste(pr, (px, py))
+g = Image.new("RGBA", (pw, 170), 0); gd = ImageDraw.Draw(g)
+for y in range(170): gd.line((0, y, pw, y), fill=(0, 0, 0, int(230 * y / 170)))
+im.alpha_composite(g, (px, py + ph - 170)); d = ImageDraw.Draw(im)
+txt(d, (px + pw / 2, py + ph - 18), "NJEGOŠ", F(64), YEL, 8, "md")
+grad(im, True, 250, 235); d = ImageDraw.Draw(im); txt(d, (34, 22), "MALA ZEMLJA", F(86), WH, 12); txt(d, (34, 116), "PROTIV CARSTVA", F(86), YEL, 12)
+d.text((cx, cy), "", font=F(10))
+im.convert("RGB").save(O + "tumb_3_njegos_v2.jpg", quality=93)
