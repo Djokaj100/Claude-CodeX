@@ -1,9 +1,10 @@
 # YouTube: Kako je Crna Gora preživela 500 godina
 
 ## Naslov
-Kako Je Crna Gora Preživela 500 Godina?
+Mala Zemlja Protiv Carstva: Kako Je Crna Gora Preživela 500 Godina?
 
-(rezerva: „Kako Turci Nikad Nisu Pokorili Crnu Goru?“)
+Tumbnejl: tumbnejl/tumb_3_njegos_v2.jpg
+A/B test: „Kako Turci Nikad Nisu Pokorili Crnu Goru?“ + tumb_1_okruzena.jpg
 
 ## Opis
 Hiljadu petstote godine skoro ceo Balkan je bio pod Osmanskim carstvom. Mala Crna Gora pod Lovćenom bila je okružena sa svih strana, a ipak je preživela. Prvo su je vodili vladike, zatim knezovi, i na kraju kralj. Na kraju su nestala i carstva koja su je opkoljavala: Osmansko, Austrougarsko i Napoleonovo.
