@@ -19,7 +19,7 @@ Hiljadu šesto devedeset sedme za vladiku je izabran Danilo, iz porodice Petrovi
 Najveći ispit dolazi sa Kara Mahmud-pašom Bušatlijom, gospodarom Skadra. Hiljadu sedamsto devedeset šeste on napada dva puta. Vladika Petar Prvi dočekuje ga prvo kod Martinića, pa u septembru kod Krusa. Turska vojska je razbijena, a Kara Mahmud gine. Posle te pobede Crnoj Gori se pridružuju Brda: Piperi i Bjelopavlići, i zemlja se prvi put širi.
 
 ## 7. boka (2:55)
-Početkom devetnaestog veka Napoleon stiže na Jadran. Crnogorci se sa Rusima bore protiv Francuza u Boki kotorskoj, i hiljadu osamsto trinaeste zajedno sa Bokeljima oslobađaju Kotor. Ali velike sile odlučuju drugačije: Bečki kongres daje Boku Austriji, i Crna Gora opet ostaje bez mora.
+Početkom devetnaestog veka Napoleon stiže na Jadran. Crnogorci se sa Rusima bore protiv Francuza u Boki kotorskoj, i hiljadu osamsto trinaeste zajedno sa Bokeljima oslobađaju Boku. Ali velike sile odlučuju drugačije: Bečki kongres daje Boku Austriji, i Crna Gora opet ostaje bez mora.
 
 ## 8. njegos (3:20)
 Hiljadu osamsto tridesete vladika postaje Petar Drugi Petrović Njegoš. Ima samo sedamnaest godina. Uvodi Senat, prve poreze i gvardiju, i od plemena pokušava da napravi državu. Na Cetinju gradi Biljardu, a hiljadu osamsto četrdeset sedme piše Gorski vijenac, delo koje se i danas uči napamet.
