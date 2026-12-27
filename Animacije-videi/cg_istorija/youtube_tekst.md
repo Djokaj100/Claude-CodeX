@@ -30,6 +30,22 @@ Na animiranoj mapi pratimo kako se granica Crne Gore menjala od Ivana Crnojević
 
 Satelitska podloga: Esri, Maxar, Earthstar Geographics. Granice su rekonstruisane po istorijskim kartama i OpenHistoricalMap (ODbL). Zastave su pojednostavljene.
 
+Slike (Wikimedia Commons):
+- Cetinjski manastir: Sailko, CC BY 3.0 (commons.wikimedia.org/wiki/File:Monastero_di_cetinje,_01.JPG)
+- Oktoih (1494): nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Oktoih01.jpg)
+- Vladika Danilo: Illustrator of Gorski vijenac, Public domain (commons.wikimedia.org/wiki/File:Danilo_Ščepćević,_The_Mountain_Wreath.jpg)
+- Petar I Petrović: nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Petar_I_Petrović-Njegoš_Знаменити_Срби_XIX._века.jpg)
+- Petar II Petrović Njegoš: nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Petar_II_Petrović-Njegoš.jpg)
+- Biljarda: Steve Moses, CC BY 2.0 (commons.wikimedia.org/wiki/File:Biljarda_spolja.jpg)
+- Knjaz Danilo: Anastas Jovanović, CC BY-SA 4.0 (commons.wikimedia.org/wiki/File:Knjaz_Danilo_Petrović,_talbotipija_Anastasa_Jovanovića_1852_-_1853._godine_(1).jpg)
+- Knjaz Nikola: nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Nicholas_I_of_Montenegro.jpg)
+- Berlinski kongres (Anton fon Verner): nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Congress_of_Berlin,_13_July_1878,_by_Anton_von_Werner.jpg)
+- Mojkovačka bitka (karta): Bratislav Tabaš, CC BY-SA 3.0 (commons.wikimedia.org/wiki/File:Mojkovacka_bitka.PNG)
+- Opsada Skadra: Own work, CC BY-SA 3.0 (commons.wikimedia.org/wiki/File:Siege_of_Scutari_montage.png)
+- Bitka na Grahovcu: nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Grahovobattle.jpg)
+- Kara Mahmud-paša: Simon Rrota, Public domain (commons.wikimedia.org/wiki/File:Kara_Mahmud_Pasha_(portret).jpg)
+- Vojvoda Mirko: nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Vojvoda_Mirko.jpg)
+
 #CrnaGora #istorija #Balkan #Njegoš #mapa
 
 ## Tagovi

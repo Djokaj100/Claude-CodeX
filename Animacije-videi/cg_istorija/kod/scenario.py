@@ -21,7 +21,7 @@ P = [
 ("outro", f"""[[D:2006-06-03]]{CG}Osamdeset osam godina kasnije, na referendumu dve hiljade šeste, [[C:NEZAVISNA CRNA GORA|3. JUN 2006.]][[H:me]]Crna Gora ponovo postaje nezavisna. {FULL}Mala zemlja pod Lovćenom preživela je carstva koja su nestala: Osmansko, Austrougarsko, Napoleonovo. [[K:19.3,42.7,6]]Šta mislite, šta ju je spasilo: planine, vladike ili ljudi? Pišite u komentarima, i zapratite [[C:GEO BALKAN|ZAPRATI]]Geo Balkan."""),
 ]
 FOT = []
-if os.environ.get("SLIKE") == "1" and os.path.exists("slike/foto.json"):
+if os.path.exists("slike/foto.json"):
     FJ = json.load(open("slike/foto.json"))
     for fo in [("zeta", "Ivan", 1, "ivan_0|IVAN CRNOJEVIĆ|gospodar Zete|L"), ("zeta", "manastir.", 1, "cetinje_0|CETINJSKI MANASTIR|Cetinje|"), ("zeta", "Oktoih,", 1, "oktoih_0|OKTOIH|Obod · 1494.|"),
                ("pad", "Staniša", 1, "staniša_0|SKENDER-BEG CRNOJEVIĆ|sandžak-beg|L"),

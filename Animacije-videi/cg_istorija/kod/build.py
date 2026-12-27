@@ -439,7 +439,17 @@ def page(pi, T0, T1):
         JS.append(f'tl.fromTo("#kraj",{{opacity:0,scale:0.8}},{{opacity:1,scale:1,duration:0.5,ease:"back.out(2)",immediateRender:false}},{L(tk)});')
         tg = next((c["t"] for c in CARDS if c["a"] == "GEO BALKAN"), None)
         if tg: JS.append(f'tl.to("#kraj",{{opacity:0,duration:0.25}},{L(tg - 0.3)});')
-    data = {"T0": T0, "F": FF, "REP": [o for o in G["REP"] if o in IDX], "REPI": REPI, "ANC": ANC, "CAM": CAM, "MK": [m for m in MKS if inw(m["a"], m["b"])], "T8": T8, "T9": T9,
+    BK = []
+    for i_, c in enumerate(CARDS):
+        nx = next((q["t"] for q in CARDS[i_ + 1:]), DUR); b_ = min(c["t"] + (3.8 if c["big"] else 3.0), nx - 0.15)
+        if c["big"]: w_ = max(len(c["a"]) * 112 * 0.72, len(c["b"]) * 50); y_ = (320, 530)
+        else: w_ = max(len(c["a"]) * 60 * 0.72, len(c["b"]) * 26); y_ = (185, 310)
+        BK.append({"a": c["t"] - 0.05, "b": b_ + 0.2, "r": [960 - w_ / 2 - 30, y_[0], 960 + w_ / 2 + 30, y_[1]]})
+    if pi == len(PAGES) - 1 and tg: BK.append({"a": tk, "b": tg - 0.05, "r": [960 - 520, 290, 960 + 520, 530]})
+    for (a, e, ws, wt) in CAPS:
+        w_ = len(" ".join(ws)) * 64 * 0.68 + 40; BK.append({"a": a - 0.05, "b": e + 0.1, "r": [960 - w_ / 2, 765, 960 + w_ / 2, 855]})
+    BK = [q for q in BK if inw(q["a"], q["b"])]
+    data = {"BK": BK, "T0": T0, "F": FF, "REP": [o for o in G["REP"] if o in IDX], "REPI": REPI, "ANC": ANC, "CAM": CAM, "MK": [m for m in MKS if inw(m["a"], m["b"])], "T8": T8, "T9": T9,
             "EV": PE, "ST": PS, "FL": FLK, "GH": GHp, "POP": [p for p in POPS if inw(p["t"], p["e"] + 1)], "HL": [h for h in HLS if inw(h["t"], h["t"] + 1.8)],
             "AR": [a_ for a_ in ARS if inw(a_["t"], a_["e"] + 0.6)], "RV": [r_ for r_ in RIV if inw(r_["t"], r_["e"] + 0.8)], "SH": [x for x in SHK if inw(x["t"], x["t"] + x["d"] + 0.6)],
             "BL": [b for b in BLS if inw(b["t"], b["t"] + 1.6)], "TK": [a_ for a_ in TKS if inw(a_["t"], a_["e"] + 0.5)], "RD": RD, "MW": Z8["w"], "MH": Z8["h"]}
@@ -454,7 +464,7 @@ window.__hf.buildReady["mapa"] = new Promise(function (res, rej) {{ window.__map
   <canvas id="mapa" class="clip" width="1920" height="1080" data-start="0" data-duration="{DL}" data-track-index="0"></canvas>
   <div id="vin" class="clip" data-start="0" data-duration="{DL}" data-track-index="1"></div>
   <div id="scn" class="clip" data-start="0" data-duration="{DL}" data-track-index="2" data-layout-allow-overlap>{"".join(H_)}</div>
-  <div id="atr" class="clip" data-start="0" data-duration="{DL}" data-track-index="3">Satelit: Esri, Maxar, Earthstar Geographics · Granice: rekonstrukcija po istorijskim kartama · Zastave: pojednostavljeni grbovi</div>
+  <div id="atr" class="clip" data-start="0" data-duration="{DL}" data-track-index="3">Satelit: Esri, Maxar, Earthstar Geographics · Granice: rekonstrukcija po istorijskim kartama · Zastave: pojednostavljeni grbovi · Slike: Wikimedia Commons (autori u opisu)</div>
   <div id="blic" class="clip" data-start="0" data-duration="{DL}" data-track-index="4"></div>
 </div>
 <script>window.__DATA = {json.dumps(data, ensure_ascii=False, separators=(",", ":"))};</script>

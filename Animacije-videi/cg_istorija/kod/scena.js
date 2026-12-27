@@ -223,6 +223,18 @@
         ctx.restore();
       }
     }
+    // ---------- raspored natpisa: ništa se ne preklapa (kartice, titl, godina > tačke > nazivi država) ----------
+    const BKS = [[0, 0, 500, 250, 1], [170, 0, 1580, 150, 1]];
+    for (const b of D.BK || []) { const w = cl((tt - b.a) / 0.25) * (1 - cl((tt - b.b) / 0.25)); if (w > 0) BKS.push([b.r[0], b.r[1], b.r[2], b.r[3], w]); }
+    const occ = (r) => { const ar = Math.max(1, (r[2] - r[0]) * (r[3] - r[1])); let k = 0;
+      for (const b of BKS) { const ix = Math.min(r[2], b[2]) - Math.max(r[0], b[0]), iy = Math.min(r[3], b[3]) - Math.max(r[1], b[1]); if (ix > 0 && iy > 0) k = Math.max(k, b[4] * cl((ix * iy) / (0.12 * ar))); } return k; };
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.font = "900 28px Montserrat";
+    const MKA = [];
+    for (const m of D.MK) { const a = cl((tt - m.a) / 0.3) * (1 - cl((tt - m.b) / 0.4)); if (a <= 0) continue; const X = (m.x - x0) * s, Y = (m.y - y0) * s; MKA.push({ m, a, X, Y, tw: ctx.measureText(m.n).width }); }
+    MKA.sort((p, q) => q.m.a - p.m.a);
+    for (const o of MKA) { const rR = [o.X - 16, o.Y - 19, o.X + 26 + o.tw, o.Y + 19], rL = [o.X - 26 - o.tw, o.Y - 19, o.X + 16, o.Y + 19], kR = occ(rR), kL = kR > 0.05 ? occ(rL) : 1;
+      o.L = kL < kR - 0.15; const r = o.L ? rL : rR; o.a *= 1 - (o.L ? kL : kR); if (o.a > 0.02) BKS.push([r[0] - 4, r[1] - 3, r[2] + 4, r[3] + 3, o.a]); }
+    ctx.restore();
     // natpisi (grupe), pretapanje tokom prelaza
     ID(ctx); const LB = {};
     const addL = (gs, w) => { for (const g of gs) { if (!g.lab || !g.an || w <= 0) continue; const key = g.k + "|" + g.lab; const e = (LB[key] = LB[key] || { g, a: 0, x: 0, y: 0, ws: 0 });
@@ -231,17 +243,21 @@
     const ord = Object.values(LB).sort((p, q) => q.g.ar - p.g.ar);
     for (const { g, a: a0, x: sx, y: sy, ws } of ord) {
       const a = a0 * (1 - ghA); if (a < 0.02) continue; const X = (sx / ws - x0) * s, Y = (sy / ws - y0) * s; if (X < 60 || X > W - 60 || Y < 150 || Y > Hh - 135 || (X < 480 && Y < 240)) continue;
-      const ap = g.ar * Math.pow(1920 / wdeg, 2) * 0.62; let fs = Math.min(46, Math.max(18, Math.sqrt(ap) * 0.095)); drawLabel(g.lab, X, Y, fs, a);
+      const ap = g.ar * Math.pow(1920 / wdeg, 2) * 0.62; let fs = Math.min(46, Math.max(18, Math.sqrt(ap) * 0.095));
+      const lines_ = g.lab.split(" · "); ctx.font = `900 ${fs.toFixed(1)}px Montserrat`; const lw_ = Math.max(...lines_.map((t_) => ctx.measureText(t_).width)) + 10, lh_ = fs * 1.12 * lines_.length;
+      const R_ = (yy) => [X - lw_ / 2, yy - lh_ / 2, X + lw_ / 2, yy + lh_ / 2]; let Yl = Y; const k0 = occ(R_(Y));
+      if (k0 > 0.01) { const d_ = lh_ * 1.25, kD = occ(R_(Y + d_)), kU = occ(R_(Y - d_)); Yl = Y + (kD <= kU + 0.3 ? 1 : -1) * d_ * cl(k0 * 2.5); }
+      const a2 = a * (1 - occ(R_(Yl))); if (a2 < 0.02) continue; drawLabel(g.lab, X, Yl, fs, a2); BKS.push([...R_(Yl), a2]);
     }
     // udar (bitka): blesak + talas
     for (const b of D.BL || []) { const q = (tt - b.t) / 1.1; if (q < 0 || q > 1) continue; const X = (b.x - x0) * s, Y = (b.y - y0) * s;
       ctx.save(); const R1 = 40 + 260 * eo(q), gr = ctx.createRadialGradient(X, Y, 0, X, Y, R1); gr.addColorStop(0, `rgba(255,236,200,${(1 - q) * 0.45})`); gr.addColorStop(0.35, `rgba(255,150,40,${(1 - q) * 0.28})`); gr.addColorStop(1, "rgba(255,80,20,0)");
       ctx.fillStyle = gr; ctx.fillRect(X - R1, Y - R1, 2 * R1, 2 * R1); ctx.globalAlpha = (1 - q) * 0.45; ctx.strokeStyle = "#fff3c4"; ctx.lineWidth = 3 * (1 - q) + 1; ctx.beginPath(); ctx.arc(X, Y, 30 + 330 * eo(q), 0, 7); ctx.stroke(); ctx.restore(); }
     // pulsirajuće tačke
-    for (const m of D.MK) { const a = cl((tt - m.a) / 0.3) * (1 - cl((tt - m.b) / 0.4)); if (a <= 0) continue; const X = (m.x - x0) * s, Y = (m.y - y0) * s;
+    for (const { m, a, X, Y, L: lf } of MKA) { if (a <= 0.02) continue;
       ctx.globalAlpha = a; ctx.fillStyle = "#ff3b3b"; ctx.beginPath(); ctx.arc(X, Y, 10, 0, 7); ctx.fill(); ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke();
       ctx.strokeStyle = "rgba(255,59,59,.8)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, 14 + 22 * ((tt * 0.9) % 1), 0, 7); ctx.globalAlpha = a * (1 - ((tt * 0.9) % 1)); ctx.stroke();
-      ctx.globalAlpha = a; ctx.font = "900 28px Montserrat"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.lineWidth = 6; ctx.strokeStyle = "rgba(0,0,0,.8)"; ctx.fillStyle = "#fff"; ctx.strokeText(m.n, X + 22, Y + 1); ctx.fillText(m.n, X + 22, Y + 1); }
+      ctx.globalAlpha = a; ctx.font = "900 28px Montserrat"; ctx.textAlign = lf ? "right" : "left"; ctx.textBaseline = "middle"; ctx.lineWidth = 6; ctx.strokeStyle = "rgba(0,0,0,.8)"; ctx.fillStyle = "#fff"; const tx_ = lf ? X - 22 : X + 22; ctx.strokeText(m.n, tx_, Y + 1); ctx.fillText(m.n, tx_, Y + 1); }
     ctx.globalAlpha = 1;
     // žetoni vojske: krug sa zastavom i ikonom; izlete, idu putanjom, njišu se, nestanu
     for (const a of D.TK || []) { const q0 = tt - a.t; if (q0 < 0 || tt > a.e + 0.4) continue;
