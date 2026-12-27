@@ -75,7 +75,7 @@ for a_ in ARS:
     if b_ is not None and b_ < a_["e"] + 0.01: a_["e"] = round(b_ + 0.55, 3); a_["br"] = 1
 for r_ in RIV: r_["e"] = round(nxtm(r_["t"] + 0.6) if False else 0, 3)
 # ---------- slike (Wikimedia Commons): polaroid sa strane ili velika slika ----------
-FJ = json.load(open("slike/foto.json")); FOTS.sort(key=lambda f: f["t"])
+FJ = json.load(open("slike/foto.json")); FOTS = [f for f in FOTS if f["k"].rsplit("_", 1)[0] in FJ]; FOTS.sort(key=lambda f: f["t"])
 from PIL import Image as _Im
 for i, f in enumerate(FOTS):
     ev, n = f["k"].rsplit("_", 1); f["src"] = FJ[ev][int(n)]["f"]; w_, h_ = _Im.open("slike/" + f["src"]).size; f["por"] = h_ > w_ * 1.05
@@ -153,6 +153,13 @@ def camAt(tt):
     return K[-1][1:]
 def scr(x, y, tt):
     cx, cy, vw = camAt(tt); s_ = 1920 / vw; return ((x - cx + vw / 2) * s_, (y - cy + vw * 1080 / 1920 / 2) * s_)
+# tačka/udar se pojavi tek kad kamera stigne (ako je kamera u pokretu ka tom mestu)
+def _vid(m_, k, f=0.4): return abs(m_["x"] - k[1]) < f * k[3] and abs(m_["y"] - k[2]) < f * k[3] * 9 / 16
+for m_ in MKS + BLS:
+    tk = "a" if "a" in m_ else "t"; t_ = m_[tk]; ca = camAt(t_)
+    if _vid(m_, [0] + list(ca), 0.42): continue
+    nk = next((k for k in CAM if t_ < k[0] <= t_ + 2.4 and _vid(m_, k)), None)
+    if nk: m_[tk] = round(nk[0] - 0.1, 3)
 LOS = []
 def chk(nm, pts, a, b, pad=0):
     for k in range(int(a * 10), int(b * 10) + 1, 3):
@@ -160,7 +167,7 @@ def chk(nm, pts, a, b, pad=0):
         for (x, y) in pts:
             X, Y = scr(x, y, tt)
             if Y > 1040 - pad or Y < 60 + pad or X < 40 + pad or X > 1880 - pad or (X < 430 and Y < 250) or (400 < X < 1520 and Y < 115) or (700 < X < 1220 and 760 < Y < 850): LOS.append((round(tt, 1), nm, round(X), round(Y))); return
-for m in MKS: chk("M " + m["n"], [(m["x"], m["y"])], m["a"] + 0.5, min(m["b"], m["a"] + 6))
+for m in MKS: chk("M " + m["n"], [(m["x"], m["y"])], m["a"] + 0.5, min(m["b"], m["a"] + 3.5))
 for a_ in ARS: chk("A " + a_["c"] + " " + str(a_["p"][-1]), [tuple(a_["p"][0]), tuple(a_["p"][-1])], a_["t"] + 1.0, a_["e"] - 0.1)
 for r_ in RIV: chk("R " + r_["n"], [tuple(p) for p in r_["p"]], r_["t"] + 0.5, r_["e"] - 0.3)
 for b_ in BLS: chk("X", [(b_["x"], b_["y"])], b_["t"], b_["t"] + 0.5)
