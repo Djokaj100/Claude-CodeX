@@ -62,7 +62,7 @@ Crno more postaje carsko jezero. Krim, Odesa i ušće Dunava pripadaju carstvu. 
 
 1809. godine Napoleon ima celu Evropu. Ostaje mu jedan protivnik: carstvo na Bosforu. Kreće kroz Dalmaciju sa dve stotine hiljada ljudi.
 Pravi mu problem ono što je u našem svetu napravila ruska zima: balkanske planine. Bez puteva, bez hrane, sa crnogorskim i hercegovačkim četama za leđima. Kod Morave, posle jedne zime, od dve stotine hiljada ostaje četrdeset.
-Napoleon nikad ne kreće na Rusiju. Pada 1811. Waterloo je u ovom svetu samo mali selo u Belgiji.
+Napoleon nikad ne kreće na Rusiju. Pada 1811. Waterloo je u ovom svetu samo malo selo u Belgiji.
 
 ## 10. Rat koji nije počeo u Sarajevu (7:55–8:55)
 *Mapa: 1914; Nemačka i Francuska u ratu; carstvo neutralno i zlatno.*
