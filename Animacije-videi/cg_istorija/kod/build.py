@@ -464,7 +464,6 @@ window.__hf.buildReady["mapa"] = new Promise(function (res, rej) {{ window.__map
   <canvas id="mapa" class="clip" width="1920" height="1080" data-start="0" data-duration="{DL}" data-track-index="0"></canvas>
   <div id="vin" class="clip" data-start="0" data-duration="{DL}" data-track-index="1"></div>
   <div id="scn" class="clip" data-start="0" data-duration="{DL}" data-track-index="2" data-layout-allow-overlap>{"".join(H_)}</div>
-  <div id="atr" class="clip" data-start="0" data-duration="{DL}" data-track-index="3">Satelit: Esri, Maxar, Earthstar Geographics · Granice: rekonstrukcija po istorijskim kartama · Zastave: pojednostavljeni grbovi · Slike: Wikimedia Commons (autori u opisu)</div>
   <div id="blic" class="clip" data-start="0" data-duration="{DL}" data-track-index="4"></div>
 </div>
 <script>window.__DATA = {json.dumps(data, ensure_ascii=False, separators=(",", ":"))};</script>
