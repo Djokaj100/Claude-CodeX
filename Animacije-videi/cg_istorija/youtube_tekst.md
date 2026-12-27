@@ -7,7 +7,7 @@ Tumbnejl: tumbnejl/tumb_3_njegos_v2.jpg
 A/B test: „Kako Turci Nikad Nisu Pokorili Crnu Goru?“ + tumb_1_okruzena.jpg
 
 ## Opis
-Hiljadu petstote godine skoro ceo Balkan je bio pod Osmanskim carstvom. Mala Crna Gora pod Lovćenom bila je okružena sa svih strana, a ipak je preživela. Prvo su je vodili vladike, zatim knezovi, i na kraju kralj. Na kraju su nestala i carstva koja su je opkoljavala: Osmansko, Austrougarsko i Napoleonovo.
+Hiljadu petstote godine skoro ceo Balkan je bio pod Osmanskim carstvom. Mala Crna Gora pod Lovćenom bila je okružena sa svih strana, a ipak je preživela. Prvo su je vodili vladike, zatim knezovi, i na kraju kralj. A nestala su i carstva koja su je opkoljavala: Osmansko, Austrougarsko i Napoleonovo.
 
 Na animiranoj mapi pratimo kako se granica Crne Gore menjala od Ivana Crnojevića i Cetinja 1482. do referenduma 2006: Krusi, Njegoš, Grahovac, Berlinski kongres, Skadar, Mojkovac i Podgorička skupština.
 
@@ -42,7 +42,7 @@ Slike (Wikimedia Commons):
 - Knjaz Nikola: nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Nicholas_I_of_Montenegro.jpg)
 - Berlinski kongres (Anton fon Verner): nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Congress_of_Berlin,_13_July_1878,_by_Anton_von_Werner.jpg)
 - Mojkovačka bitka (karta): Bratislav Tabaš, CC BY-SA 3.0 (commons.wikimedia.org/wiki/File:Mojkovacka_bitka.PNG)
-- Opsada Skadra: Own work, CC BY-SA 3.0 (commons.wikimedia.org/wiki/File:Siege_of_Scutari_montage.png)
+- Opsada Skadra: korisnik Wikimedia Commonsa, CC BY-SA 3.0 (commons.wikimedia.org/wiki/File:Siege_of_Scutari_montage.png)
 - Bitka na Grahovcu: nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Grahovobattle.jpg)
 - Kara Mahmud-paša: Simon Rrota, Public domain (commons.wikimedia.org/wiki/File:Kara_Mahmud_Pasha_(portret).jpg)
 - Vojvoda Mirko: nepoznat autor, Public domain (commons.wikimedia.org/wiki/File:Vojvoda_Mirko.jpg)
