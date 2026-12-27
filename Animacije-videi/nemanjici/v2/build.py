@@ -47,7 +47,7 @@ for s in segs:
             a, b, p_ = (val.split("|") + ["", ""])[:3]; CARDS.append({"t": tw, "a": a, "b": b, "big": a in ("SRBIJA NEMANJIĆA", "GEO BALKAN"), "top": p_ == "T"})
         elif typ == "E": d_, k_ = val.split("|"); EVG.append({"t": tw, "d": d_, "k": k_.split(",")})
         elif typ == "P": POPS.append({"t": tw, "k": val.split(",")})
-        elif typ == "O": v = val.split(","); x, y = px(float(v[0]), float(v[1])); OVR.append([tw, x, y, float(v[2]) if len(v) > 2 else 2.0, v[3] if len(v) > 3 else ""])
+        elif typ == "O": v = val.split(","); x, y = px(float(v[0]), float(v[1])); OVR.append([tw, x, y, float(v[2]) if len(v) > 2 else 2.0, v[3] if len(v) > 3 else "", float(v[4]) if len(v) > 4 else 0.0])
         elif typ == "R": nm_, p_ = val.split("|"); RIV.append({"t": tw, "n": nm_, "p": [[round(a, 1), round(b, 1)] for a, b in LL(p_)]})
         elif typ == "Z": SHK.append({"t": tw, "d": float(val or 0.8)})
         elif typ == "X": x, y = px(*map(float, val.split(","))); BLS.append({"t": tw, "x": round(x, 1), "y": round(y, 1)})
@@ -223,11 +223,11 @@ while _k < len(EVS) - 1:
     if EVS[_k + 1]["t"] - EVS[_k]["t"] < 0.2: EVS[_k + 1]["t"] = EVS[_k]["t"]; del EVS[_k]; del STATES[_k]
     else: _k += 1
 for o in OVR:  # razlivanje počinje od stanja koje sledi u narednih 0.35 s
-    if o[4] != "l": continue
+    if o[4] not in ("l", "f"): continue
     k0 = next((n for n, ev in enumerate(EVS) if o[0] - 0.25 <= ev["t"] <= o[0] + 4), None)
     while k0 is not None and k0 + 1 < len(EVS) and EVS[k0 + 1]["t"] - EVS[k0]["t"] < 0.35: EVS[k0 + 1]["t"] = EVS[k0]["t"]; del EVS[k0]; del STATES[k0]
 for o in OVR:  # prelazi unutar razlivanja čekaju njegov kraj i spajaju se u jedan
-    if o[4] != "l": continue
+    if o[4] not in ("l", "f"): continue
     k0 = next((n for n, ev in enumerate(EVS) if o[0] - 0.25 <= ev["t"] <= o[0] + 4), None)
     if k0 is None: continue
     end = EVS[k0]["t"] + o[3]; ins = [n for n in range(k0 + 1, len(EVS)) if EVS[n]["t"] < end + 0.1]
@@ -236,7 +236,7 @@ for o in OVR:  # prelazi unutar razlivanja čekaju njegov kraj i spajaju se u je
         for n in ins[::-1]: del EVS[n]; del STATES[n]
 _k = 1
 while _k < len(EVS) - 1:
-    if EVS[_k + 1]["t"] - EVS[_k]["t"] < 0.2 and not any(o[4] == "l" and o[0] - 0.25 <= EVS[_k]["t"] <= o[0] + 4 for o in OVR): EVS[_k + 1]["t"] = EVS[_k]["t"]; del EVS[_k]; del STATES[_k]
+    if EVS[_k + 1]["t"] - EVS[_k]["t"] < 0.2 and not any(o[4] in ("l", "f") and o[0] - 0.25 <= EVS[_k]["t"] <= o[0] + 4 for o in OVR): EVS[_k + 1]["t"] = EVS[_k]["t"]; del EVS[_k]; del STATES[_k]
     else: _k += 1
 SG = [groups(s) for s in STATES]
 # razlivanje ([[O:...,l]]): ništa drugo ne prekida sporo razlivanje — kasniji prelazi u tom prozoru čekaju njegov kraj
@@ -256,7 +256,7 @@ for n, ev in enumerate(EVS):
     ov = next((o for o in OVR if o[0] - 0.25 <= ev["t"] <= o[0] + 4 and id(o) not in used_ovr), None)
     if ov: used_ovr.add(id(ov))
     TH = 400
-    lq = bool(ov and ov[4] == "l")
+    lq = bool(ov and ov[4] in ("l", "f"))
     if ov and ov[4] in ("s", "g") and (gains or losses):
         mode = ov[4]; allq = gains + losses; _, mk_, mg = max(allq, key=lambda q: q[0]); reg = unary_union([q[2] for q in allq if q[0] > TH / 4]); base = None
     elif gains and max(gains)[0] > TH: mode = "g"; _, mk_, mg = max(gains, key=lambda q: q[0]); reg = unary_union([q[2] for q in gains if q[0] > TH / 4]); base = old.get(mk_)
@@ -267,8 +267,12 @@ for n, ev in enumerate(EVS):
     else: c_ = mg.representative_point(); O = (c_.x, c_.y)
     bx = reg.bounds; R = max(math.hypot(x - O[0], y - O[1]) for x in (bx[0], bx[2]) for y in (bx[1], bx[3])) * 1.04 + 10
     D = ov[3] if lq else min(ov[3] if ov else 2.0, 0.85 * gap)
+    F0 = None
+    if ov and ov[4] == "f":  # front: domet duž pravca, samo kroz oblast koja se menja
+        ca, sa = math.cos(math.radians(ov[5])), math.sin(math.radians(ov[5])); pts_ = [c for g_ in getattr(reg, "geoms", [reg]) if g_.geom_type == "Polygon" and g_.area > 250 for c in g_.exterior.coords]
+        pr_ = [(x - O[0]) * ca + (y - O[1]) * sa for x, y in pts_] or [0, R]; F0 = round(max(0, min(pr_)) - 5, 1); R = max(pr_) + 8
     if D < 0.08: continue
-    ev.update({"m": mode, "D": round(D, 3), "O": [round(O[0], 1), round(O[1], 1)], "R": round(R, 1), **({"lq": 1} if lq else {})})
+    ev.update({"m": mode, "D": round(D, 3), "O": [round(O[0], 1), round(O[1], 1)], "R": round(R, 1), **({"lq": 1} if lq else {}), **({"fa": ov[5], "f0": F0} if ov and ov[4] == "f" else {})})
     if D >= 0.5: ev["gr"] = rings_of(reg)
 for n, ev in enumerate(EVS): ev["s"] = n
 print("stanja", len(STATES), "prelaza", sum(1 for e in EVS if e["m"] != "i"))
@@ -333,7 +337,7 @@ def page(pi, T0, T1):
     H_, JS = [], []
     ticks = "".join(f'<div class="tk" style="left:{(y - 1160) / 300 * 100:.2f}%">{y}</div>' for y in (1200, 1250, 1300, 1350, 1400, 1450))
     msh = "".join(f'<div class="ms{" up" if m["up"] else " dn"}" id="ms{i}" style="left:{m["x"]}%"><i></i><em>{m["y"]}<b> · {html.escape(m["n"])}</b></em></div>' for i, m in enumerate(MS))
-    H_.append(f'<div id="god"><span id="god_d"></span><b id="god_n">1166</b></div><div id="tr" style="display:none"><div id="tr_f"></div>{msh}<div id="tr_m"></div>{ticks}</div>')
+    H_.append(f'<div id="god"><b id="god_n">1166</b><span>GODINA</span></div><div id="god_d"></div><div id="tr"><div id="tr_f"></div>{msh}<div id="tr_m"></div>{ticks}</div>')
     for i, m in enumerate(MS):
         if m["t"] > T1: JS.append(f'tl.set("#ms{i}",{{opacity:0}},0);'); continue
         if m["e"] < T0:
@@ -405,9 +409,11 @@ window.__timelines = window.__timelines || {{}}; window.__timelines["main"] = tl
     for x in ("hyperframes.json", "package.json"):
         if not os.path.exists(f"{d}/{x}"): shutil.copy(f"/root/Animacije-videi/jugoslavija/sample/video/{x}", f"{d}/{x}")
     return len(FF), len(T9), os.path.getsize(f"{d}/index.html") // 1024
-ONLY = [int(x) for x in os.environ.get("STR", "").split(",") if x]
+ONLY = [int(x) for x in os.environ.get("STR", "").split(",") if x] or ([-1] if os.environ.get("ISECAK") else [])
 for pi, (a, b) in enumerate(PAGES):
     if ONLY and pi not in ONLY: continue
     print("strana", pi, a, b, page(pi, a, b))
 v = json.load(open("vreme.json")); v["PAGES"] = PAGES; json.dump(v, open("vreme.json", "w"))
 print("trajanje", DUR, "procena glasa:", [s["key"] for s in segs if s["est"]])
+if os.environ.get("ISECAK"):
+    a_, b_ = map(float, os.environ["ISECAK"].split(",")); print("isečak", page(9, a_, b_))

@@ -48,9 +48,6 @@ html,body{margin:0;background:#0b1a2a}
 .ms em b{font-weight:800;color:#fff}
 .ms.up em{bottom:18px}.ms.dn em{top:42px}
 /* ===== v2: stil kratkih istorijskih mapa ===== */
-#god{left:50%;top:14px;transform:translateX(-50%);background:none;border:none;box-shadow:none;padding:0;text-align:center;width:600px}
-#god b{font:400 132px Anton;color:#fff;letter-spacing:14px;line-height:1;text-shadow:0 0 3px #000,0 6px 22px rgba(0,0,0,.85),0 2px 0 #000}
-#god span{font:900 46px Montserrat;color:#fff;letter-spacing:3px;margin:0 0 -6px;min-height:52px;text-shadow:0 0 3px #000,0 4px 14px rgba(0,0,0,.85);opacity:0}
 .kt,.kt.t{left:0;top:196px;width:1920px;max-width:none;text-align:center}
 .kt div,.kt.t div{background:none;border:none;box-shadow:none;padding:0;font:900 60px Montserrat;color:#fff;letter-spacing:1px;text-shadow:0 0 3px #000,0 0 2px #000,0 6px 20px rgba(0,0,0,.9)}
 .kt div small,.kt.t div small{font:800 26px Montserrat;color:#ffd21f;letter-spacing:6px;margin-top:4px;text-shadow:0 0 3px #000,0 3px 10px #000}
@@ -65,3 +62,6 @@ html,body{margin:0;background:#0b1a2a}
 .ph .t{font:400 32px Anton;color:#1a1206;text-align:center;margin-top:7px}
 .ph .s{font:800 16px Montserrat;color:#5a1005;text-align:center;letter-spacing:2px}
 .ph.big{width:1100px;margin-left:-559px;margin-top:-380px;top:52%}.ph.big .im{width:1082px;height:600px}
+
+#god_d{position:absolute;left:44px;top:212px;z-index:30;font:900 30px Montserrat;color:#fff;letter-spacing:3px;opacity:0;text-shadow:0 0 3px #000,0 3px 12px rgba(0,0,0,.9)}
+.kt,.kt.t{top:150px}.kt.big{top:330px}
