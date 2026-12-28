@@ -430,6 +430,7 @@ def page(pi, T0, T1):
     for ci, (a, e, ws, wt) in enumerate(CAPS):
         if not inw(a, e): continue
         if ci + 1 < len(CAPS): e = min(e + 0.25, CAPS[ci + 1][0] - 0.24)
+        e = max(e, a + 0.12)
         H_.append(f'<div class="cap" id="c{ci}">' + " ".join(f'<span id="w{ci}_{j}">{html.escape(w.rstrip(",.:;"))}</span>' for j, w in enumerate(ws)) + '</div>')
         JS.append(f'cap({ci},{L(a - 0.05)},{L(e)},[{",".join(str(L(x)) for x in wt)}]);')
     if pi == len(PAGES) - 1:

@@ -58,3 +58,8 @@ Zaprati Geo Balkan za još mapa i alternativnih istorija.
 - Yuri Gagarin with awards (cropped) 2 — Александр Моклецов / СовИнформБюро, CC BY 4.0, Wikimedia Commons
 
 Satelitska podloga: Esri World Imagery. Granice: Natural Earth (javno vlasništvo).
+
+## Tumbnejl
+Glavni: tumbnejl/tumb_1_bez_turaka.jpg (A/B test sa tumb_2_dusan_carigrad.jpg)
+
+Glas: Fish Audio (s2.1-pro-free).
