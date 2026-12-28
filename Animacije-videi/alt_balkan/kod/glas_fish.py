@@ -39,20 +39,37 @@ def align(wav, toks):
     else:
         xs = np.array(known); ys = np.array([tm[i] for i in known])
         ys = np.maximum.accumulate(ys); tm = list(np.interp(np.arange(len(S)), xs, ys, left=max(0, ys[0] - (xs[0]) * 0.06), right=None))
+    mk = [False] * len(S)
+    for i in known: mk[i] = True
     W = []
     for k, t in enumerate(toks):
         a_ = sidx[k]; b_ = (sidx[k + 1] if k + 1 < len(toks) else len(S)) - 1
         if b_ < a_: st = tm[min(a_, len(S) - 1)]; W.append([st, st + 0.15, t]); continue
         st, en = tm[a_] - 0.04, tm[b_] + 0.06; W.append([round(max(0, st), 3), round(max(st + 0.08, en), 3), t])
+    # reči koje Whisper nije čuo slovima (npr. brojevi kao cifre): raspodeli vreme između suseda
+    fr = []
+    for k in range(len(toks)):
+        a_ = sidx[k]; b_ = sidx[k + 1] if k + 1 < len(toks) else len(S); n_ = max(1, b_ - a_); fr.append(sum(mk[a_:b_]) / n_ if b_ > a_ else 1.0)
+    k = 0
+    while k < len(toks):
+        if fr[k] >= 0.5: k += 1; continue
+        j = k
+        while j < len(toks) and fr[j] < 0.5: j += 1
+        t0 = W[k - 1][1] + 0.03 if k > 0 else 0.0; t1 = W[j][0] - 0.03 if j < len(toks) else max(t0 + 0.3 * (j - k), tot)
+        if t1 < t0 + 0.12 * (j - k): t1 = t0 + 0.12 * (j - k)
+        L_ = [max(1, len(norm(toks[q]))) for q in range(k, j)]; c_ = t0
+        for q, l_ in zip(range(k, j), L_): d_ = (t1 - t0) * l_ / sum(L_); W[q][0], W[q][1] = round(c_, 3), round(c_ + d_ - 0.02, 3); c_ += d_
+        k = j
     for k in range(1, len(W)): W[k][0] = max(W[k][0], W[k - 1][0] + 0.05)
+    for k in range(len(W)): W[k][1] = max(W[k][1], W[k][0] + 0.08)
     hits = sum(1 for v in known) / max(1, len(S))
     return W, hits, " ".join(w for _, _, w in ww)
 d = json.load(open(os.path.join(H, "sadrzaj.json")))
 for x in d["delovi"]:
     k, t = x["id"], clean(x["src"])
     if ONLY and k not in ONLY: continue
-    if os.path.exists(f"{OUT}/{k}.json") and json.load(open(f"{OUT}/{k}.json"))["text"] == t: continue
-    tts(" ".join(cir(w) for w in t.split()), f"{OUT}/{k}.wav")
+    if os.path.exists(f"{OUT}/{k}.json") and json.load(open(f"{OUT}/{k}.json"))["text"] == t and not os.environ.get("REALIGN"): continue
+    if not (os.environ.get("REALIGN") and os.path.exists(f"{OUT}/{k}.wav")): tts(" ".join(cir(w) for w in t.split()), f"{OUT}/{k}.wav")
     toks = t.split(); W, hits, heard = align(f"{OUT}/{k}.wav", toks)
     json.dump({"text": t, "tokens": toks, "words": W, "pogodak": round(hits, 3), "cuo": heard}, open(f"{OUT}/{k}.json", "w"), ensure_ascii=False)
     print(k, len(toks), round(W[-1][1], 1), "pogodak", round(hits, 2), flush=True)
