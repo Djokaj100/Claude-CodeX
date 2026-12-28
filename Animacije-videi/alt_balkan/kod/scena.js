@@ -242,9 +242,9 @@
     if (pop) { for (const [gs] of A) addL(gs, 1); } else if (wiping) { addL(OLD, 1 - u); addL(NEW, u); } else addL(NEW, 1);
     const ord = Object.values(LB).sort((p, q) => q.g.ar - p.g.ar);
     for (const { g, a: a0, x: sx, y: sy, ws } of ord) {
-      const a = a0 * (1 - ghA); if (a < 0.02) continue; const X = (sx / ws - x0) * s, Y = (sy / ws - y0) * s; if (X < 60 || X > W - 60 || Y < 150 || Y > Hh - 135 || (X < 480 && Y < 240)) continue;
+      const a = a0 * (1 - ghA); if (a < 0.02) continue; let X = (sx / ws - x0) * s, Y = (sy / ws - y0) * s; if (X < 60 || X > W - 60 || Y < 150 || Y > Hh - 135 || (X < 480 && Y < 240)) continue;
       const ap = g.ar * Math.pow(1920 / wdeg, 2) * 0.62; let fs = Math.min(46, Math.max(18, Math.sqrt(ap) * 0.095));
-      const lines_ = g.lab.split(" · "); ctx.font = `900 ${fs.toFixed(1)}px Montserrat`; const lw_ = Math.max(...lines_.map((t_) => ctx.measureText(t_).width)) + 10, lh_ = fs * 1.12 * lines_.length;
+      const lines_ = g.lab.split(" · "); ctx.font = `900 ${fs.toFixed(1)}px Montserrat`; const lw_ = Math.max(...lines_.map((t_) => ctx.measureText(t_).width)) + 10, lh_ = fs * 1.12 * lines_.length; X = Math.min(W - 24 - lw_ / 2, Math.max(24 + lw_ / 2, X));
       const R_ = (yy) => [X - lw_ / 2, yy - lh_ / 2, X + lw_ / 2, yy + lh_ / 2]; let Yl = Y; const k0 = occ(R_(Y));
       if (k0 > 0.01) { const d_ = lh_ * 1.25, kD = occ(R_(Y + d_)), kU = occ(R_(Y - d_)); Yl = Y + (kD <= kU + 0.3 ? 1 : -1) * d_ * cl(k0 * 2.5); }
       const a2 = a * (1 - occ(R_(Yl))); if (a2 < 0.02) continue; drawLabel(g.lab, X, Yl, fs, a2); BKS.push([...R_(Yl), a2]);
