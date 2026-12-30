@@ -13,20 +13,20 @@ U ovoj alternativnoj istoriji Turci nikad ne dolaze na Balkan. Nastaje Carstvo S
 ⚠️ Ovo je izmišljena priča, "šta bi bilo kad bi bilo". Delovi označeni kao "pravi svet" su stvarna istorija.
 
 00:00 Smrt cara Dušana
-00:28 Naš svet: 500 godina pod Turcima
-00:40 Tačka razlaza
-01:24 Timur i Ankara
-02:02 Dunav i Ugarska
-02:54 Dubrovnik i Amerika
-03:32 Renesansa na Balkanu
-04:20 Lepant
-04:48 Kafa i kroasan
-05:25 Treći Rim
-05:57 Napoleon
-06:33 Carski ekspres
-07:04 Sarajevo 1914.
-07:36 Svemir
-08:07 Balkanska unija danas
+00:29 Naš svet: 500 godina pod Turcima
+00:42 Tačka razlaza
+01:28 Timur i Ankara
+02:07 Dunav i Ugarska
+02:57 Dubrovnik i Amerika
+03:33 Renesansa na Balkanu
+04:24 Lepant
+04:52 Kafa i kroasan
+05:29 Treći Rim
+06:00 Napoleon
+06:38 Carski ekspres
+07:09 Sarajevo 1914.
+07:39 Svemir
+08:09 Balkanska unija danas
 
 Zaprati Geo Balkan za još mapa i alternativnih istorija.
 
@@ -62,4 +62,4 @@ Satelitska podloga: Esri World Imagery. Granice: Natural Earth (javno vlasništv
 ## Tumbnejl
 Glavni: tumbnejl/tumb_1_bez_turaka.jpg (A/B test sa tumb_2_dusan_carigrad.jpg)
 
-Glas: Fish Audio (s2.1-pro-free).
+Glas: ElevenLabs (Adam, eleven_v4).
