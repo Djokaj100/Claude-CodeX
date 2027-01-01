@@ -65,3 +65,11 @@ Radim tek kad kažeš "kreni".
    - Brži prelazi kamere i animacije (kartice i natpisi ulaze/izlaze brže).
    - Muzika sa jačim ritmom.
    - Napomena: video će i sa novim delovima (greške 3, 4, 6) trajati otprilike isto ili kraće, ali će biti mnogo gušći.
+
+13. **Amerika i više stvari na mapi, 10x zanimljivije** (3:07 i deo o Dubrovniku/Americi, dopuna greške 10):
+   - Proširiti mapu da pokrije i Atlantik i Ameriku (Karibi, Florida, Meksiko, obala Južne Amerike), pa kamera stvarno odleti preko okeana: filmski let kamere od Dubrovnika preko Gibraltara do Kariba (vezano za grešku 11).
+   - Na Americi prikazati: Špansko i Englesko carstvo (boje i zastave), Karibska ostrva, i novu dubrovačku koloniju "NOVA RAGUZA" sa zastavom Dubrovnika koja se širi po ostrvu.
+   - Animirani brodovi koji plove (flota Gučetića, 7 brodova), talasi/trag iza broda, kartica broda karake (slika sa Commons-a).
+   - Više "šala" i detalja kao sitni događaji na mapi: trgovački putevi (isprekidane linije) između Dubrovnika, Venecije, Carigrada i Amerike, ikonice robe (šećer, duvan, srebro), brojač "300 BRODOVA" kao panel (greška 9).
+   - Kraj dela: zumira se na ostrvo sa natpisom "PREVLAKA SVETOG VLAHA" i mala šala na ekranu (npr. tabla "Dobro došli · Benvenuti · Welcome").
+   - Isti princip ("više svega na mapi") primeniti i na ostale delove videa, ne samo na Ameriku.
