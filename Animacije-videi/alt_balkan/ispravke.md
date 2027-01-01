@@ -32,3 +32,9 @@ Radim tek kad kažeš "kreni".
    - Na ekranu: kamera se udalji da se vidi Timurovo carstvo na istoku i njegova strelica ka Ankari; oznaka bitke kod Ankare; kartica "SULTAN BAJAZIT · ZAROBLJEN 1402."; Anadolija se raspada na više manjih obojenih begovina sa imenima; brojač "20 BEGOVINA"; natpis "100 GODINA MIRA · 1402–1500".
    - Kartica "SRPSKI I GRČKI · JEZICI DVORA" i istaknut Carigrad, sa strelicama do granica Dunav i Krit, da se vidi koliko je carstvo.
    - Carstvo na mapi mora imati svoj naziv i srpsku boju (vezano za grešku 4), a ne ljubičastu bez jasnog natpisa.
+
+7. **Ne vidi se Dunav** (2:07–2:57, "Dva carstva, jedna reka... rat za Dunav... odlučna bitka kod Beograda 1494."): priča je o Dunavu, a reke na mapi nema. Kamera je toliko blizu da se vidi samo ugarska zastava. Plan:
+   - Nacrtati Dunav (i Savu kod Beograda) kao jasnu plavu reku koja zasvetli, sa natpisom "DUNAV", kad se kaže "jedna reka" i "rat za Dunav".
+   - Kamera malo dalje, da se vidi da je Dunav granica: Ugarska severno, Carstvo Srba i Romeja južno.
+   - Beograd na ušću Save u Dunav, oznaka bitke, i žetoni dve vojske (ugarska i carska) koji se sudaraju kod Beograda.
+   - Kartice za "TOPOVI OD NOVOBRDSKOG SREBRA" i "2.000 BOSANSKIH KONJANIKA".
