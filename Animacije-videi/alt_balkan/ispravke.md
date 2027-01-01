@@ -22,3 +22,13 @@ Radim tek kad kažeš "kreni".
    - Automatski naći sva mesta gde se kamera ne pomera duže od ~4 s.
    - Tamo dodati život: polako približavanje/pomeranje kamere ka mestu o kome se priča, pulsiranje i isticanje oblasti koja se pominje, tačke i strelice za gradove i pokrete, male ikone (brod, mač, kruna, novčić), kartice sa slikama i brojkama kad se pominju (npr. "80.000 LJUDI").
    - Cilj: nova promena na ekranu bar na svake 2–3 sekunde.
+
+6. **Deo o Timuru i raspadu Osmanlija nije jasan** (1:28–2:07, "Osmanlije zaključane u Maloj Aziji... Timur Hromi... Ankara 1402... 20 malih begova... sto godina mira... Carigrad prestonica od Dunava do Krita"): na ekranu je samo velika ljubičasta oblast i "ANADOLSKI BEGOVI", pa se ne zna ko je ko i šta se desilo. Plan:
+   - Proširiti priču u naraciji (ElevenLabs Adam), korak po korak:
+     a) ko je Timur (osvajač iz Srednje Azije, carstvo od Indije do Kavkaza) i zašto napada Osmanlije;
+     b) bitka kod Ankare 1402: sultan Bajazit zarobljen i umire u zatočeništvu;
+     c) Osmanska država se raspada na male begovine (Karaman, Germijan, Ajdin, Saruhan...), koje ratuju međusobno;
+     d) zato Balkan dobija 100 godina mira, a carstvo Srba i Romeja raste.
+   - Na ekranu: kamera se udalji da se vidi Timurovo carstvo na istoku i njegova strelica ka Ankari; oznaka bitke kod Ankare; kartica "SULTAN BAJAZIT · ZAROBLJEN 1402."; Anadolija se raspada na više manjih obojenih begovina sa imenima; brojač "20 BEGOVINA"; natpis "100 GODINA MIRA · 1402–1500".
+   - Kartica "SRPSKI I GRČKI · JEZICI DVORA" i istaknut Carigrad, sa strelicama do granica Dunav i Krit, da se vidi koliko je carstvo.
+   - Carstvo na mapi mora imati svoj naziv i srpsku boju (vezano za grešku 4), a ne ljubičastu bez jasnog natpisa.
