@@ -38,3 +38,9 @@ Radim tek kad kažeš "kreni".
    - Kamera malo dalje, da se vidi da je Dunav granica: Ugarska severno, Carstvo Srba i Romeja južno.
    - Beograd na ušću Save u Dunav, oznaka bitke, i žetoni dve vojske (ugarska i carska) koji se sudaraju kod Beograda.
    - Kartice za "TOPOVI OD NOVOBRDSKOG SREBRA" i "2.000 BOSANSKIH KONJANIKA".
+
+8. **Svuda više slika** (ceo video): sada ima samo 17 slika za skoro 9 minuta (jedna na ~30 s). Plan:
+   - Cilj: slika na svakih 8–12 s, oko 50–60 slika ukupno.
+   - Slike sa Wikimedia Commons-a, sa zaslugama u opisu (kao do sada): portreti vladara (Dušan, Timur, Bajazit, Matija Korvin, Sulejman/Habzburzi, Napoleon, Petar Veliki...), gradovi (Carigrad, Aja Sofija, Beograd, Beč, Budim, Dubrovnik, Venecija), bitke (Ankara, Mohač, Lepant, Beč 1683), predmeti (topovi, brodovi, kafa, kroasan, Orijent ekspres, rakete) i stare mape.
+   - Kad se pominje nešto "izmišljeno" u alternativnom svetu, koristiti pravu sliku iz te epohe koja najbliže odgovara (npr. brodovi, dvor, grad).
+   - Slike se smenjuju sa strane i ne pokrivaju titl, godinu ni glavne natpise na mapi.
