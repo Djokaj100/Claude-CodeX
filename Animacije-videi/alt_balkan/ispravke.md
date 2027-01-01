@@ -5,3 +5,9 @@ Radim tek kad kažeš "kreni".
    - Stanje: kod je pripremljen (nije renderovano).
 
 2. **Pokvaren titl "ludo.[[Z:0.5]]"** (0:29): u titlu se vidi interna oznaka iz scenarija (zalepljena za reč "ludo." bez razmaka, pa je program nije prepoznao). Treba da piše samo "ludo.". Proverio sam ceo video: ovo je jedino takvo mesto.
+
+3. **Pohod na Carigrad nije jasan** (0:47–0:66, "U proleće 1356. kreće sa 80.000 ljudi... Sa mora mu prilazi mletačka flota..."): žeton vojske ide preko Vizantije, a gledalac ne zna ko ide, kuda i zašto. Plan:
+   - Dodati novu rečenicu u naraciju (ElevenLabs Adam), npr. "Put do Carigrada vodi pravo kroz vizantijsku Trakiju, a Vizantija više nema vojsku da ga zaustavi."
+   - Natpis na ekranu "POHOD NA CARIGRAD · 1356." i jasnu strelicu od Srbije preko Trakije do Carigrada, sa zastavom Srbije na žetonu.
+   - Posebna strelica mletačke flote sa mora (iz Jadrana preko Egejskog mora do Bosfora) sa zastavom Venecije, i natpis "MLETAČKA FLOTA".
+   - Carigrad jasno označen i istaknut dok se o njemu priča.
