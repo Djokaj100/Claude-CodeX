@@ -17,3 +17,8 @@ Radim tek kad kažeš "kreni".
    - Bivša Vizantija se "preliva" u crveno, polako, od Carigrada ka ostatku, da se vidi spajanje dve države.
    - Na mapi piše "CARSTVO SRBA I ROMEJA", a ne više "VIZANTIJA".
    - Dodati rečenicu u naraciju (ElevenLabs Adam), npr. "Srbija i Vizantija od tog dana su jedna država, sa prestonicom u Carigradu."
+
+5. **Kamera predugo stoji u mestu** (ceo video): gde kadar stoji više sekundi, a glas samo priča, dosadno je. Plan:
+   - Automatski naći sva mesta gde se kamera ne pomera duže od ~4 s.
+   - Tamo dodati život: polako približavanje/pomeranje kamere ka mestu o kome se priča, pulsiranje i isticanje oblasti koja se pominje, tačke i strelice za gradove i pokrete, male ikone (brod, mač, kruna, novčić), kartice sa slikama i brojkama kad se pominju (npr. "80.000 LJUDI").
+   - Cilj: nova promena na ekranu bar na svake 2–3 sekunde.
