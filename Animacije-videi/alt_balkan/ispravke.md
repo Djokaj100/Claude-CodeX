@@ -56,3 +56,12 @@ Radim tek kad kažeš "kreni".
    - Za Ameriku: prelaz na posebnu kartu sveta (Atlantik, Evropa, Karibi) jer naša mapa ne pokriva Ameriku; isprekidana putanja Kolumbovog broda 1492. i zatim putanja Vlaha Gučetića 1497. iz Dubrovnika preko Gibraltara do Kariba, sa ikonom broda koji plovi.
    - Na Karibima tačka "NOVA RAGUZA" i kartica "7 BRODOVA · 1497."; na kraju natpis "PREVLAKA SVETOG VLAHA".
    - Pre sledećeg dela kamera se vrati na Balkan.
+
+11. **Filmski pokreti kamere** (ceo video): dodati oštre, filmske pokrete kamere: brz zum sa blagim nagibom (rotacija 3–8°), "whip pan" (brzo prebacivanje sa zamućenjem) između mesta, nagli "snap" zum na grad ili bitku, lagano treskanje kamere na udarcima, nagib kamere u 3D (mapa kao da se gleda iskosa) na važnim trenucima (krunisanje, velike bitke). Zvuk "whoosh" uz svaki takav pokret.
+
+12. **Brži tempo** (ceo video, sada je sporo): 
+   - Glas malo brži (ElevenLabs speed sa 1.06 na oko 1.12–1.15) i kraće pauze između delova.
+   - Kraći kadrovi: promena na ekranu na svake 2–3 s (vezano za greške 5, 8, 9).
+   - Brži prelazi kamere i animacije (kartice i natpisi ulaze/izlaze brže).
+   - Muzika sa jačim ritmom.
+   - Napomena: video će i sa novim delovima (greške 3, 4, 6) trajati otprilike isto ili kraće, ali će biti mnogo gušći.
