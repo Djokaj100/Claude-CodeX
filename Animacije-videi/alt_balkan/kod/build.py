@@ -6,6 +6,18 @@ R0 = 20037508.342789244; PXD = 256 * 256 / 360
 def px(lon, lat):
     x = lon * R0 / 180; y = math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) * R0 / math.pi
     return ((x - Z8["W"]) / Z8["res"], (Z8["N"] - y) / Z8["res"])
+# stalni nazivi gradova (1 = uvek, 2 = kad je kamera bliže)
+GRL = [("CARIGRAD", 28.98, 41.01, 1), ("BEOGRAD", 20.46, 44.82, 1), ("BEČ", 16.37, 48.21, 1), ("BUDIM", 19.04, 47.50, 1), ("ATINA", 23.73, 37.98, 1),
+       ("SOLUN", 22.94, 40.64, 1), ("SOFIJA", 23.32, 42.70, 1), ("BUKUREŠT", 26.10, 44.43, 1), ("VENECIJA", 12.34, 45.44, 1), ("RIM", 12.50, 41.90, 1),
+       ("SARAJEVO", 18.41, 43.86, 1), ("ZAGREB", 15.98, 45.81, 1), ("SKOPLJE", 21.43, 42.00, 1), ("JEDRENE", 26.56, 41.68, 1),
+       ("ANKARA", 32.85, 39.93, 1), ("KRAKOV", 19.94, 50.06, 1), ("NAPULJ", 14.27, 40.85, 1),
+       ("NIŠ", 21.90, 43.32, 2), ("OHRID", 20.80, 41.12, 2), ("SKADAR", 19.51, 42.07, 2), ("CETINJE", 18.92, 42.39, 2), ("SPLIT", 16.44, 43.51, 2),
+       ("ZADAR", 15.23, 44.12, 2), ("TRNOVO", 25.62, 43.08, 2), ("VARNA", 27.91, 43.21, 2), ("SMEDEREVO", 20.93, 44.66, 2), ("PRIZREN", 20.74, 42.21, 2),
+       ("TEMIŠVAR", 21.23, 45.75, 2), ("JAŠI", 27.59, 47.16, 2), ("BURSA", 29.06, 40.18, 2), ("SMIRNA", 27.14, 38.42, 2), ("BRAŠOV", 25.60, 45.65, 2),
+       ("PEČUJ", 18.23, 46.07, 2), ("POŽUN", 17.11, 48.15, 2), ("TRST", 13.77, 45.65, 2), ("KRF", 19.92, 39.62, 2), ("RODOS", 28.22, 36.43, 2),
+       ("KANDIJA", 25.13, 35.34, 2), ("KOTOR", 18.77, 42.42, 2), ("NOVI SAD", 19.84, 45.25, 2), ("ODESA", 30.73, 46.48, 2), ("TRAPEZUNT", 39.72, 41.0, 2),
+       ("SIVAS", 37.02, 39.75, 2), ("KONJA", 32.48, 37.87, 2), ("KAFA", 35.38, 45.03, 2), ("AZOV", 39.42, 47.1, 2), ("ALEP", 37.16, 36.2, 2), ("SINOP", 35.15, 42.02, 2), ("ZETA", 0, 0, 0)][:-1]
+GR = [{"n": n, "x": round(px(lo, la)[0], 2), "y": round(px(lo, la)[1], 2), "t": t} for n, lo, la, t in GRL]
 def fy(d):  # datum -> decimalna godina
     d = datetime.date.fromisoformat(d); a = datetime.date(d.year, 1, 1); return d.year + (d - a).days / ((datetime.date(d.year + 1, 1, 1) - a).days)
 # ---------- delovi i reči ----------
@@ -20,17 +32,24 @@ def parse(src):
     return toks, marks
 segs = []; t = 0.0
 for i, x in enumerate(D["delovi"]):
-    k = x["id"]; toks, marks = parse(x["src"]); f = f"glas/{k}.wav"
-    if os.path.exists(f) and os.path.exists(f"glas/{k}.json"):
-        a, r = sf.read(f); n = len(a) / r; W = json.load(open(f"glas/{k}.json"))["words"]; est = False
+    k = x["id"]; toks, marks = parse(x["src"]); f = f"glas_b/{k}.wav"
+    if os.path.exists(f) and os.path.exists(f"glas_b/{k}.json"):
+        a, r = sf.read(f); n = len(a) / r; W = json.load(open(f"glas_b/{k}.json"))["words"]; est = False
     else:  # glas još nije snimljen: procena 0.42 s po reči
         W = [[j * 0.42, j * 0.42 + 0.36, w] for j, w in enumerate(toks)]; n = len(toks) * 0.42 + 0.2; est = True
     assert len(W) == len(toks), (k, len(W), len(toks))
-    pre = 0.3 if k == "hook" else 0.35; post = 3.8 if k == "outro" else 0.2
+    pre = 0.3 if k == "hook" else 0.12; post = 1.6 if k == "kraj" else 0.08
     s = {"key": k, "start": round(t, 3), "vo": round(t + pre, 3), "vo_dur": round(n, 3), "dur": round(pre + n + post, 3), "est": est, "toks": toks, "marks": marks,
          "w": [[round(t + pre + a, 3), round(t + pre + b, 3)] for a, b, _ in W]}
     segs.append(s); t += s["dur"]
 DUR = round(t, 3)
+# ---------- svetska mapa (z5 mozaik) ----------
+SV = json.load(open("data/sat/svet.json")); WPD = 256 * 32 / 360
+SVD = [{"f": q["f"], "x": round((q["W"] - SV["W"]) / SV["res"], 2), "y": round((SV["N"] - q["N"]) / SV["res"], 2), "w": round(q["w"] * q["res"] / SV["res"], 2), "h": round(q["h"] * q["res"] / SV["res"], 2)} for q in json.load(open("data/sat/svet_d.json"))]
+def wpx(lon, lat):
+    y = math.log(math.tan(math.pi / 4 + math.radians(lat) / 2)) * R0 / math.pi; return (round((lon * R0 / 180 - SV["W"]) / SV["res"], 1), round((SV["N"] - y) / SV["res"], 1))
+WLL = lambda v: [list(wpx(*map(float, q.split(",")))) for q in v.split(";")]
+NPS, LBS, WOS, WCK, WAS, WMS, WLS, WRS, WGS = [], [], [], [], [], [], [], [], []
 # ---------- sidra brojača, kamera, kartice, tačke ----------
 ANC, CAMK, CARDS, MKS, EVG, POPS, OVR, HLS, ARS, ALLM, FOTS, RIV, SHK, BLS, BRK, FEND, TKS = [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []
 for s in segs:
@@ -48,7 +67,16 @@ for s in segs:
         elif typ == "E": d_, k_ = val.split("|"); EVG.append({"t": tw, "d": d_, "k": k_.split(",")})
         elif typ == "P": POPS.append({"t": tw, "k": val.split(",")})
         elif typ == "O": v = val.split(","); x, y = px(float(v[0]), float(v[1])); OVR.append([tw, x, y, float(v[2]) if len(v) > 2 else 2.0, v[3] if len(v) > 3 else "", float(v[4]) if len(v) > 4 else 0.0, v[5] if len(v) > 5 else "", v[6] if len(v) > 6 else ""])
-        elif typ == "R": nm_, p_ = val.split("|"); RIV.append({"t": tw, "n": nm_, "p": [[round(a, 1), round(b, 1)] for a, b in LL(p_)]})
+        elif typ == "R": v = val.split("|"); RIV.append({"t": tw, "n": v[0], "p": [[round(a, 1), round(b, 1)] for a, b in LL(v[1])], **({"L": float(v[2])} if len(v) > 2 else {})})
+        elif typ == "N": v = (val.split("|") + ["", "", ""])[:4]; NPS.append({"t": tw, "v": v[0], "l": v[1], "i": v[2], "m": v[3]})
+        elif typ == "L": lo, la, tx = val.split(",", 2); x, y = px(float(lo), float(la)); LBS.append({"t": tw, "x": round(x, 1), "y": round(y, 1), "n": tx})
+        elif typ == "WO": WOS.append((tw, val == "1"))
+        elif typ == "WK": lo, la, w = map(float, val.split(",")); WCK.append([tw, *wpx(lo, la), round(w * WPD, 1)])
+        elif typ == "WA": WAS.append({"t": tw, "k": val})
+        elif typ == "WM": lo, la, nm_, fl_ = val.split(","); WMS.append({"t": tw, "p": list(wpx(float(lo), float(la))), "n": nm_, "fl": fl_})
+        elif typ == "WL": lo, la, tx = val.split(",", 2); WLS.append({"t": tw, "p": list(wpx(float(lo), float(la))), "n": tx})
+        elif typ == "WR": k_, c_, fl_, p_, d_, lab_ = val.split("|"); WRS.append({"t": tw, "k": k_, "c": c_, "fl": fl_, "p": WLL(p_), "L": float(d_), "lab": lab_})
+        elif typ == "WG": n_, p_ = val.split("|"); WGS.append({"t": tw, "n": n_.split(","), "p": WLL(p_)})
         elif typ == "Z": SHK.append({"t": tw, "d": float(val or 0.8)})
         elif typ == "X": x, y = px(*map(float, val.split(","))); BLS.append({"t": tw, "x": round(x, 1), "y": round(y, 1)})
         elif typ == "B": BRK.append(tw)
@@ -102,6 +130,7 @@ if ANC[0][0] > 0: ANC.insert(0, [0, ANC[0][1], 0, 0])
 for r_ in RIV:
     for s in segs:
         for i_, (a, b) in enumerate(s["w"]):
+            if "L" in r_: r_["e"] = round(r_["t"] + r_["L"], 3); break
             if a >= r_["t"] - 0.01 and s["toks"][i_].endswith((".", "!", "?")): r_["e"] = round(max(b + 0.6, r_["t"] + 2.6), 3); break
         if r_["e"]: break
 def god(t):
@@ -116,7 +145,7 @@ def god(t):
 def push(t0, t1, p):
     L_ = t1 - t0; F = [(m["x"], m["y"]) for m in MKS if t0 - 0.3 <= m["a"] <= t1] + [(b["x"], b["y"]) for b in BLS if t0 <= b["t"] <= t1] + [tuple(o[1:3]) for o in OVR if t0 - 0.3 <= o[0] <= t1] + [tuple(q) for a_ in TKS + ARS if t0 - 1.5 <= a_["t"] <= t1 for q in a_["p"]]
     FA = list(F); F = [f for f in F if abs(f[0] - p[0]) < p[2] * 0.45 and abs(f[1] - p[1]) < p[2] * 0.27]
-    z = 0.95 if L_ < 3.5 else (0.88 if L_ < 7 else 0.82); k = 0.0 if L_ < 3.5 else 0.3
+    z = 0.92 if L_ < 3.5 else (0.84 if L_ < 7 else 0.76); k = 0.0 if L_ < 3.5 else 0.3
     fx, fy_ = (sum(f[0] for f in F) / len(F), sum(f[1] for f in F) / len(F)) if F else (p[0], p[1])
     if FA:  # sve važne tačke moraju ostati u kadru
         nx_, ny_ = p[0] + (fx - p[0]) * k, p[1] + (fy_ - p[1]) * k
@@ -130,16 +159,24 @@ def hold(t0, t1, p):
     h = p[2] * 9 / 16; zi = 0.74; zo = min(25 * PXD / p[2], 1.1)
     return [[round(t0 + 0.24 * L_, 3), p[0], p[1] - 0.17 * h, p[2] * zi], [round(t0 + 0.68 * L_, 3), p[0], p[1] + 0.17 * h, p[2] * zi], [p[0], p[1], p[2] * zo]]
 # kamera: pokret kreće 0.3 s pre reči i traje do 2 s (kraće ako sledeći dolazi ranije)
-CAMK.sort(key=lambda c: c[0]); CAM = [[0] + CAMK[0][1:]]
+CAMK.sort(key=lambda c: c[0]); CAM = [[0] + CAMK[0][1:]]; WHIP = []
 for i, c in enumerate(CAMK):
-    nxt = CAMK[i + 1][0] if i + 1 < len(CAMK) else DUR; a = max(CAM[-1][0] + 0.05, c[0] - 0.25); p = CAM[-1][1:]; dist = math.hypot(c[1] - p[0], c[2] - p[1])
-    b = min(a + (1.6 if dist > 0.9 * max(p[2], c[3]) else 1.2), nxt - 0.3); b = max(b, a + 0.5)
+    nxt = CAMK[i + 1][0] if i + 1 < len(CAMK) else DUR; a = max(CAM[-1][0] + 0.05, c[0] - 0.2); p = CAM[-1][1:]; dist = math.hypot(c[1] - p[0], c[2] - p[1])
+    far = dist > 0.9 * max(p[2], c[3]); zr = max(p[2], c[3]) / min(p[2], c[3])
+    b = min(a + (0.8 if far else (0.9 if zr > 2.2 else 1.05)), nxt - 0.25); b = max(b, a + 0.45)
     if a - CAM[-1][0] > 2.5: kk = hold(CAM[-1][0], a, p); CAM.extend(kk[:-1]); p = kk[-1]
     CAM.append([round(a, 3)] + p)
-    if dist > 0.9 * max(p[2], c[3]) and b - a > 1.0:  # dug skok: odzumiraj na pola puta
-        CAM.append([round((a + b) / 2, 3), (p[0] + c[1]) / 2, (p[1] + c[2]) / 2, min(25 * PXD, max(p[2], c[3], dist * 1.15))])
+    if dist > 2.6 * max(p[2], c[3]) and b - a > 0.7:  # vrlo dug skok: blago odzumiraj na pola puta
+        CAM.append([round((a + b) / 2, 3), (p[0] + c[1]) / 2, (p[1] + c[2]) / 2, min(25 * PXD, max(p[2], c[3], dist * 0.8))])
+    if far or zr > 2.2: WHIP.append([round(a, 3), round(b - a, 3)])
     CAM.append([round(b, 3)] + c[1:])
 if DUR - CAM[-1][0] > 2.5: kk = hold(CAM[-1][0], DUR, CAM[-1][1:]); CAM.extend(kk[:-1]); CAM.append([DUR] + kk[-1])
+# kamera nikad ne sme da pokaže ivicu mape
+CB = [round(px(7.5, 50.3)[0], 1), round(px(7.5, 50.3)[1], 1), round(px(41.75, 33.65)[0], 1), round(px(41.75, 33.65)[1], 1)]
+def clampc(x, y, w):
+    w = min(w, CB[2] - CB[0], (CB[3] - CB[1]) * 16 / 9); h = w * 9 / 16
+    return [round(min(max(x, CB[0] + w / 2), CB[2] - w / 2), 2), round(min(max(y, CB[1] + h / 2), CB[3] - h / 2), 2), round(w, 2)]
+CAM = [[k[0]] + clampc(*k[1:]) for k in CAM]
 for e_ in EVG: e_["e"] = next((p["t"] for p in POPS if p["t"] > e_["t"]), e_["t"] + 4)
 for p in POPS: p["e"] = nxtm(p["t"])
 for m in MKS:
@@ -172,6 +209,82 @@ for a_ in ARS: chk("A " + a_["c"] + " " + str(a_["p"][-1]), [tuple(a_["p"][0]), 
 for r_ in RIV: chk("R " + r_["n"], [tuple(p) for p in r_["p"]], r_["t"] + 0.5, r_["e"] - 0.3)
 for b_ in BLS: chk("X", [(b_["x"], b_["y"])], b_["t"], b_["t"] + 0.5)
 open("provera/zona.txt", "w").write("\n".join(map(str, LOS)) + "\n"); print("zona titlova / ivica:", len(LOS))
+
+# ---------- svetska mapa: prozori, kamera, stavke ----------
+WOS.sort(); WIN = []
+for t_, on in WOS:
+    if on: WIN.append([t_, None])
+    elif WIN and WIN[-1][1] is None: WIN[-1][1] = t_
+WIN = [[round(a, 3), round(b if b is not None else DUR, 3)] for a, b in WIN]
+def winof(t_): return next((w for w in WIN if w[0] - 0.05 <= t_ <= w[1]), None)
+WCAM = []
+for w in WIN:
+    ks = sorted([k for k in WCK if w[0] - 0.05 <= k[0] <= w[1]])
+    if not ks: continue
+    WCAM.append([round(w[0] - 0.8, 3)] + ks[0][1:]); WCAM.append([round(w[0], 3)] + ks[0][1:])
+    for k in ks[1:]:
+        a = max(WCAM[-1][0] + 0.05, k[0] - 0.2); WCAM.append([round(a, 3)] + WCAM[-1][1:]); WCAM.append([round(min(a + 1.25, w[1]), 3)] + k[1:])
+    WCAM.append([round(w[1] + 0.8, 3)] + WCAM[-1][1:])
+from shapely.geometry import shape as _shp, Polygon as _Pg, Point as _Pt, box as _bx
+from shapely.ops import unary_union as _uu
+_NE = json.load(open("/root/Animacije-videi/granice/izvori/ne/land.geojson"))
+_WL = _uu([_shp(f["geometry"]).buffer(0) for f in _NE["features"] if _shp(f["geometry"]).intersects(_bx(-110, -10, 85, 65))]).buffer(0)
+WAD = {"timur": ([(44.5, 41.5), (48, 43.2), (52, 45.5), (58, 46), (66, 45), (72, 43.5), (76, 39.5), (74, 35), (71, 31), (66, 28), (61, 25.5), (57, 26), (53, 27.5), (49, 30), (46, 32.5), (42.5, 35.5), (39.5, 37.5), (38.8, 39.6), (40.5, 41.2)], "tim", "TIMUROVO CARSTVO"),
+       "osm": ([(26.2, 41.2), (29.5, 41.2), (31.5, 41.3), (33.6, 41.9), (34.3, 40.2), (33.8, 38.3), (32.5, 37.2), (29.5, 36.6), (27.4, 37.0), (26.3, 38.5), (26.1, 39.9)], "tr", "OSMANLIJE"),
+       "raguza": ([(-59.55 + 0.42 * math.cos(a_ / 20 * 6.283), 13.15 + 0.42 * math.sin(a_ / 20 * 6.283)) for a_ in range(20)], "du", ""),
+       "spanija": ([(-82, 23.2), (-74, 20.5), (-68, 18.5), (-64, 18.2), (-61.5, 11), (-63, 10.6), (-70, 12), (-75, 10.5), (-77.5, 8.5), (-80, 8), (-83, 9.5), (-86, 13), (-91, 14), (-96, 16), (-105, 20), (-106, 24), (-101, 27), (-97, 26), (-97.5, 22), (-95, 19), (-91, 19), (-90, 21.5), (-87, 21.5), (-84.5, 22)], "es", "ŠPANSKI"),
+       "engleska": ([(-81, 31), (-79, 33.5), (-76, 35), (-75.5, 37.5), (-74, 40), (-71, 41.3), (-70, 43.5), (-67, 44.8), (-69, 46), (-72, 45.5), (-75, 44), (-78, 42), (-80, 39), (-82, 35), (-83, 32)], "en", "ENGLESKI")}
+def wrings(g):
+    out = []
+    for q in getattr(g, "geoms", [g]):
+        if q.geom_type != "Polygon" or q.area < 0.02: continue
+        out.append([list(wpx(a, b)) for a, b in q.exterior.coords])
+    return out
+WA2 = []
+for a_ in WAS:
+    pts, fl_, lab_ = WAD[a_["k"]]; P_ = _Pg(pts).buffer(0); g_ = P_ if a_["k"] == "raguza" else P_.intersection(_WL).buffer(0)
+    bx = g_.bounds; c_ = {"timur": _Pt(60, 37), "spanija": _Pt(-99.5, 21.5), "engleska": _Pt(-77.5, 39.5), "osm": _Pt(30.2, 39.2)}.get(a_["k"]) or g_.representative_point()
+    WA2.append({"t": a_["t"], "R": wrings(g_), "fl": fl_, "lab": lab_, "c": list(wpx(c_.x, c_.y)), "b": [*wpx(bx[0], bx[3]), *wpx(bx[2], bx[1])], "o": list(wpx(*pts[0]))})
+for L_ in (WA2, WMS, WLS, WRS, WGS):
+    for x in L_: w = winof(x["t"]); x["e"] = w[1] if w else x["t"] + 4
+# ---------- natpisi na mapi ([[L:]]): traju do sledećeg pomeranja kamere, 2.5–4.5 s ----------
+for l_ in LBS:
+    nk = next((c[0] for c in CAMK if c[0] > l_["t"] + 0.3), DUR); l_["e"] = round(max(l_["t"] + 2.5, min(l_["t"] + 4.5, nk - 0.1)), 3)
+# ---------- paneli sa brojevima: strana bez slike ----------
+def fmtn(v): return f"{v:,}".replace(",", ".")
+for i, n_ in enumerate(NPS):
+    nx = NPS[i + 1]["t"] if i + 1 < len(NPS) else 1e9; n_["e"] = round(min(n_["t"] + 3.6, nx - 0.2), 3)
+    occ_ = set("L" if "L" in f["m"] else "R" for f in FOTS if "B" not in f["m"] and f["t"] - 0.3 < n_["e"] and f["e"] > n_["t"] - 0.3)
+    n_["side"] = "R" if "R" not in occ_ else ("L" if "L" not in occ_ else "C")
+# ---------- automatsko isticanje država i gradova koje narator pominje ----------
+import unicodedata
+def fold(t_): return "".join(ch for ch in unicodedata.normalize("NFD", t_) if unicodedata.category(ch) != "Mn").upper().replace("Đ", "DJ")
+LBF = {}
+for o in G["F"]:
+    if o["fk"] and o["gl"] and " " not in o["gl"].strip() and len(o["gl"]) >= 5: LBF.setdefault(fold(o["gl"])[:5], o["fk"])
+HT = sorted(h["t"] for h in HLS); last_ = -9
+for s in segs:
+    for i_, tk in enumerate(s["toks"]):
+        w_ = re.sub(r"[^\w]", "", tk)
+        if not w_ or not w_[0].isupper(): continue
+        f_ = LBF.get(fold(w_)[:5]) if len(w_) >= 5 else None; t_ = s["w"][i_][0]
+        if f_ and t_ - last_ > 2.5 and all(abs(t_ - h) > 3 for h in HT): HLS.append({"t": round(t_, 3), "k": f_, "c": "#ffffff"}); last_ = t_
+for c in GR:
+    N_ = fold(c["n"].split()[0]); c["pu"] = []
+    for s in segs:
+        for i_, tk in enumerate(s["toks"]):
+            w_ = re.sub(r"[^\w]", "", tk)
+            if not w_ or not w_[0].isupper(): continue
+            F_ = fold(w_)
+            ok = (F_ == N_ or (F_.startswith(N_) and len(F_) <= len(N_) + 2)) if len(N_) <= 4 else (F_[:len(N_) - 1] == N_[:len(N_) - 1] and len(F_) <= len(N_) + 3)
+            if ok and not winof(s["w"][i_][0]): c["pu"].append(round(s["w"][i_][0], 3))
+# ---------- filmski efekti kamere: nagib (dutch) na brzim skokovima, 3D nagib na bitkama i velikim karticama ----------
+CFX = []
+for j_, (a_, d_) in enumerate(WHIP): CFX.append({"t": a_, "d": d_, "rz": 3.2 if j_ % 2 else -3.2, "rx": 0})
+for z in SHK: CFX.append({"t": round(z["t"] - 0.25, 3), "d": 2.2, "rz": 0, "rx": 13})
+for c in CARDS:
+    if c["big"]: CFX.append({"t": round(c["t"] - 0.15, 3), "d": 2.6, "rz": 0, "rx": 10})
+CFX.sort(key=lambda q: q["t"])
 # ---------- vremenska linija: važni događaji ----------
 MSL = [("1356-04-24", "CARIGRAD"), ("1402-07-28", "ANKARA"), ("1494-09-01", "BEOGRAD"), ("1508-06-01", "MOST"), ("1571-10-07", "LEPANT"), ("1700-06-01", "CRNO MORE"), ("1810-03-01", "MORAVA"), ("1856-05-01", "EKSPRES"), ("2026-01-01", "UNIJA")]
 MS = []
@@ -245,11 +358,11 @@ while _k < len(EVS) - 1:
     if EVS[_k + 1]["t"] - EVS[_k]["t"] < 0.2: EVS[_k + 1]["t"] = EVS[_k]["t"]; del EVS[_k]; del STATES[_k]
     else: _k += 1
 for o in OVR:  # razlivanje počinje od stanja koje sledi u narednih 0.35 s
-    if o[4] not in ("l", "f"): continue
+    if o[4] not in ("l", "f", "c"): continue
     k0 = next((n for n, ev in enumerate(EVS) if o[0] - 0.25 <= ev["t"] <= o[0] + 4), None)
     while k0 is not None and k0 + 1 < len(EVS) and EVS[k0 + 1]["t"] - EVS[k0]["t"] < 0.35: EVS[k0 + 1]["t"] = EVS[k0]["t"]; del EVS[k0]; del STATES[k0]
 for o in OVR:  # prelazi unutar razlivanja čekaju njegov kraj i spajaju se u jedan
-    if o[4] not in ("l", "f"): continue
+    if o[4] not in ("l", "f", "c"): continue
     k0 = next((n for n, ev in enumerate(EVS) if o[0] - 0.25 <= ev["t"] <= o[0] + 4), None)
     if k0 is None: continue
     end = EVS[k0]["t"] + o[3]; ins = [n for n in range(k0 + 1, len(EVS)) if EVS[n]["t"] < end + 0.1]
@@ -258,7 +371,7 @@ for o in OVR:  # prelazi unutar razlivanja čekaju njegov kraj i spajaju se u je
         for n in ins[::-1]: del EVS[n]; del STATES[n]
 _k = 1
 while _k < len(EVS) - 1:
-    if EVS[_k + 1]["t"] - EVS[_k]["t"] < 0.2 and not any(o[4] in ("l", "f") and o[0] - 0.25 <= EVS[_k]["t"] <= o[0] + 4 for o in OVR): EVS[_k + 1]["t"] = EVS[_k]["t"]; del EVS[_k]; del STATES[_k]
+    if EVS[_k + 1]["t"] - EVS[_k]["t"] < 0.2 and not any(o[4] in ("l", "f", "c") and o[0] - 0.25 <= EVS[_k]["t"] <= o[0] + 4 for o in OVR): EVS[_k + 1]["t"] = EVS[_k]["t"]; del EVS[_k]; del STATES[_k]
     else: _k += 1
 SG = [groups(s) for s in STATES]
 import numpy as np
@@ -309,6 +422,7 @@ for n, ev in enumerate(EVS):
     if ov: used_ovr.add(id(ov))
     TH = 400
     lq = bool(ov and ov[4] in ("l", "f"))
+    if ov and ov[4] == "c" and (gains or losses): ev.update({"m": "c", "D": round(ov[3], 3)}); continue
     if ov and ov[4] in ("s", "g") and (gains or losses):
         mode = ov[4]; allq = gains + losses; _, mk_, mg = max(allq, key=lambda q: q[0]); reg = unary_union([q[2] for q in allq if q[0] > TH / 4]); base = None
     elif gains and max(gains)[0] > TH: mode = "g"; _, mk_, mg = max(gains, key=lambda q: q[0]); reg = unary_union([q[2] for q in gains if q[0] > TH / 4]); base = old.get(mk_)
@@ -344,7 +458,7 @@ for k in range(N):
     if not a and REPI and REPI[-1][1] is None: REPI[-1][1] = k / FPS
 if REPI and REPI[-1][1] is None: REPI[-1][1] = DUR
 json.dump({"EVS": [[e["t"], e["D"], e["m"]] for e in EVS if e["m"] != "i"], "POPS": POPS, "ARS": [[a_["t"]] for a_ in ARS], "FOT": [[f["t"], 1 if "B" in f["m"] else 0] for f in FOTS], "SHK": SHK, "BLS": [[b["t"]] for b in BLS], "TKS": [[a_["t"], len(a_["p"])] for a_ in TKS], "BRK": [[a_["e"] - 0.55] for a_ in ARS if a_["br"]], "SW": [[a_["t"] + 1.0] for a_ in ARS if a_["sw"]], "KN": [[a_["t"]] for a_ in ARS if a_["kn"]], "RIV": [[r_["t"]] for r_ in RIV], "HLS": [[h["t"]] for h in HLS], "GH": [[x["t"], x["e"]] for x in GH], "DUR": DUR, "segs": [{k: v for k, v in s.items() if k not in ("toks", "marks")} for s in segs], "CARDS": CARDS, "ANC": ANC,
-           "MS": [[m["t"]] for m in MS], "YEARS": [[round(k / FPS, 3), int(GY[k])] for k in range(1, N) if int(GY[k]) != int(GY[k - 1])]}, open("vreme.json", "w"))
+           "MS": [[m["t"]] for m in MS], "WH": WHIP, "NP": [[n_["t"], n_["m"]] for n_ in NPS], "WIN": WIN, "WR": [[x["t"], x["k"]] for x in WRS], "LB": [[l_["t"]] for l_ in LBS], "WA": [[x["t"]] for x in WA2], "WM": [[x["t"]] for x in WMS], "CFX": CFX, "YEARS": [[round(k / FPS, 3), int(GY[k])] for k in range(1, N) if int(GY[k]) != int(GY[k - 1])]}, open("vreme.json", "w"))
 # ---------- natpisi (titlovi) ----------
 CAPS = []
 for s in segs:
@@ -388,9 +502,15 @@ def page(pi, T0, T1):
     ids = set(i for st in PS.values() for g in st for i in g["m"]) | set(i for x in GHp for g in x["g"] for i in g["m"])
     FF = [{k: o[k] for k in ("id", "lvl", "L", "R", "p")} for o in REC if o["id"] in ids]
     FLK = sorted(set(g["f"] for st in PS.values() for g in st if g["f"] != "de") | set(g["f"] for x in GHp for g in x["g"]) | set(a_["sh"] for a_ in ARS if a_["sh"]) | set("tok_" + k_ for e_ in PE for k_ in (e_.get("fk"), e_.get("fd")) if k_) | set("tok_" + a_["k"] for a_ in TKS if a_["t"] < T1 + 0.5 and a_["e"] > T0 - 0.5))
+    WINp = [w for w in WIN if inw(w[0] - 1, w[1] + 1)]
+    Wp = {k_: [x for x in L_ if inw(x["t"], x["e"] + 1)] for k_, L_ in (("WA", WA2), ("WM", WMS), ("WL", WLS), ("WR", WRS), ("WG", WGS))} if WINp else {}
+    if WINp:
+        FLK = sorted(set(FLK) | set(x["fl"] for k_ in ("WA", "WM", "WR") for x in Wp[k_] if x["fl"]) | set("tok_" + x["fl"] for x in Wp["WR"] if x["k"] == "army" and x["fl"]))
+        for f_ in ["svet.jpg"] + [q["f"] for q in SVD]:
+            if not os.path.exists(f"{d}/assets/sat/{f_}"): os.link(f"data/sat/{f_}", f"{d}/assets/sat/{f_}")
     os.makedirs(f"{d}/assets/fl", exist_ok=True)
     for k_ in FLK:
-        if not os.path.exists(f"{d}/assets/fl/{k_}.png"): shutil.copy(f"data/fl/{k_}.png", f"{d}/assets/fl/{k_}.png")
+        shutil.copy(f"data/fl/{k_}.png", f"{d}/assets/fl/{k_}.png")
     shutil.copy("data/sat/maska.png", f"{d}/assets/sat/maska.png")
     os.makedirs(f"{d}/assets/pl", exist_ok=True)
     for e_ in PE:
@@ -409,8 +529,25 @@ def page(pi, T0, T1):
         nx = next((q["t"] for q in CARDS[i + 1:]), DUR); b = min(c["t"] + (3.8 if c["big"] else 3.0), nx - 0.15)
         if b <= T0 + 0.05 or c["t"] >= T1: continue
         H_.append(f'<div class="kt{" big" if c["big"] else ""}{" t" if c.get("top") else ""}" id="k{i}"><div>{html.escape(c["a"])}<small>{html.escape(c["b"])}</small></div></div>')
-        JS.append(f'tl.fromTo("#k{i}",{{opacity:0,x:{0 if c["big"] or c.get("top") else -70},y:{-40 if c.get("top") else 0},scale:{1.25 if c["big"] else 1}}},{{opacity:1,x:0,y:0,scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{L(c["t"] - 0.05)}); tl.to("#k{i}",{{opacity:0,x:{0 if c["big"] or c.get("top") else -50},duration:0.22}},{L(b)});')
+        JS.append(f'tl.fromTo("#k{i}",{{opacity:0,x:{0 if c["big"] or c.get("top") else -70},y:{-40 if c.get("top") else 0},scale:{1.25 if c["big"] else 1}}},{{opacity:1,x:0,y:0,scale:1,duration:0.22,ease:"back.out(2)",immediateRender:false}},{L(c["t"] - 0.05)}); tl.to("#k{i}",{{opacity:0,x:{0 if c["big"] or c.get("top") else -50},duration:0.22}},{L(b)});')
         if c["big"]: JS.append(f'tl.fromTo("#blic",{{opacity:0.1}},{{opacity:0,duration:0.3,immediateRender:false}},{L(c["t"] - 0.05)});')
+    for i, n_ in enumerate(NPS):
+        if not inw(n_["t"] - 0.3, n_["e"] + 0.4): continue
+        v_, m_, sd = n_["v"], n_["m"], n_["side"]; a_, b_ = (map(int, v_.split("/")) if "/" in v_ else (int(v_), None)); big_ = a_ >= 1_000_000; dv = a_ // 1_000_000 if big_ else a_
+        inner = ""
+        if m_ == "bar": inner = f'<div class="nb"><i id="nb{i}"></i></div><div class="ns">{fmtn(a_)} / {fmtn(b_)}</div><div class="ns2">{html.escape(n_["i"])}</div>'
+        elif m_ == "god": y1, y2 = [q.strip() for q in n_["i"].split("–")]; inner = f'<div class="nb gd"><i id="nb{i}"></i></div><div class="ny"><em>{y1}</em><em>{y2}</em></div>'
+        elif m_ == "plain": inner = f'<div class="ns">{html.escape(n_["i"])}</div>'
+        else:
+            cnt = max(1, min(40, round(a_ / float(m_ or 1)))); inner = '<div class="ni">' + "".join(f'<span class="ic">{n_["i"]}</span>' for _ in range(cnt)) + '</div>'
+            if float(m_ or 1) > 1: inner += f'<div class="ns">1 {n_["i"]} = {fmtn(int(float(m_)))}</div>'
+        H_.append(f'<div class="np {sd}" id="n{i}"><div class="nv"><b id="nv{i}">0</b>{"<u>MILIONA</u>" if big_ else ""}</div><div class="nl">{html.escape(n_["l"])}</div>{inner}</div>')
+        dx = 80 if sd == "R" else (-80 if sd == "L" else 0)
+        JS.append(f'tl.fromTo("#n{i}",{{opacity:0,x:{dx},scale:0.88}},{{opacity:1,x:0,scale:1,duration:0.3,ease:"back.out(2)",immediateRender:false}},{L(n_["t"] - 0.12)});')
+        JS.append(f'(function(){{const o={{v:0}},el=document.getElementById("nv{i}");tl.fromTo(o,{{v:0}},{{v:{dv},duration:1.0,ease:"power2.out",immediateRender:false,onUpdate:function(){{el.textContent=fmt(Math.round(o.v));}}}},{L(n_["t"])});}})();')
+        if m_ in ("bar", "god"): JS.append(f'tl.fromTo("#nb{i}",{{scaleX:0}},{{scaleX:{(a_ / b_) if m_ == "bar" else 1:.4f},duration:{1.0 if m_ == "bar" else 2.2},ease:"power2.out",immediateRender:false}},{L(n_["t"] + 0.1)});')
+        elif m_ != "plain": JS.append(f'tl.fromTo("#n{i} .ic",{{scale:0,opacity:0}},{{scale:1,opacity:1,duration:0.16,stagger:{{amount:0.9}},ease:"back.out(3)",immediateRender:false}},{L(n_["t"] + 0.08)});')
+        JS.append(f'tl.to("#n{i}",{{opacity:0,x:{int(dx * 0.7)},duration:0.24}},{L(n_["e"])});')
     for x in SHK:
         if inw(x["t"], x["t"] + 0.5): JS.append(f'tl.fromTo("#blic",{{opacity:0.14}},{{opacity:0,duration:0.35,immediateRender:false}},{L(x["t"])});')
     os.makedirs(f"{d}/assets/ph", exist_ok=True); H_.append('<div id="dim"></div>')
@@ -423,9 +560,9 @@ def page(pi, T0, T1):
         H_.append(f'<div class="{cls}" id="f{i}"><i class="pin"></i><div class="im"><img src="assets/ph/{fn_}" /></div><div class="t">{html.escape(f["a"])}</div><div class="s">{html.escape(f["b"])}</div></div>')
         if big:
             JS.append(f'tl.fromTo("#dim",{{opacity:0}},{{opacity:1,duration:0.35,immediateRender:false}},{L(f["t"] - 0.15)}); tl.to("#dim",{{opacity:0,duration:0.35}},{L(f["e"] - 0.3)});')
-            JS.append(f'tl.fromTo("#f{i}",{{opacity:0,scale:0.55,rotation:-4}},{{opacity:1,scale:1,rotation:0,duration:0.5,ease:"power3.out",immediateRender:false}},{L(f["t"] - 0.15)}); tl.to("#f{i}",{{opacity:0,scale:1.12,duration:0.35,ease:"power2.in"}},{L(f["e"] - 0.3)});')
+            JS.append(f'tl.fromTo("#f{i}",{{opacity:0,scale:0.55,rotation:-4}},{{opacity:1,scale:1,rotation:0,duration:0.4,ease:"power3.out",immediateRender:false}},{L(f["t"] - 0.15)}); tl.to("#f{i}",{{opacity:0,scale:1.12,duration:0.35,ease:"power2.in"}},{L(f["e"] - 0.3)});')
         else:
-            JS.append(f'tl.fromTo("#f{i}",{{opacity:0,y:-90,rotation:{rot - 9},scale:1.18}},{{opacity:1,y:0,rotation:{rot},scale:1,duration:0.5,ease:"back.out(1.7)",immediateRender:false}},{L(f["t"] - 0.2)}); tl.to("#f{i}",{{opacity:0,x:{-160 if lft else 160},rotation:{rot + (-7 if lft else 7)},duration:0.35,ease:"power2.in"}},{L(f["e"] - 0.35)});')
+            JS.append(f'tl.fromTo("#f{i}",{{opacity:0,y:-90,rotation:{rot - 9},scale:1.18}},{{opacity:1,y:0,rotation:{rot},scale:1,duration:0.36,ease:"back.out(1.7)",immediateRender:false}},{L(f["t"] - 0.2)}); tl.to("#f{i}",{{opacity:0,x:{-160 if lft else 160},rotation:{rot + (-7 if lft else 7)},duration:0.35,ease:"power2.in"}},{L(f["e"] - 0.35)});')
         JS.append(f'tl.fromTo("#f{i} img",{{scale:1.0,xPercent:0}},{{scale:1.14,xPercent:{2 if i % 2 else -2},duration:{f["e"] - f["t"] + 0.2:.2f},ease:"none",immediateRender:false}},{L(f["t"] - 0.2)});')
     for ci, (a, e, ws, wt) in enumerate(CAPS):
         if not inw(a, e): continue
@@ -448,8 +585,11 @@ def page(pi, T0, T1):
     if pi == len(PAGES) - 1 and tg: BK.append({"a": tk, "b": tg - 0.05, "r": [960 - 520, 290, 960 + 520, 530]})
     for (a, e, ws, wt) in CAPS:
         w_ = len(" ".join(ws)) * 64 * 0.68 + 40; BK.append({"a": a - 0.05, "b": e + 0.1, "r": [960 - w_ / 2, 765, 960 + w_ / 2, 855]})
+    for n_ in NPS:
+        BK.append({"a": n_["t"] - 0.12, "b": n_["e"] + 0.25, "r": {"R": [1460, 250, 1890, 660], "L": [30, 260, 460, 670], "C": [740, 420, 1180, 750]}[n_["side"]]})
     BK = [q for q in BK if inw(q["a"], q["b"])]
-    data = {"BK": BK, "T0": T0, "F": FF, "REP": [o for o in G["REP"] if o in IDX], "REPI": REPI, "ANC": ANC, "CAM": CAM, "MK": [m for m in MKS if inw(m["a"], m["b"])], "T8": T8, "T9": T9,
+    data = {"CB": CB, "CFX": [x for x in CFX if inw(x["t"], x["t"] + x["d"] + 1.5)], "LBS": [l_ for l_ in LBS if inw(l_["t"], l_["e"] + 0.5)], "WIN": WINp, "WCAM": WCAM if WINp else [], **Wp, "SVW": [SV["w"], SV["h"]], "SVD": SVD if WINp else [],
+            "GR": GR, "BK": BK, "T0": T0, "F": FF, "REP": [o for o in G["REP"] if o in IDX], "REPI": REPI, "ANC": ANC, "CAM": CAM, "MK": [m for m in MKS if inw(m["a"], m["b"])], "T8": T8, "T9": T9,
             "EV": PE, "ST": PS, "FL": FLK, "GH": GHp, "POP": [p for p in POPS if inw(p["t"], p["e"] + 1)], "HL": [h for h in HLS if inw(h["t"], h["t"] + 1.8)],
             "AR": [a_ for a_ in ARS if inw(a_["t"], a_["e"] + 0.6)], "RV": [r_ for r_ in RIV if inw(r_["t"], r_["e"] + 0.8)], "SH": [x for x in SHK if inw(x["t"], x["t"] + x["d"] + 0.6)],
             "BL": [b for b in BLS if inw(b["t"], b["t"] + 1.6)], "TK": [a_ for a_ in TKS if inw(a_["t"], a_["e"] + 0.5)], "RD": RD, "MW": Z8["w"], "MH": Z8["h"]}
@@ -471,6 +611,7 @@ window.__hf.buildReady["mapa"] = new Promise(function (res, rej) {{ window.__map
 <script>
 const tl = gsap.timeline({{ paused: true }});
 tl.to({{v:0}},{{v:1,duration:{DL},ease:"none",onUpdate:function(){{window.__draw&&window.__draw(tl.time());}}}},0);
+function fmt(v){{return String(v).replace(/\B(?=(\d{{3}})+(?!\d))/g,".");}}
 function cap(i,a,e,ws){{ tl.fromTo("#c"+i,{{opacity:0,y:14}},{{opacity:1,y:0,duration:0.16,immediateRender:false}},a); tl.to("#c"+i,{{opacity:0,duration:0.14}},e);
   ws.forEach((w,j)=>{{ tl.set("#w"+i+"_"+j,{{className:"on"}},w); tl.set("#w"+i+"_"+j,{{className:""}},e); }}); }}
 {"".join(JS)}

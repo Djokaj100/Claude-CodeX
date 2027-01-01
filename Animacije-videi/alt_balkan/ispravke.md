@@ -84,3 +84,13 @@ Radim tek kad kažeš "kreni".
    - Popraviti granice te oblasti u podacima da nema šupljina i preklapanja sa susedima.
    - Dubrovačku zastavu prikazati celu i pravilno (ili samo simbol), bez odsečenih slova.
    - Na kraju proći ceo video automatski i ručno da nema drugih gličeva pri promenama granica.
+
+## Urađeno (v2, posle "kreni")
+- 1–6: titl bez oznaka, Srbija crvena sa orlom, objašnjen pohod kroz Trakiju (80.000 vojnika, mletačka flota, Carigrad 100.000 / 1.000.000), krunisanje i spajanje „Srbija + Vizantija", kamera stalno u pokretu.
+- 7: Dunav ceo (Beč → delta), svetleća plava linija, natpisi UGARSKA ↑ / CARSTVO ↓.
+- 8: dodato mesta za ~40 novih slika, ali Wikimedia je sve vreme vraćala „previše zahteva" (429), pa je ostalo 23 slike. Kad se server otvori, dodaju se bez menjanja ostatka.
+- 9: paneli sa brojem koji odbrojava, sličicama (1 ikonica = N) i trakom (deo od celine).
+- 10, 13: posebna svetska mapa: Timurovo carstvo, put Kolumba, brodovi Vlaha Gučetića do Kariba, Nova Raguza, roba na ruti.
+- 11, 12: dutch nagib na skokovima, 3D nagib na bitkama, zamućenje pri brzom pokretu, brži glas (×1,1), kraće pauze i brži pokreti kamere.
+- 14: mapa proširena na istok do 42° (Krim, Kavkaz), kamera ne može da izađe iz mape.
+- 15: 1811. pretapanje umesto razvlačenja trobojke; dubrovačka zastava bez slova (nema „DER").

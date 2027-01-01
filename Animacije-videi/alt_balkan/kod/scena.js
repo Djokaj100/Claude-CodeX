@@ -6,7 +6,7 @@
   const load = (s) => new Promise((r, j) => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(() => r(i), () => r(i)) : r(i)); i.onerror = () => j(new Error(s)); i.src = s; });
   const path = (rings) => { const p = new Path2D(); for (const r of rings) { if (r.length < 2) continue; p.moveTo(r[0][0], r[0][1]); for (let i = 1; i < r.length; i++) p.lineTo(r[i][0], r[i][1]); p.closePath(); } return p; };
   const mk = () => { const c = document.createElement("canvas"); c.width = W; c.height = Hh; return [c, c.getContext("2d")]; };
-  const [FLc, fl] = mk(), [OLc, ol] = mk(), [NWc, nw] = mk();
+  const [FLc, fl] = mk(), [OLc, ol] = mk(), [NWc, nw] = mk(), [WLc, wlx] = mk();
   // polja širenja: 16-bitna mapa vremena dolaska -> maska po frejmu (meka ivica)
   const PL = {}; let RO = null;
   function plMask(F, q) { const P = PL[F.f]; if (!P) return null; const n = P.v.length, d = P.id.data, sw = Math.max(0.008, 9 / F.dm), thr = q * (1 + sw);
@@ -28,6 +28,18 @@
       return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, Math.exp(Math.log(a[3]) + (Math.log(b[3]) - Math.log(a[3])) * u)]; } }
     return K[K.length - 1].slice(1);
   }
+  const bump = (t, a, up, hold, down) => sm((t - a) / up) * (1 - sm((t - a - up - hold) / down));
+  const clampV = (x, y, w) => { const B = D.CB; if (!B) return [x, y, w]; w = Math.min(w, B[2] - B[0], (B[3] - B[1]) * W / Hh); const h = w * Hh / W;
+    return [Math.min(Math.max(x, B[0] + w / 2), B[2] - w / 2), Math.min(Math.max(y, B[1] + h / 2), B[3] - h / 2), w]; };
+  const camC = (t) => clampV(...cam(t));
+  function wcam(t) {
+    const K = D.WCAM || []; if (!K.length) return [0, 0, 1000]; if (t <= K[0][0]) return K[0].slice(1);
+    for (let i = 0; i < K.length - 1; i++) { const a = K[i], b = K[i + 1]; if (t <= b[0]) { const u = sm((t - a[0]) / Math.max(1e-6, b[0] - a[0]));
+      return [a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u, Math.exp(Math.log(a[3]) + (Math.log(b[3]) - Math.log(a[3])) * u)]; } }
+    return K[K.length - 1].slice(1);
+  }
+  const worldA = (t) => { let a = 0; for (const w of D.WIN || []) a = Math.max(a, sm((t - w[0] + 0.35) / 0.7) * (1 - sm((t - w[1] + 0.35) / 0.7))); return a; };
+  let POPN = -1, CSS0 = "", FIL0 = "";
   const circ = (x, y, r) => { const p = new Path2D(); p.arc(x, y, Math.max(0.01, r), 0, Math.PI * 2); return p; };
   // razlivanje: nepravilna ivica (prsti tečnosti) koja se blago talasa
   const blobP = (p, x, y, r, sd, tt) => { const N = 120; for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 2;
@@ -64,8 +76,24 @@
     if (side) { P.moveTo(L[0][0], L[0][1]); for (const q of L) P.lineTo(q[0], q[1]); P.lineTo(O[0] + dx * B * side + ex * B, O[1] + dy * B * side + ey * B); P.lineTo(O[0] + dx * B * side - ex * B, O[1] + dy * B * side - ey * B); P.closePath(); return P; }
     const Q = new Path2D(); L.forEach((q, i) => (i ? Q.lineTo(q[0], q[1]) : Q.moveTo(q[0], q[1]))); return Q; };
   function draw(t) {
-    if (!MASK) return; const tt = t + D.T0;
-    let [cx, cy, vw] = cam(tt); vw *= 1 + 0.005 * Math.sin(tt * 0.5);
+    const tt = t + D.T0, wa = worldA(tt);
+    // filmska kamera: blag nagib (dutch) na skokovima, 3D nagib na bitkama/karticama, zamućenje pri brzom pokretu
+    let rz = 0.45 * Math.sin(tt * 0.21), rx = 0;
+    for (const f of D.CFX || []) { if (f.rz) rz += f.rz * bump(tt, f.t, Math.max(0.2, f.d * 0.5), 0, 1.1); if (f.rx) rx += f.rx * bump(tt, f.t, 0.55, f.d, 0.8); }
+    const [ax, ay, aw] = camC(tt), [bx, by, bw] = camC(tt - 1 / 30); const vel = (Math.hypot(ax - bx, ay - by) / aw + Math.abs(Math.log(aw / bw))) * 30;
+    const blur = (wa > 0.001 && wa < 0.999 ? 0 : cl((vel - 1.1) / 2.2) * 8) + 7 * Math.sin(Math.PI * wa);
+    const ar = Math.abs(rz) * Math.PI / 180, k = (Math.cos(ar) + 1.778 * Math.sin(ar)) * (1 + 0.0125 * rx) + 0.012;
+    const css = `perspective(1700px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${k.toFixed(4)})`, fil = blur > 0.25 ? `blur(${blur.toFixed(1)}px)` : "none";
+    if (css !== CSS0) { cv.style.transformOrigin = "50% 56%"; cv.style.transform = css; CSS0 = css; } if (fil !== FIL0) { cv.style.filter = fil; FIL0 = fil; }
+    if (wa < 0.999) drawMap(tt, wa);
+    if (wa > 0.001) drawWorld(tt, wa);
+    counters(tt);
+  }
+  function drawMap(tt, wa) {
+    if (!MASK) return;
+    let [cx, cy, vw] = camC(tt); vw *= 1 + 0.9 * wa; cx += vw * 0.012 * Math.sin(tt * 0.23 + 1.3); cy += vw * 0.008 * Math.cos(tt * 0.19);
+    for (const b of D.BL || []) vw *= 1 - 0.085 * bump(tt, b.t - 0.06, 0.1, 0.08, 0.9);
+    [cx, cy, vw] = clampV(cx, cy, vw);
     let dark = 0;
     for (const z of D.SH || []) { const q = (tt - z.t) / z.d; if (q >= -0.3 && q < 1.4) dark = Math.max(dark, sm((q + 0.3) / 0.3) * (1 - sm((q - 0.9) / 0.5)));
       if (q >= 0 && q < 1) { const amp = (1 - q) * vw * 0.006; cx += amp * Math.sin(tt * 83.0); cy += amp * Math.cos(tt * 71.0); } } const s = W / vw, x0 = cx - vw / 2, y0 = cy - (vw * Hh / W) / 2, wdeg = vw / PXD, vh = vw * Hh / W, V = [x0, y0, vw, vh], lw = 1 / s;
@@ -80,7 +108,9 @@
     const n = evAt(tt), ev = D.EV[n], NEW = D.ST[ev.s] || [], prev = n > 0 ? D.EV[n - 1] : null, OLD = prev ? D.ST[prev.s] || [] : null;
     let u = ev.D > 0 ? (tt - ev.t) / ev.D : 1; const wiping = OLD && ev.m !== "i" && u < 1; u = cl(u);
     let rr = 0, A = [];
-    if (wiping) {
+    const xf = wiping && ev.m === "c";
+    if (xf) A = [[NEW, null]];
+    else if (wiping) {
       if (ev.lq && ev.fa != null) { const q = u * u * (3 - 2 * u); rr = ev.f0 + (ev.R - ev.f0) * (0.8 * u + 0.2 * q); const sd = ev.t * 1.7;
         A = [[OLD, frontP(ev.O, ev.fa, rr, ev.R, tt, sd, 1)], [NEW, frontP(ev.O, ev.fa, rr, ev.R, tt, sd, -1)]]; }
       else if (ev.lq) { const sd = ev.t * 1.7, q = u * u * (3 - 2 * u); rr = ev.R * 1.25 * (ev.m === "g" ? q : 1 - q);
@@ -90,11 +120,11 @@
     } else A = [[NEW, null]];
     // iskakanje država (uvod)
     const pop = D.POP.find((p) => tt >= p.t && tt < p.e);
-    let popN = -1;
+    let popN = -1; POPN = -1;
     if (pop) {
       const L = pop.k.length, span = Math.max(0.5, pop.e - pop.t - 0.35); A = []; popN = 0;
       pop.k.forEach((k, i) => { const g = NEW.find((q) => q.f === k); const ts = pop.t + (i * span) / L; if (!g || !g.an || tt < ts) return; popN++;
-        const v = eo((tt - ts) / 0.4), R = Math.max(g.r ? Math.hypot(g.r[2], g.r[3]) * 0.6 : 300, 200); A.push([[g], circ(g.an[0], g.an[1], R * v)]); });
+        const v = eo((tt - ts) / 0.4), R = Math.max(g.r ? Math.hypot(g.r[2], g.r[3]) * 0.6 : 300, 200); A.push([[g], circ(g.an[0], g.an[1], R * v)]); }); POPN = popN;
     }
     const FF = wiping && ev.F && PL[ev.F.f] ? ev.F : null; let MK = null;
     RO = null;
@@ -102,12 +132,14 @@
       for (const g of NEW) { const o = OLD.find((h) => h.k === g.k); if (o && o.r && g.r) RO[g.k] = g.bg ? o.r.map((v, i) => v + (g.r[i] - v) * q) : g.r; } }
     const mdraw = (c) => { WT(c); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(MK, FF.x, FF.y, FF.w * FF.st, FF.h * FF.st); };
     ID(fl); fl.clearRect(0, 0, W, Hh); WT(fl); for (const [gs, cp] of A) fills(fl, gs, cp);
+    if (xf) { ID(nw); nw.clearRect(0, 0, W, Hh); WT(nw); fills(nw, OLD, null); ID(fl); fl.globalAlpha = 1 - sm(u); fl.drawImage(NWc, 0, 0); fl.globalAlpha = 1; WT(fl); }
     if (MK) { ID(nw); nw.clearRect(0, 0, W, Hh); WT(nw); fills(nw, NEW, null); nw.globalCompositeOperation = "destination-in"; mdraw(nw); nw.globalCompositeOperation = "source-over";
       ID(fl); fl.globalCompositeOperation = "destination-out"; mdraw(fl); fl.globalCompositeOperation = "source-over"; ID(fl); fl.drawImage(NWc, 0, 0); WT(fl); }
     fl.globalCompositeOperation = "destination-in"; fl.drawImage(MASK, 0, 0, D.MW, D.MH); fl.globalCompositeOperation = "source-over";
     ID(ctx); ctx.globalAlpha = 0.74; ctx.drawImage(FLc, 0, 0); ctx.globalAlpha = 1;
     ID(ol); ol.clearRect(0, 0, W, Hh); WT(ol); ol.shadowColor = "rgba(0,0,0,.6)"; ol.shadowBlur = 5;
     for (const [gs, cp] of A) lines(ol, gs, cp, lw);
+    if (xf) { ol.save(); ol.globalAlpha = 1 - sm(u); lines(ol, OLD, null, lw); ol.restore(); }
     if (MK) { ol.shadowBlur = 0; ID(ol); ol.globalCompositeOperation = "destination-out"; mdraw(ol); ol.globalCompositeOperation = "source-over";
       ID(nw); nw.clearRect(0, 0, W, Hh); WT(nw); nw.shadowColor = "rgba(0,0,0,.6)"; nw.shadowBlur = 5; lines(nw, NEW, null, lw); nw.shadowBlur = 0; nw.globalCompositeOperation = "destination-in"; mdraw(nw); nw.globalCompositeOperation = "source-over";
       ID(ol); ol.drawImage(NWc, 0, 0); WT(ol); ol.shadowColor = "rgba(0,0,0,.6)"; }
@@ -170,8 +202,8 @@
       for (let i = 1; i < P.length && rem > 0; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]), f = Math.min(1, rem / l); pts.push([P[i - 1][0] + (P[i][0] - P[i - 1][0]) * f, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * f]); rem -= l; }
       ctx.save(); ctx.globalAlpha = al; ctx.lineCap = "round"; ctx.lineJoin = "round";
       const st = (w, c, b) => { ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.lineWidth = w; ctx.strokeStyle = c; ctx.shadowBlur = 0; ctx.stroke(); };
-      st(10, "rgba(8,22,38,.55)", 0); st(5.5, "#2c6488", 0); st(1.8, "#78a9c4", 0);
-      if (p > 0.5) { const m = P[Math.floor(P.length / 2)], a2 = cl((p - 0.5) / 0.4); ctx.globalAlpha = al * a2; ctx.font = "italic 800 30px Montserrat"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+      ctx.shadowColor = "rgba(90,190,255,.9)"; st(16, "rgba(8,22,38,.55)", 0); ctx.shadowBlur = 14; ctx.beginPath(); pts.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.lineWidth = 9; ctx.strokeStyle = "#2f86c4"; ctx.stroke(); ctx.shadowBlur = 0; st(3.2, "#aee0ff", 0);
+      if (p > 0.5) { const m = P[Math.floor(P.length / 2)], a2 = cl((p - 0.5) / 0.4); ctx.globalAlpha = al * a2; ctx.font = "italic 900 34px Montserrat"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
         const ox = r.n === "DRINA" ? -95 : 95; ctx.lineWidth = 7; ctx.strokeStyle = "rgba(8,22,38,.85)"; ctx.strokeText(r.n, m[0] + ox, m[1]); ctx.fillStyle = "#c9dbe6"; ctx.fillText(r.n, m[0] + ox, m[1]); }
       ctx.restore();
     }
@@ -235,6 +267,12 @@
     for (const o of MKA) { const rR = [o.X - 16, o.Y - 19, o.X + 26 + o.tw, o.Y + 19], rL = [o.X - 26 - o.tw, o.Y - 19, o.X + 16, o.Y + 19], kR = occ(rR), kL = kR > 0.05 ? occ(rL) : 1;
       o.L = kL < kR - 0.15; const r = o.L ? rL : rR; o.a *= 1 - (o.L ? kL : kR); if (o.a > 0.02) BKS.push([r[0] - 4, r[1] - 3, r[2] + 4, r[3] + 3, o.a]); }
     ctx.restore();
+    // natpisi na mapi ([[L:]])
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    for (const l of D.LBS || []) { const a = cl((tt - l.t) / 0.35) * (1 - cl((tt - l.e) / 0.35)); if (a <= 0) continue; const X = (l.x - x0) * s, Y = (l.y - y0) * s - 10 * (1 - eo((tt - l.t) / 0.35));
+      ctx.font = "italic 900 36px Montserrat"; const tw = ctx.measureText(l.n).width; const r = [X - tw / 2 - 10, Y - 24, X + tw / 2 + 10, Y + 24];
+      ctx.globalAlpha = a; ctx.lineWidth = 8; ctx.strokeStyle = "rgba(0,0,0,.85)"; ctx.strokeText(l.n, X, Y); ctx.fillStyle = "#ffe27a"; ctx.fillText(l.n, X, Y); BKS.push([...r, a]); }
+    ctx.restore();
     // natpisi (grupe), pretapanje tokom prelaza
     ID(ctx); const LB = {};
     const addL = (gs, w) => { for (const g of gs) { if (!g.lab || !g.an || w <= 0) continue; const key = g.k + "|" + g.lab; const e = (LB[key] = LB[key] || { g, a: 0, x: 0, y: 0, ws: 0 });
@@ -249,6 +287,21 @@
       if (k0 > 0.01) { const d_ = lh_ * 1.25, kD = occ(R_(Y + d_)), kU = occ(R_(Y - d_)); Yl = Y + (kD <= kU + 0.3 ? 1 : -1) * d_ * cl(k0 * 2.5); }
       const a2 = a * (1 - occ(R_(Yl))); if (a2 < 0.02) continue; drawLabel(g.lab, X, Yl, fs, a2); BKS.push([...R_(Yl), a2]);
     }
+    // stalni nazivi gradova: mala tačka + ime; ne preklapaju se sa ostalim natpisima, gubi se ako je isti grad već označen
+    { const nk = (t_) => t_.normalize("NFD").replace(/[^A-Z]/gi, "").toUpperCase(); const act = MKA.filter((o) => o.a > 0.05).map((o) => nk(o.m.n)).concat(Object.values(LB).filter((e) => e.a > 0.1).map((e) => nk(e.g.lab.split(" · ")[0])));
+      ctx.font = "800 19px Montserrat"; ctx.textBaseline = "middle";
+      for (const c of D.GR || []) { let pu = 0; for (const q of c.pu || []) pu = Math.max(pu, bump(tt, q - 0.1, 0.22, 1.4, 0.6));
+        if (c.t === 2 && wdeg > 15 && pu < 0.05) continue; if (act.some((q) => q.includes(nk(c.n)) || nk(c.n).includes(q))) continue;
+        const X = (c.x - x0) * s, Y = (c.y - y0) * s; if (X < 30 || X > W - 30 || Y < 160 || Y > Hh - 140) continue;
+        const tw = ctx.measureText(c.n).width, rR = [X - 7, Y - 13, X + 14 + tw, Y + 13], rL = [X - 14 - tw, Y - 13, X + 7, Y + 13];
+        const kR = occ(rR), kL = kR > 0.05 ? occ(rL) : 1, lf = kL < kR - 0.15, k_ = lf ? kL : kR;
+        const a = (1 - ghA) * Math.max(pu, (1 - k_) * (c.t === 2 ? cl((15 - wdeg) / 3) : 1)) * 0.95; if (a < 0.03) continue;
+        if (pu > 0.02) { const ph = ((tt * 1.1) % 1); ctx.globalAlpha = a * pu * (1 - ph); ctx.strokeStyle = "#ffd21f"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, 9 + 26 * ph, 0, 7); ctx.stroke(); }
+        ctx.globalAlpha = a; ctx.fillStyle = pu > 0.4 ? "#ffd21f" : "#fff"; ctx.strokeStyle = "rgba(0,0,0,.85)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, 5 + 3 * pu, 0, 7); ctx.fill(); ctx.stroke();
+        ctx.font = `800 ${(19 + 7 * pu).toFixed(1)}px Montserrat`;
+        ctx.textAlign = lf ? "right" : "left"; ctx.lineWidth = 5; ctx.strokeStyle = "rgba(0,0,0,.8)"; const tx_ = lf ? X - 11 : X + 11; ctx.strokeText(c.n, tx_, Y + 1); ctx.fillText(c.n, tx_, Y + 1);
+        BKS.push([...(lf ? rL : rR), a]); ctx.font = "800 19px Montserrat"; }
+      ctx.globalAlpha = 1; }
     // udar (bitka): blesak + talas
     for (const b of D.BL || []) { const q = (tt - b.t) / 1.1; if (q < 0 || q > 1) continue; const X = (b.x - x0) * s, Y = (b.y - y0) * s;
       ctx.save(); const R1 = 40 + 260 * eo(q), gr = ctx.createRadialGradient(X, Y, 0, X, Y, R1); gr.addColorStop(0, `rgba(255,236,200,${(1 - q) * 0.45})`); gr.addColorStop(0.35, `rgba(255,150,40,${(1 - q) * 0.28})`); gr.addColorStop(1, "rgba(255,80,20,0)");
@@ -268,17 +321,77 @@
       const mv = P.length > 1 && q0 > 0.25 && q0 < a.L + 0.25, bob = mv ? Math.sin(tt * 14 + a.t) * 5 : Math.sin(tt * 2.2 + a.t) * 2, R = 52 * sc; if (R <= 0.5) continue;
       const im = IMG["tok_" + a.k]; ctx.save(); ctx.globalAlpha = 1; ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 14; ctx.shadowOffsetY = 6;
       if (im) ctx.drawImage(im, X - R, Y - R + bob, 2 * R, 2 * R); ctx.restore(); }
+  }
+  function counters(tt) {
     // brojač
     const gg0 = god(tt), gg = gg0 >= 3000 ? gg0 - 2000 : gg0, y = Math.floor(gg + 1e-6); const el = document.getElementById("god_n"); if (el && el.textContent !== String(y)) el.textContent = y; const ed = document.getElementById("god_d"); if (ed) { const r = (D.RD || []).find((q) => Math.abs(q[0] - gg0) < 0.0015); const tx = r ? r[1] : ""; if (ed.textContent !== tx) { ed.textContent = tx; ed.style.opacity = tx ? "1" : "0"; } }
     const bf = document.getElementById("tr_f"); if (bf) bf.style.transform = `scaleX(${cl((gg - 1340) / 700).toFixed(4)})`;
     const bm = document.getElementById("tr_m"); if (bm) bm.style.left = `${(cl((gg - 1340) / 700) * 100).toFixed(3)}%`;
     const bn = document.getElementById("brn"), pp = D.POP.find((p) => tt >= p.t - 0.1 && tt < p.e + 0.9);
-    if (bn) { if (pp) { const k = popN >= 0 ? popN : pp.k.length; bn.style.opacity = String(cl((tt - pp.t + 0.1) / 0.25) * (1 - cl((tt - pp.e - 0.5) / 0.4))); const e2 = document.getElementById("brn_n"); if (e2.textContent !== "+" + k) e2.textContent = "+" + k; } else bn.style.opacity = "0"; }
+    if (bn) { if (pp) { const k = POPN >= 0 ? POPN : pp.k.length; bn.style.opacity = String(cl((tt - pp.t + 0.1) / 0.25) * (1 - cl((tt - pp.e - 0.5) / 0.4))); const e2 = document.getElementById("brn_n"); if (e2.textContent !== "+" + k) e2.textContent = "+" + k; } else bn.style.opacity = "0"; }
+    }
+  function drawLabel(txt, X, Y, fs, a, cc) {
+    const c = cc || ctx; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = a; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.fillStyle = "#fff"; c.strokeStyle = "rgba(0,0,0,.85)";
+    const tx = txt.split(" · "); tx.forEach((ln, i) => { const f2 = i ? fs * 0.62 : fs; c.font = `900 ${f2.toFixed(1)}px Montserrat`; c.lineWidth = Math.max(3.5, f2 * 0.26); const yy = Y + (i - (tx.length - 1) / 2) * fs * 1.12; c.strokeText(ln, X, yy); c.fillText(ln, X, yy); });
+    c.restore();
   }
-  function drawLabel(txt, X, Y, fs, a) {
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round"; ctx.fillStyle = "#fff"; ctx.strokeStyle = "rgba(0,0,0,.85)";
-    const tx = txt.split(" · "); tx.forEach((ln, i) => { const f2 = i ? fs * 0.62 : fs; ctx.font = `900 ${f2.toFixed(1)}px Montserrat`; ctx.lineWidth = Math.max(3.5, f2 * 0.26); const yy = Y + (i - (tx.length - 1) / 2) * fs * 1.12; ctx.strokeText(ln, X, yy); ctx.fillText(ln, X, yy); });
-    ctx.restore();
+  // brodić sa zastavicom (strelice i svetska mapa)
+  function shipAt(c, X, Y, dx, im, S, tt, ph) {
+    const fx = dx < 0 ? -1 : 1, bob = Math.sin(tt * 3.2 + ph) * 3; c.save(); c.translate(X, Y + bob); c.scale(fx * S, S); c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 8;
+    c.beginPath(); c.moveTo(-36, -2); c.lineTo(38, -2); c.lineTo(26, 15); c.lineTo(-26, 15); c.closePath(); c.fillStyle = "#4a2c16"; c.fill(); c.shadowBlur = 0; c.lineWidth = 2.5; c.strokeStyle = "#1a0e05"; c.stroke();
+    c.fillStyle = "#d9a520"; c.fillRect(-30, 2, 60, 3); c.beginPath(); c.moveTo(-2, -2); c.lineTo(-2, -64); c.lineWidth = 4; c.strokeStyle = "#2b1d0e"; c.stroke();
+    c.beginPath(); c.moveTo(-6, -58); c.quadraticCurveTo(-30, -34, -6, -10); c.closePath(); c.fillStyle = "#f1ece0"; c.fill(); c.lineWidth = 1.5; c.strokeStyle = "rgba(0,0,0,.5)"; c.stroke();
+    if (im) { c.save(); if (fx < 0) c.scale(-1, 1); c.fillStyle = "#fff"; c.fillRect(0, -66, 46, 30); c.drawImage(im, 2, -64, 42, 26); c.restore(); }
+    c.restore();
+  }
+  // tačka na putanji (deo dužine f)
+  function along(Q, f) { let Lt = 0; const sg = []; for (let i = 1; i < Q.length; i++) { const l = Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]); sg.push(l); Lt += l; }
+    let rem = Lt * cl(f); for (let i = 1; i < Q.length; i++) { const l = sg[i - 1] || 1e-6; if (rem <= l || i === Q.length - 1) { const g = cl(rem / l); return [Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * g, Q[i - 1][1] + (Q[i][1] - Q[i - 1][1]) * g, (Q[i][0] - Q[i - 1][0]) / l, (Q[i][1] - Q[i - 1][1]) / l]; } rem -= l; }
+    return [Q[0][0], Q[0][1], 1, 0]; }
+  function partial(Q, f) { const out = [Q[0]]; let Lt = 0; for (let i = 1; i < Q.length; i++) Lt += Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]); let rem = Lt * cl(f);
+    for (let i = 1; i < Q.length && rem > 0; i++) { const l = Math.hypot(Q[i][0] - Q[i - 1][0], Q[i][1] - Q[i - 1][1]), g = Math.min(1, rem / l); out.push([Q[i - 1][0] + (Q[i][0] - Q[i - 1][0]) * g, Q[i - 1][1] + (Q[i][1] - Q[i - 1][1]) * g]); rem -= l; } return out; }
+  // ---------- svetska mapa (Amerika, Timur) ----------
+  function drawWorld(tt, a) {
+    const WIm = IMG.__svet; if (!WIm) return;
+    let [wx, wy, ww] = wcam(tt); ww *= 1 + 0.7 * (1 - a); wx += ww * 0.01 * Math.sin(tt * 0.23); wy += ww * 0.007 * Math.cos(tt * 0.19);
+    const SW = D.SVW || [4096, 2304]; ww = Math.min(ww, SW[0], SW[1] * W / Hh); wx = Math.min(Math.max(wx, ww / 2), SW[0] - ww / 2); wy = Math.min(Math.max(wy, ww * Hh / W / 2), SW[1] - ww * Hh / W / 2);
+    const s = W / ww, x0 = wx - ww / 2, y0 = wy - ww * Hh / W / 2, c = a >= 0.999 ? ctx : wlx, P = (p) => [(p[0] - x0) * s, (p[1] - y0) * s], WTw = () => c.setTransform(s, 0, 0, s, -x0 * s, -y0 * s);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.fillStyle = "#0b1a2a"; c.fillRect(0, 0, W, Hh); WTw(); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = "high"; c.drawImage(WIm, 0, 0);
+    for (const q of D.SVD || []) { const im = IMG["__" + q.f]; if (!im || q.x > x0 + ww || q.x + q.w < x0 || q.y > y0 + ww * Hh / W || q.y + q.h < y0) continue; const fa = cl((s - 1.25) / 0.6); if (fa <= 0) continue;
+      c.globalAlpha = fa; c.drawImage(im, q.x, q.y, q.w, q.h); c.globalAlpha = 1; }
+    c.fillStyle = "rgba(8,16,26,.26)"; c.fillRect(x0, y0, ww, ww * Hh / W);
+    const labs = [];
+    for (const A of D.WA || []) { if (tt < A.t || tt > A.e + 0.5) continue; const q = eo((tt - A.t) / 1.3), al = 1 - cl((tt - A.e) / 0.5); const pth = path(A.R), R = Math.hypot(A.b[2] - A.b[0], A.b[3] - A.b[1]) * 1.1;
+      c.save(); WTw(); c.clip(pth); const cp = new Path2D(); cp.arc(A.o[0], A.o[1], Math.max(0.01, R * q), 0, 7); c.clip(cp); c.globalAlpha = 0.66 * al; const im = IMG[A.fl];
+      const bw_ = (A.b[2] - A.b[0]) * s;
+      if (im && bw_ > 900) { const pt = c.createPattern(im, "repeat"), k_ = 900 / im.width / s; pt.setTransform(new DOMMatrix([k_, 0, 0, k_, A.c[0], A.c[1]])); c.fillStyle = pt; c.fill(pth); }
+      else if (im) c.drawImage(im, A.b[0], A.b[1], A.b[2] - A.b[0], A.b[3] - A.b[1]); else { c.fillStyle = "#c8102e"; c.fill(pth); } c.restore();
+      c.save(); WTw(); c.globalAlpha = al * q; c.strokeStyle = "#fff"; c.lineWidth = 2.6 / s; c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 5; c.stroke(pth); c.restore();
+      if (A.lab) { const [X, Y] = P(A.c); labs.push([A.lab, X, Y, 40, al * cl(q * 1.4)]); } }
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    for (const g of D.WG || []) { if (tt < g.t) continue; const al = cl((tt - g.t) / 0.4) * (1 - cl((tt - g.e) / 0.4)); if (al <= 0) continue; const Q = g.p.map(P);
+      c.save(); c.globalAlpha = al * 0.8; c.setLineDash([10, 9]); c.lineWidth = 3; c.strokeStyle = "#ffd21f"; c.beginPath(); Q.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.stroke(); c.setLineDash([]);
+      g.n.forEach((n, i) => { const f = ((tt - g.t) / 4.0 + i / g.n.length) % 1, [X, Y] = along(Q, f); c.font = "900 20px Montserrat"; const tw = c.measureText(n).width + 24; c.globalAlpha = al * cl(f / 0.08) * cl((1 - f) / 0.08);
+        c.fillStyle = "rgba(10,14,20,.88)"; c.beginPath(); c.roundRect(X - tw / 2, Y - 17, tw, 34, 17); c.fill(); c.strokeStyle = "#ffd21f"; c.lineWidth = 2.5; c.stroke(); c.fillStyle = "#ffd21f"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(n, X, Y + 1); });
+      c.restore(); }
+    for (const r of D.WR || []) { if (tt < r.t) continue; const al = 1 - cl((tt - r.e) / 0.5); if (al <= 0) continue; const p = eo((tt - r.t) / r.L), Q = r.p.map(P), pts = partial(Q, p), tip = pts[pts.length - 1], [, , dx, dy] = along(Q, Math.max(0.001, p));
+      c.save(); c.globalAlpha = al; c.lineCap = "round"; c.lineJoin = "round"; const st = (w, col) => { c.beginPath(); pts.forEach((q, i) => (i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]))); c.lineWidth = w; c.strokeStyle = col; c.stroke(); };
+      if (r.k === "dash") { c.setLineDash([16, 12]); st(8, "rgba(0,0,0,.5)"); st(4, r.c); c.setLineDash([]); c.fillStyle = r.c; c.beginPath(); c.arc(tip[0], tip[1], 7, 0, 7); c.fill(); }
+      else if (r.k === "ship") { c.setLineDash([16, 12]); st(9, "rgba(0,0,0,.45)"); st(4.5, "rgba(255,255,255,.9)"); c.setLineDash([]);
+        const n = r.fl === "du" ? 3 : 1; for (let j = n - 1; j >= 0; j--) { const [X, Y, ddx] = along(Q, Math.max(0.001, p - j * 0.025)); if (p - j * 0.025 <= 0) continue; shipAt(c, X + j * 6, Y + j * 14, ddx, IMG[r.fl], j ? 1.0 : 1.3, tt, j * 1.7 + r.t); } }
+      else { c.shadowColor = "rgba(0,0,0,.6)"; c.shadowBlur = 10; st(20, "rgba(0,0,0,.55)"); c.shadowBlur = 0; st(12, r.c); const nx = -dy, ny = dx, bx = tip[0] - dx * 38, by = tip[1] - dy * 38;
+        c.beginPath(); c.moveTo(tip[0] + dx * 12, tip[1] + dy * 12); c.lineTo(bx + nx * 26, by + ny * 26); c.lineTo(bx - nx * 26, by - ny * 26); c.closePath(); c.fillStyle = r.c; c.strokeStyle = "rgba(0,0,0,.6)"; c.lineWidth = 4; c.stroke(); c.fill();
+        const im = IMG["tok_" + r.fl]; if (im) { const [X, Y] = along(Q, Math.max(0.001, p * 0.92)); c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 14; c.drawImage(im, X - 46, Y - 46 + Math.sin(tt * 14) * 4, 92, 92); c.shadowBlur = 0; } }
+      c.restore(); if (r.lab && p > 0.15) labs.push([r.lab, tip[0], tip[1] - 64, 26, al * cl((p - 0.15) / 0.2)]); }
+    for (const m of D.WM || []) { const al = cl((tt - m.t) / 0.3) * (1 - cl((tt - m.e) / 0.4)); if (al <= 0) continue; const [X, Y] = P(m.p);
+      c.save(); c.globalAlpha = al; c.fillStyle = "#ff3b3b"; c.beginPath(); c.arc(X, Y, 11, 0, 7); c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 3; c.stroke(); const ph = (tt * 0.9) % 1;
+      c.globalAlpha = al * (1 - ph); c.strokeStyle = "rgba(255,59,59,.85)"; c.beginPath(); c.arc(X, Y, 15 + 24 * ph, 0, 7); c.stroke(); c.globalAlpha = al;
+      const im = IMG[m.fl]; let tx = X + 24; if (im) { c.fillStyle = "#fff"; c.fillRect(tx - 2, Y - 18, 52, 36); c.drawImage(im, tx, Y - 16, 48, 32); tx += 58; }
+      c.font = "900 30px Montserrat"; c.textAlign = "left"; c.textBaseline = "middle"; c.lineJoin = "round"; c.lineWidth = 7; c.strokeStyle = "rgba(0,0,0,.85)"; c.strokeText(m.n, tx, Y + 1); c.fillStyle = "#fff"; c.fillText(m.n, tx, Y + 1); c.restore(); }
+    for (const l of D.WL || []) { const al = cl((tt - l.t) / 0.35) * (1 - cl((tt - l.e) / 0.4)); if (al <= 0) continue; const [X, Y] = P(l.p);
+      c.save(); c.globalAlpha = al; c.font = "italic 900 40px Montserrat"; c.textAlign = "center"; c.textBaseline = "middle"; c.lineJoin = "round"; c.lineWidth = 9; c.strokeStyle = "rgba(0,0,0,.85)"; c.strokeText(l.n, X, Y); c.fillStyle = "#ffe27a"; c.fillText(l.n, X, Y); c.restore(); }
+    for (const [tx, X, Y, fs, al] of labs) drawLabel(tx, X, Y, fs, al, c);
+    if (c !== ctx) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.drawImage(WLc, 0, 0); ctx.globalAlpha = 1; }
   }
   window.__draw = draw; window.__god = god;
   const fonts = document.fonts ? Promise.all(["900 40px Montserrat", "800 20px Montserrat"].map((f) => document.fonts.load(f))).catch(() => 0) : Promise.resolve();
@@ -288,6 +401,7 @@
       x.drawImage(im, 0, 0); const r = x.getImageData(0, 0, c.width, c.height).data, v = new Float32Array(c.width * c.height); for (let i = 0; i < v.length; i++) v[i] = (r[4 * i] * 256 + r[4 * i + 1]) / 65535;
       const id = x.createImageData(c.width, c.height); for (let i = 0; i < v.length; i++) { id.data[4 * i] = 255; id.data[4 * i + 1] = 255; id.data[4 * i + 2] = 255; } const rc = document.createElement("canvas"); rc.width = c.width; rc.height = c.height; const rx = rc.getContext("2d"), rid = rx.createImageData(c.width, c.height);
       for (let i = 0; i < v.length; i++) { rid.data[4 * i] = 255; rid.data[4 * i + 1] = 238; rid.data[4 * i + 2] = 190; } PL[e.F.f] = { c, x, v, id, rc, rx, rid, rd: rid.data }; })))
+    .concat((D.WIN || []).length ? [load("assets/sat/svet.jpg").then((im) => (IMG.__svet = im))].concat((D.SVD || []).map((q) => load("assets/sat/" + q.f).then((im) => (IMG["__" + q.f] = im)))) : [])
     .concat(D.T8.map((T) => load("assets/sat/" + T.f).then((im) => (T.im = im))), D.T9.map((T) => load("assets/sat/" + T.f).then((im) => (T.im = im)))))
     .then(() => { draw(0); window.__mapResolve && window.__mapResolve(); }, (e) => window.__mapReject && window.__mapReject(e));
 })();

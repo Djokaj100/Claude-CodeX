@@ -13,20 +13,20 @@ U ovoj alternativnoj istoriji Turci nikad ne dolaze na Balkan. Nastaje Carstvo S
 ⚠️ Ovo je izmišljena priča, "šta bi bilo kad bi bilo". Delovi označeni kao "pravi svet" su stvarna istorija.
 
 00:00 Smrt cara Dušana
-00:29 Naš svet: 500 godina pod Turcima
-00:42 Tačka razlaza
-01:28 Timur i Ankara
-02:07 Dunav i Ugarska
-02:57 Dubrovnik i Amerika
-03:33 Renesansa na Balkanu
-04:24 Lepant
-04:52 Kafa i kroasan
-05:29 Treći Rim
-06:00 Napoleon
-06:38 Carski ekspres
-07:09 Sarajevo 1914.
-07:39 Svemir
-08:09 Balkanska unija danas
+00:27 Naš svet: 500 godina pod Turcima
+00:38 Tačka razlaza
+01:30 Timur i Ankara
+02:21 Dunav i Ugarska
+03:06 Dubrovnik i Amerika
+03:39 Renesansa na Balkanu
+04:25 Lepant
+04:50 Kafa i kroasan
+05:23 Treći Rim
+05:52 Napoleon
+06:26 Carski ekspres
+06:53 Sarajevo 1914.
+07:21 Svemir
+07:47 Balkanska unija danas
 
 Zaprati Geo Balkan za još mapa i alternativnih istorija.
 

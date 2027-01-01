@@ -16,7 +16,7 @@ def eagle(col, scale=1.0):
         e = Image.fromarray(np.where(mask[..., None], rs, 0).astype(np.uint8)); m = Image.fromarray((mask * 255).astype(np.uint8))
         w, h = int(W * scale), int(H * scale); e, m = e.resize((w, h)), m.resize((w, h)); im = Image.new("RGB", (W, H), col); im.paste(e, ((W - w) // 2, (H - h) // 2), m)
     return im
-eagle("#4b1d6e").save(O + "csr.png")                          # Carstvo Srba i Romeja: purpur + zlatni orao
+eagle("#9c1424").save(O + "csr.png")                          # Carstvo Srba i Romeja: srpska crvena + zlatni orao
 im = eagle("#173a7a", 0.8); d = ImageDraw.Draw(im)            # Balkanska unija: plavo, orao, venac zvezda
 for k in range(12):
     a = k / 12 * 2 * math.pi; x, y = 240 + 160 * math.cos(a), 180 + 150 * math.sin(a)
@@ -32,6 +32,17 @@ im, d = new("#3b8fd0"); d.ellipse([180, 110, 300, 230], outline=GOLD, width=16);
 im, d = new("#111111")
 for (x, y) in ((240, 120), (180, 225), (300, 225)): d.ellipse([x - 42, y - 42, x + 42, y + 42], outline=GOLD, width=14)
 im.save(O + "tim.png")                                                                                # Timur: tri kruga
+
+# Dubrovnik: crveno-bele pruge iz grba (bez natpisa)
+im, d = new("#ffffff")
+for k in range(4): d.rectangle([0, 45 + k * 80, W, 85 + k * 80], fill="#c8102e")
+im.save(O + "du.png")
+im, d = new("#c60b1e"); d.rectangle([0, 90, W, 270], fill="#ffc400"); im.save(O + "es.png")          # Španija
+im, d = new("#ffffff"); d.rectangle([205, 0, 275, H], fill="#ce1124"); d.rectangle([0, 145, W, 215], fill="#ce1124"); im.save(O + "en.png")  # Engleska
+# anadolske begovine: svaka svoja boja + polumesec
+for k, c in (("b_osm", "#2e7d4f"), ("b_kre", "#7a5c2e"), ("b_ayd", "#b5651d"), ("b_sar", "#c9a227"), ("b_ger", "#5b7fa3"), ("b_isf", "#6b4c8a"), ("b_ank", "#8a3b3b"),
+             ("b_krm", "#2f6f73"), ("b_tek", "#a0522d"), ("b_mnt", "#3d6b2e"), ("b_ere", "#4a5d7a")):
+    im, d = new(c); crescent(d, 220, 180, 80, c); im.save(O + k + ".png")
 # žetoni
 EF = ImageFont.truetype("/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf", 109)
 def emoji(ch):
