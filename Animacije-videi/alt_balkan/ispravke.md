@@ -78,3 +78,9 @@ Radim tek kad kažeš "kreni".
    - Proširiti mapu (satelitsku podlogu i granice) na istok i sever: Kavkaz, Rusija do Moskve, cela Anadolija, pa i zapad do Atlantika/Amerike (greška 13).
    - Kameri zabraniti da ikad pokaže ivicu mape: provera svakog kadra u programu, pa ako je ivica u kadru, kamera se pomeri ili zumira.
    - Proveriti ceo video da nigde više nema odsečenih delova.
+
+15. **Mapa se "bagiuje" (glič)** (6:31–6:37, kraj dela o Napoleonu, "...na Rusiju. Pada 1811... Waterloo je..."): pregledao sam kadar po kadar. Dok se francuska oblast (Napoleonove Ilirske provincije i sever Italije) povlači, ostaju polomljeni komadi: beli/sivi trouglovi i krpice preko Istre i severne Italije, koji trepere nekoliko kadrova. Uz to, kod Dubrovnika se stalno vidi odsečen komad crvenog natpisa sa zastave ("DER"/"ER"). Plan:
+   - Prelaz francuske oblasti uraditi čisto: cela oblast se preliva u novu boju odjednom (bez polomljenih komada), uz proveru svakog kadra tog prelaza.
+   - Popraviti granice te oblasti u podacima da nema šupljina i preklapanja sa susedima.
+   - Dubrovačku zastavu prikazati celu i pravilno (ili samo simbol), bez odsečenih slova.
+   - Na kraju proći ceo video automatski i ručno da nema drugih gličeva pri promenama granica.
