@@ -44,3 +44,9 @@ Radim tek kad kažeš "kreni".
    - Slike sa Wikimedia Commons-a, sa zaslugama u opisu (kao do sada): portreti vladara (Dušan, Timur, Bajazit, Matija Korvin, Sulejman/Habzburzi, Napoleon, Petar Veliki...), gradovi (Carigrad, Aja Sofija, Beograd, Beč, Budim, Dubrovnik, Venecija), bitke (Ankara, Mohač, Lepant, Beč 1683), predmeti (topovi, brodovi, kafa, kroasan, Orijent ekspres, rakete) i stare mape.
    - Kad se pominje nešto "izmišljeno" u alternativnom svetu, koristiti pravu sliku iz te epohe koja najbliže odgovara (npr. brodovi, dvor, grad).
    - Slike se smenjuju sa strane i ne pokrivaju titl, godinu ni glavne natpise na mapi.
+
+9. **Brojevi treba da se vide, ne samo da se čuju** (ceo video, npr. "2.000 konjanika", "80.000 ljudi", "100.000 ljudi u gradu za milion", "20 begova", "100 godina mira"): Plan:
+   - Sa strane ekrana iskoči panel sa velikim brojem koji se "odbrojava" (0 → 2.000) i kratkim opisom ("BOSANSKI KONJANICI").
+   - Ispod broja red sličica (ikonice konjanika, vojnika, brodova, ljudi...) koje se pune do tog broja, npr. jedna sličica = 100 konjanika.
+   - Za poređenja skala/traka: npr. "100.000 / 1.000.000" kao traka koja se puni samo 10%, da se vidi koliko je Carigrad prazan; "100 GODINA MIRA" kao vremenska traka 1402–1500.
+   - Panel se pojavi tačno kad glas izgovori broj, uz kratak zvuk, i ne pokriva titl, godinu ni glavne natpise.
