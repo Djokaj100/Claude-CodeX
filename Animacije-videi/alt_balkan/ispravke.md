@@ -11,3 +11,9 @@ Radim tek kad kažeš "kreni".
    - Natpis na ekranu "POHOD NA CARIGRAD · 1356." i jasnu strelicu od Srbije preko Trakije do Carigrada, sa zastavom Srbije na žetonu.
    - Posebna strelica mletačke flote sa mora (iz Jadrana preko Egejskog mora do Bosfora) sa zastavom Venecije, i natpis "MLETAČKA FLOTA".
    - Carigrad jasno označen i istaknut dok se o njemu priča.
+
+4. **Srbija odjednom postaje ljubičasta (Vizantija)** (1:08, "Na Uskrs 1356... Dušan se kruniše za cara Srba i Romeja"): cela Srbija preko noći dobije vizantijsku boju, a na mapi i dalje piše "VIZANTIJA". Izgleda kao da je Vizantija osvojila Srbiju, a treba obrnuto. Plan:
+   - Novo carstvo dobija svoju, srpsku boju (crvena sa zlatnim dvoglavim orlom), a ne ljubičastu.
+   - Bivša Vizantija se "preliva" u crveno, polako, od Carigrada ka ostatku, da se vidi spajanje dve države.
+   - Na mapi piše "CARSTVO SRBA I ROMEJA", a ne više "VIZANTIJA".
+   - Dodati rečenicu u naraciju (ElevenLabs Adam), npr. "Srbija i Vizantija od tog dana su jedna država, sa prestonicom u Carigradu."
