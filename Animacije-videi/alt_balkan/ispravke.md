@@ -73,3 +73,8 @@ Radim tek kad kažeš "kreni".
    - Više "šala" i detalja kao sitni događaji na mapi: trgovački putevi (isprekidane linije) između Dubrovnika, Venecije, Carigrada i Amerike, ikonice robe (šećer, duvan, srebro), brojač "300 BRODOVA" kao panel (greška 9).
    - Kraj dela: zumira se na ostrvo sa natpisom "PREVLAKA SVETOG VLAHA" i mala šala na ekranu (npr. tabla "Dobro došli · Benvenuti · Welcome").
    - Isti princip ("više svega na mapi") primeniti i na ostale delove videa, ne samo na Ameriku.
+
+14. **Mapa je odsečena** (5:33, deo "Treći Rim"/Moskva, i drugde na istoku): desno od Krima mapa se završava i vidi se prazna tamna traka. Plan:
+   - Proširiti mapu (satelitsku podlogu i granice) na istok i sever: Kavkaz, Rusija do Moskve, cela Anadolija, pa i zapad do Atlantika/Amerike (greška 13).
+   - Kameri zabraniti da ikad pokaže ivicu mape: provera svakog kadra u programu, pa ako je ivica u kadru, kamera se pomeri ili zumira.
+   - Proveriti ceo video da nigde više nema odsečenih delova.
