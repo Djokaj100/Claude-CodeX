@@ -50,3 +50,9 @@ Radim tek kad kažeš "kreni".
    - Ispod broja red sličica (ikonice konjanika, vojnika, brodova, ljudi...) koje se pune do tog broja, npr. jedna sličica = 100 konjanika.
    - Za poređenja skala/traka: npr. "100.000 / 1.000.000" kao traka koja se puni samo 10%, da se vidi koliko je Carigrad prazan; "100 GODINA MIRA" kao vremenska traka 1402–1500.
    - Panel se pojavi tačno kad glas izgovori broj, uz kratak zvuk, i ne pokriva titl, godinu ni glavne natpise.
+
+10. **Kamera gleda u prazno more** (2:57–3:33, deo o Dubrovniku i Americi, npr. 3:07 "...stigne do Amerike"): kamera ode na zapad u prazno more, a na ekranu se vidi samo tamna voda i ivica obale; ni Dubrovnik ni Amerika se ne vide. Plan:
+   - Dok se priča o Dubrovniku: kamera na Dubrovniku, grad istaknut, zastava Dubrovačke republike, panel "300 BRODOVA" sa sličicama brodova (kao u grešci 9).
+   - Za Ameriku: prelaz na posebnu kartu sveta (Atlantik, Evropa, Karibi) jer naša mapa ne pokriva Ameriku; isprekidana putanja Kolumbovog broda 1492. i zatim putanja Vlaha Gučetića 1497. iz Dubrovnika preko Gibraltara do Kariba, sa ikonom broda koji plovi.
+   - Na Karibima tačka "NOVA RAGUZA" i kartica "7 BRODOVA · 1497."; na kraju natpis "PREVLAKA SVETOG VLAHA".
+   - Pre sledećeg dela kamera se vrati na Balkan.
